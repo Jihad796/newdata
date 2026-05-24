@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Lumen — Site Design Document</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@page { size: A4; margin: 0; }
+
+:root {
+  --ink:     #1B1F3B;
+  --warm:    #2B2118;
+  --cream:   #FAF6EC;
+  --cream-2: #F1EBD7;
+  --cream-3: #E5DDC2;
+  --brand:   #FFD56B;
+  --brand-deep: #C8951F;
+  --coral:   #E97A5E;
+  --muted:   #7A685A;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans:  'Inter', -apple-system, sans-serif;
+  --mono:  'JetBrains Mono', monospace;
+}
+
+html, body {
+  font-family: var(--sans);
+  color: var(--warm);
+  background: var(--cream);
+  font-size: 11pt;
+  line-height: 1.55;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 22mm 20mm;
+  background: var(--cream);
+  page-break-after: always;
+  position: relative;
+  overflow: hidden;
+}
+.page:last-child { page-break-after: auto; }
+
+/* ============ COVER ============ */
+.cover {
+  background: linear-gradient(180deg, #0E0B07 0%, #1F1810 100%);
+  color: var(--cream);
+  padding: 28mm 22mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 297mm;
+}
+.cover::before {
+  content:'';
+  position: absolute;
+  top:-80mm; right:-80mm;
+  width: 220mm; height: 220mm;
+  background: radial-gradient(circle, rgba(255,213,107,0.18) 0%, transparent 65%);
+  border-radius: 50%;
+}
+.cover::after {
+  content:'';
+  position: absolute;
+  bottom:-100mm; left:-80mm;
+  width: 200mm; height: 200mm;
+  background: radial-gradient(circle, rgba(233,122,94,0.10) 0%, transparent 60%);
+  border-radius: 50%;
+}
+.cover-top { display: flex; align-items: center; gap: 6mm; position: relative; z-index: 2; }
+.brand-dot {
+  width: 14mm; height: 14mm; background: var(--brand); border-radius: 50%;
+  box-shadow: 0 0 25mm rgba(255,213,107,0.55);
+}
+.brand-name { font-family: var(--serif); font-size: 24pt; font-weight: 500; letter-spacing: -0.04em; }
+.cover-title { position: relative; z-index: 2; }
+.cover-eyebrow {
+  font-family: var(--mono); font-size: 10pt;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--brand); margin-bottom: 6mm;
+}
+.cover-title h1 {
+  font-family: var(--serif);
+  font-size: 64pt; font-weight: 400; line-height: 0.95;
+  letter-spacing: -0.04em; margin-bottom: 6mm;
+}
+.cover-title h1 em { font-style: italic; color: var(--brand); }
+.cover-sub {
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: 16pt; color: rgba(245,239,227,0.75);
+  max-width: 130mm; line-height: 1.4;
+}
+.cover-meta {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 6mm;
+  padding-top: 6mm;
+  border-top: 1px solid rgba(245,239,227,0.18);
+  font-size: 9pt; color: rgba(245,239,227,0.6);
+}
+.cover-meta strong { color: var(--cream); display: block; margin-bottom: 1mm; font-weight: 600; }
+
+/* ============ TYPOGRAPHY ============ */
+.section-tag {
+  display: inline-block;
+  background: var(--brand); color: var(--ink);
+  padding: 1.5mm 5mm;
+  font-size: 9pt; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.2px;
+  border-radius: 10mm;
+  margin-bottom: 8mm;
+}
+h1 {
+  font-family: var(--serif);
+  font-size: 38pt; font-weight: 500;
+  letter-spacing: -0.035em; line-height: 1.02;
+  margin-bottom: 6mm;
+}
+h1 em { font-style: italic; color: var(--brand-deep); }
+h2 {
+  font-family: var(--serif);
+  font-size: 22pt; font-weight: 500;
+  letter-spacing: -0.02em; line-height: 1.1;
+  margin: 10mm 0 4mm;
+}
+h3 {
+  font-family: var(--serif);
+  font-size: 14pt; font-weight: 600;
+  margin: 6mm 0 2mm;
+}
+h4 {
+  font-family: var(--sans);
+  font-size: 9pt; font-weight: 700;
+  letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 3mm;
+}
+p { margin-bottom: 3mm; }
+p.lead {
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: 14pt; line-height: 1.4;
+  color: var(--muted); margin-bottom: 8mm;
+  max-width: 145mm;
+}
+strong { color: var(--ink); font-weight: 600; }
+code, .mono { font-family: var(--mono); font-size: 9pt; }
+
+/* ============ COMPONENTS ============ */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin: 4mm 0; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5mm; margin: 4mm 0; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 4mm; margin: 4mm 0; }
+
+.card {
+  background: white;
+  border: 1px solid var(--cream-3);
+  border-radius: 3mm;
+  padding: 5mm;
+}
+.card h3 { margin-top: 0; font-size: 11pt; }
+.card p { font-size: 9.5pt; color: var(--muted); margin-bottom: 0; }
+
+.card-dark {
+  background: #1F1810; color: var(--cream); border: none;
+}
+.card-dark h3 { color: var(--brand); }
+.card-dark p { color: rgba(245,239,227,0.7); }
+
+table {
+  width: 100%; border-collapse: collapse;
+  margin: 4mm 0; font-size: 9pt;
+}
+th {
+  background: var(--ink); color: var(--cream);
+  text-align: left; padding: 3mm 4mm;
+  font-weight: 600; font-size: 8.5pt;
+  text-transform: uppercase; letter-spacing: 0.8px;
+}
+td {
+  padding: 3mm 4mm; border-bottom: 1px solid var(--cream-3);
+  vertical-align: top;
+}
+tr:nth-child(even) td { background: rgba(245,221,194,0.18); }
+
+.callout {
+  background: white;
+  border-left: 3mm solid var(--brand);
+  padding: 4mm 5mm; margin: 5mm 0;
+  border-radius: 0 2mm 2mm 0;
+}
+.callout strong { display: block; margin-bottom: 1mm; }
+
+ul.clean { list-style: none; }
+ul.clean li {
+  padding: 2mm 0 2mm 7mm; position: relative; font-size: 10pt;
+}
+ul.clean li::before {
+  content:'→'; position: absolute; left: 0;
+  color: var(--brand-deep); font-weight: 700;
+}
+
+/* color swatches */
+.swatch-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 3mm; margin: 5mm 0; }
+.swatch {
+  border: 1px solid var(--cream-3); border-radius: 2mm; overflow: hidden;
+  background: white;
+}
+.swatch-color { height: 28mm; }
+.swatch-info { padding: 2mm 3mm; font-size: 8pt; }
+.swatch-info .name { font-weight: 600; }
+.swatch-info .hex { color: var(--muted); font-family: var(--mono); margin-top: 0.5mm; }
+
+/* type specimen */
+.type-row {
+  display: grid; grid-template-columns: 24mm 1fr;
+  gap: 5mm; align-items: baseline;
+  padding: 3mm 0; border-bottom: 1px solid var(--cream-3);
+}
+.type-row:last-child { border-bottom: none; }
+.type-label { font-family: var(--mono); font-size: 8pt; color: var(--muted); }
+
+/* the lumen engine diagram */
+.engine-diagram {
+  background: linear-gradient(180deg, #0E0B07 0%, #1F1810 100%);
+  border-radius: 4mm;
+  padding: 12mm 6mm;
+  color: var(--cream);
+  position: relative;
+  text-align: center;
+  margin: 5mm 0;
+  min-height: 100mm;
+}
+.engine-core {
+  width: 24mm; height: 24mm;
+  background: radial-gradient(circle, var(--brand) 0%, #FFB347 70%, transparent 100%);
+  border-radius: 50%;
+  margin: 0 auto 5mm;
+  box-shadow: 0 0 25mm rgba(255,213,107,0.5);
+}
+.engine-sats {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 4mm;
+  margin-top: 8mm;
+}
+.engine-sat {
+  background: rgba(245,239,227,0.06);
+  border: 1px solid rgba(255,213,107,0.2);
+  border-radius: 2mm;
+  padding: 4mm;
+  font-size: 8.5pt;
+}
+.engine-sat strong {
+  display: block; margin-bottom: 1mm;
+  color: var(--brand); font-size: 9pt;
+}
+.engine-sat span { color: rgba(245,239,227,0.6); font-size: 8pt; }
+
+/* Footer */
+.page-footer {
+  position: absolute;
+  bottom: 10mm; left: 20mm; right: 20mm;
+  display: flex; justify-content: space-between;
+  font-size: 7.5pt; color: var(--muted);
+  border-top: 1px solid var(--cream-3);
+  padding-top: 3mm;
+}
+.cover .page-footer { display: none; }
+
+/* hero example mock */
+.mockup {
+  background: #0E0B07; border-radius: 4mm; overflow: hidden;
+  margin: 4mm 0;
+}
+.mockup-bar {
+  background: #2A2118; padding: 3mm 4mm;
+  display: flex; align-items: center; gap: 2mm;
+  font-family: var(--mono); font-size: 7.5pt;
+  color: rgba(245,239,227,0.5);
+}
+.mockup-dot { width: 2.5mm; height: 2.5mm; border-radius: 50%; }
+.mockup-body { padding: 8mm; color: var(--cream); text-align: center; min-height: 60mm; display: flex; flex-direction: column; justify-content: center; }
+.mockup-body h2 { font-family: var(--serif); font-size: 28pt; color: var(--cream); margin: 0 0 3mm; }
+.mockup-body em { font-style: italic; color: var(--brand); }
+.mockup-body p { color: rgba(245,239,227,0.6); font-style: italic; }
+
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="page cover">
+  <div class="cover-top">
+    <div class="brand-dot"></div>
+    <div class="brand-name">lumen</div>
+  </div>
+
+  <div class="cover-title">
+    <div class="cover-eyebrow">— Document I of III</div>
+    <h1>Site<br/><em>Design.</em></h1>
+    <p class="cover-sub">A reference for the marketing site's visual identity: palette, typography, motion, components, and the central 3D engine.</p>
+  </div>
+
+  <div class="cover-meta">
+    <div><strong>Document</strong>Site Design v1.0</div>
+    <div><strong>Status</strong>Production</div>
+    <div><strong>Owner</strong>Design</div>
+    <div><strong>Updated</strong>May 2026</div>
+  </div>
+</div>
+
+<!-- ============ TOC ============ -->
+<div class="page">
+  <span class="section-tag">Contents</span>
+  <h1>Inside this document.</h1>
+  <p class="lead">A complete reference for designers, engineers, and stakeholders responsible for evolving the Lumen marketing site.</p>
+
+  <table style="margin-top: 10mm">
+    <tr><th>§</th><th>Section</th><th>Page</th></tr>
+    <tr><td>01</td><td>Design philosophy &amp; reference brands</td><td>03</td></tr>
+    <tr><td>02</td><td>The color system — five hues, one identity</td><td>04</td></tr>
+    <tr><td>03</td><td>Typography — Fraunces, Inter, JetBrains Mono</td><td>05</td></tr>
+    <tr><td>04</td><td>Spacing, grid, and layout</td><td>06</td></tr>
+    <tr><td>05</td><td>Component patterns</td><td>07</td></tr>
+    <tr><td>06</td><td>The Lumen Engine — central 3D piece</td><td>08</td></tr>
+    <tr><td>07</td><td>Motion design</td><td>09</td></tr>
+    <tr><td>08</td><td>Responsive behavior</td><td>10</td></tr>
+    <tr><td>09</td><td>Accessibility decisions</td><td>11</td></tr>
+    <tr><td>10</td><td>Reference inspirations</td><td>12</td></tr>
+  </table>
+
+  <div class="page-footer"><span>Lumen · Site Design</span><span>Contents · 02</span></div>
+</div>
+
+<!-- ============ 01 PHILOSOPHY ============ -->
+<div class="page">
+  <span class="section-tag">01 · Philosophy</span>
+  <h1>Premium, dark, warm.<br/><em>Five colors, total.</em></h1>
+  <p class="lead">The discipline behind a million-dollar brand is restraint. We picked one direction with conviction and applied it everywhere.</p>
+
+  <h2>The single creative decision</h2>
+  <p>Lumen's marketing site lives in one world: <strong>warm near-black background, warm cream text, signature gold accent</strong>. No competing palettes. No mode switching. No rainbows. Every section — masthead, hero, editorial, pricing, footer — wears the same costume.</p>
+
+  <h2>What it isn't</h2>
+  <div class="grid-3">
+    <div class="card"><h3>Not corporate blue</h3><p>SaaS defaults reach for cool blue. We chose warm gold-on-black — distinct, sophisticated, more in line with editorial and luxury brands.</p></div>
+    <div class="card"><h3>Not flat editorial</h3><p>We use editorial typography (Fraunces serif, drop caps, roman numerals) but render it in dark mode for a contemporary, premium feel.</p></div>
+    <div class="card"><h3>Not gimmicky AI</h3><p>No purple-pink gradients. No abstract geometric overload. The 3D engine is restrained, sculptural, on-brand.</p></div>
+  </div>
+
+  <h2>What it is</h2>
+  <div class="grid-2">
+    <div class="card card-dark">
+      <h3>Editorial dark</h3>
+      <p>Long-form magazine typography on a warm-black canvas. Roman numerals, drop caps, pull quotes, Fraunces variable serif at large sizes.</p>
+    </div>
+    <div class="card card-dark">
+      <h3>Restrained accent</h3>
+      <p>Gold is used as a signature — masthead dot, drop caps, KPIs, hover states, the 3D core. Coral appears once or twice as a deliberate moment.</p>
+    </div>
+  </div>
+
+  <h2>Reference brands</h2>
+  <p>We took inspiration from three companies who execute restraint at the highest level: <strong>Anthropic</strong> (warm cream, sophisticated minimalism), <strong>Linear</strong> (single signature color, generous spacing), and <strong>Stripe</strong> (editorial discipline, premium materials). The brief was: build the analytics equivalent of these.</p>
+
+  <div class="page-footer"><span>Lumen · Site Design</span><span>Philosophy · 03</span></div>
+</div>
+
+<!-- ============ 02 COLOR ============ -->
+<div class="page">
+  <span class="section-tag">02 · Color</span>
+  <h1>Five hues.<br/>That's the whole system.</h1>
+  <p class="lead">A confident brand uses two or three colors with conviction. Anthropic does it. Linear does it. Stripe does it. So do we.</p>
+
+  <h2>Background layers</h2>
+  <p>Four warm-black layers from deepest canvas to hover state. Zero blue undertone — the warmth comes from a slight red shift in the near-black.</p>
+  <div class="swatch-grid">
+    <div class="swatch"><div class="swatch-color" style="background:#0E0B07"></div><div class="swatch-info"><div class="name">bg</div><div class="hex">#0E0B07</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#16110B"></div><div class="swatch-info"><div class="name">bg-2</div><div class="hex">#16110B</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#1F1810"></div><div class="swatch-info"><div class="name">bg-3</div><div class="hex">#1F1810</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#2A2118"></div><div class="swatch-info"><div class="name">bg-4</div><div class="hex">#2A2118</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#FFFFFF; border-bottom:1px solid #ddd"></div><div class="swatch-info"><div class="name">paper</div><div class="hex">#FFFFFF</div></div></div>
+  </div>
+
+  <h2>Foreground (text)</h2>
+  <p>Cream-on-dark hierarchy. Primary text is warm cream, secondary is warm taupe, tertiary is dim. Captions and hairlines use the lowest tier.</p>
+  <div class="swatch-grid">
+    <div class="swatch"><div class="swatch-color" style="background:#F5EFE3"></div><div class="swatch-info"><div class="name">fg</div><div class="hex">#F5EFE3</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#B8AC9A"></div><div class="swatch-info"><div class="name">fg-2</div><div class="hex">#B8AC9A</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#7A6F60"></div><div class="swatch-info"><div class="name">fg-3</div><div class="hex">#7A6F60</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#4A4338"></div><div class="swatch-info"><div class="name">fg-4</div><div class="hex">#4A4338</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#2A2118"></div><div class="swatch-info"><div class="name">fg-5</div><div class="hex">#2A2118</div></div></div>
+  </div>
+
+  <h2>Brand &amp; accent</h2>
+  <p>The signature is <strong>gold</strong>. That's the whole brand color. <strong>Coral</strong> is reserved as a rare accent — used once or twice on the page maximum, the way a print magazine uses a single editorial red.</p>
+  <div class="swatch-grid">
+    <div class="swatch"><div class="swatch-color" style="background:#FFD56B"></div><div class="swatch-info"><div class="name">brand</div><div class="hex">#FFD56B</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#FFE19E"></div><div class="swatch-info"><div class="name">brand-2</div><div class="hex">#FFE19E</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#C8951F"></div><div class="swatch-info"><div class="name">brand-deep</div><div class="hex">#C8951F</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#E97A5E"></div><div class="swatch-info"><div class="name">accent</div><div class="hex">#E97A5E</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#FFD56B; opacity:0.4"></div><div class="swatch-info"><div class="name">brand-glow</div><div class="hex">40% gold</div></div></div>
+  </div>
+
+  <div class="callout">
+    <strong>Banned palette</strong>
+    No violet. No magenta. No cyan. No emerald. No cool gray. No purple-to-pink gradients. The "AI rainbow" is what we are explicitly not. Every color that appears on the site is in the table above.
+  </div>
+
+  <div class="page-footer"><span>Lumen · Site Design</span><span>Color · 04</span></div>
+</div>
+
+<!-- ============ 03 TYPOGRAPHY ============ -->
+<div class="page">
+  <span class="section-tag">03 · Typography</span>
+  <h1>Three typefaces.<br/>Each with one job.</h1>
+  <p class="lead">Fraunces does the editorial display. Inter does the workhorse body. JetBrains Mono does numbers, codes, and chapter markers.</p>
+
+  <h2>The specimens</h2>
+  <div class="type-row">
+    <span class="type-label">Display · Fraunces 400</span>
+    <div style="font-family: var(--serif); font-weight: 400; font-size: 44pt; line-height: 1; letter-spacing: -0.04em;">Light on every <em style="font-style:italic">number.</em></div>
+  </div>
+  <div class="type-row">
+    <span class="type-label">H1 · Fraunces 500</span>
+    <div style="font-family: var(--serif); font-weight: 500; font-size: 28pt; letter-spacing: -0.03em;">The thesis</div>
+  </div>
+  <div class="type-row">
+    <span class="type-label">H2 · Fraunces 500</span>
+    <div style="font-family: var(--serif); font-weight: 500; font-size: 20pt; letter-spacing: -0.02em;">Three verbs. <em style="font-style:italic">That is the whole product.</em></div>
+  </div>
+  <div class="type-row">
+    <span class="type-label">Dek · Fraunces 300 italic</span>
+    <div style="font-family: var(--serif); font-weight: 300; font-style: italic; font-size: 14pt;">An analytics platform for the era when answers matter more than dashboards.</div>
+  </div>
+  <div class="type-row">
+    <span class="type-label">Body · Inter 400</span>
+    <div style="font-size: 11pt; line-height: 1.6; max-width: 130mm;">For twenty years, business intelligence has lived inside dashboards. Lumen begins with a different premise. The unit of analytics is not the dashboard. It is the answer.</div>
+  </div>
+  <div class="type-row">
+    <span class="type-label">Kicker · Inter 600 small caps</span>
+    <div style="font-family: var(--sans); font-weight: 600; font-size: 9pt; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brand-deep)">— A field guide</div>
+  </div>
+  <div class="type-row">
+    <span class="type-label">Numerals · Fraunces italic</span>
+    <div style="font-family: var(--serif); font-style: italic; font-size: 16pt; color: var(--brand-deep)">I &nbsp; II &nbsp; III &nbsp; IV &nbsp; V &nbsp; VI &nbsp; VII &nbsp; VIII</div>
+  </div>
+  <div class="type-row">
+    <span class="type-label">Mono · JetBrains</span>
+    <div style="font-family: var(--mono); font-size: 11pt;">$3.84M · 99.94% · 4,182 · No. 01 / 2026</div>
+  </div>
+
+  <h2>The variable axis</h2>
+  <p>Fraunces is a variable font with two custom axes we exploit. <strong>SOFT</strong> (0–100) controls the softness of curves — used at 100 for emphasized italic words. <strong>opsz</strong> (9–144) optimizes glyphs for their size. We pin display headlines to <code>opsz: 144</code> for confident large-size shapes.</p>
+
+  <div class="page-footer"><span>Lumen · Site Design</span><span>Typography · 05</span></div>
+</div>
+
+<!-- ============ 04 GRID ============ -->
+<div class="page">
+  <span class="section-tag">04 · Layout</span>
+  <h1>One grid.<br/><em>One spacing scale.</em></h1>
+  <p class="lead">A 12-column grid at 1240px max width. An 8px base spacing scale. No invented values, ever.</p>
+
+  <h2>Container</h2>
+  <table>
+    <tr><th>Property</th><th>Value</th><th>Notes</th></tr>
+    <tr><td>Max width</td><td class="mono">1240px</td><td>Standard editorial container</td></tr>
+    <tr><td>Narrow max</td><td class="mono">760px</td><td>Used for pull quotes, newsletter</td></tr>
+    <tr><td>Padding (horizontal)</td><td class="mono">clamp(20px, 4vw, 56px)</td><td>Responsive — never less than 20 / never more than 56</td></tr>
+    <tr><td>Column gap</td><td class="mono">28px</td><td>Between grid columns</td></tr>
+    <tr><td>Section padding</td><td class="mono">clamp(64px, 10vw, 128px)</td><td>Vertical between major sections — generous, magazine-like</td></tr>
+  </table>
+
+  <h2>Spacing scale (8px base)</h2>
+  <table>
+    <tr><th>Token</th><th>Value</th><th>Use</th></tr>
+    <tr><td>s-1</td><td class="mono">4px</td><td>Hairline gap, dot adjust</td></tr>
+    <tr><td>s-2</td><td class="mono">8px</td><td>Tight controls (button padding)</td></tr>
+    <tr><td>s-3</td><td class="mono">12px</td><td>Comfortable controls</td></tr>
+    <tr><td>s-4</td><td class="mono">16px</td><td>Default card padding</td></tr>
+    <tr><td>s-5</td><td class="mono">20px</td><td>Card padding (large)</td></tr>
+    <tr><td>s-6</td><td class="mono">24px</td><td>Section internal rhythm</td></tr>
+    <tr><td>s-8</td><td class="mono">32px</td><td>Block separation</td></tr>
+    <tr><td>s-10</td><td class="mono">40px</td><td>Major breaks</td></tr>
+    <tr><td>s-12</td><td class="mono">48px</td><td>Section padding (compact)</td></tr>
+    <tr><td>s-16</td><td class="mono">64px</td><td>Section padding (generous)</td></tr>
+  </table>
+
+  <h2>Type scale</h2>
+  <table>
+    <tr><th>Role</th><th>Size</th><th>Line height</th><th>Letter spacing</th></tr>
+    <tr><td>Hero title</td><td>clamp(64, 12vw, 184)px</td><td>0.92</td><td>-0.045em</td></tr>
+    <tr><td>Section H2</td><td>clamp(40, 5.5vw, 76)px</td><td>1.02</td><td>-0.03em</td></tr>
+    <tr><td>H3</td><td>clamp(28, 3vw, 42)px</td><td>1.15</td><td>-0.02em</td></tr>
+    <tr><td>Dek</td><td>clamp(18, 2vw, 26)px</td><td>1.4</td><td>-0.01em</td></tr>
+    <tr><td>Body</td><td>16–18px</td><td>1.55–1.7</td><td>-0.005em</td></tr>
+    <tr><td>Caption / kicker</td><td>11px</td><td>1.4</td><td>+0.18em UPPER</td></tr>
+  </table>
+
+  <div class="page-footer"><span>Lumen · Site Design</span><span>Layout · 06</span></div>
+</div>
+
+<!-- ============ 05 COMPONENTS ============ -->
+<div class="page">
+  <span class="section-tag">05 · Components</span>
+  <h1>The pieces.</h1>
+  <p class="lead">A small, deliberate library. Buttons, badges, the masthead, kickers, drop caps, pull quotes, numbered lists, story cards, the pricing table, and the newsletter form.</p>
+
+  <h2>Buttons</h2>
+  <table>
+    <tr><th>Variant</th><th>Background</th><th>Text</th><th>Border</th><th>Hover</th></tr>
+    <tr><td>Primary</td><td>Gold #FFD56B</td><td>Warm-black</td><td>—</td><td>Light gold + 32px glow + Y-1px</td></tr>
+    <tr><td>Ghost</td><td>Transparent</td><td>Cream</td><td>14% rule-2</td><td>Cream border + 4% bg</td></tr>
+    <tr><td>Link</td><td>—</td><td>Cream → gold on hover</td><td>—</td><td>Gold underline + arrow translate +3px</td></tr>
+  </table>
+
+  <h2>Masthead</h2>
+  <p>Permanently dark warm — no state inversion. <code>rgba(14,11,7,0.7)</code> with <code>backdrop-filter: blur(16px) saturate(180%)</code>. Brand dot glows gold with <code>0 0 12px brand-glow</code>. Nav links go cream-on-hover with gold underline grow.</p>
+
+  <h2>Roman-numeral kicker pattern</h2>
+  <p>Each major section opens with a small gold dot, the roman numeral, and an em-dash:</p>
+  <div style="background:white; border:1px solid var(--cream-3); padding:6mm; border-radius:2mm; margin: 3mm 0">
+    <span style="display:inline-flex; align-items:center; gap:3mm">
+      <span style="width:3mm; height:3mm; background:var(--brand); border-radius:50%; box-shadow:0 0 4mm rgba(255,213,107,0.5)"></span>
+      <span style="font-family: var(--serif); font-style: italic; font-size: 12pt; color: var(--muted)">III. — Three verbs</span>
+    </span>
+  </div>
+
+  <h2>Pull quote</h2>
+  <p>Magazine-grade. Italic Fraunces at clamp(28–48px), a 60-pt gold opening curly quote in the top-left corner, top and bottom hairline rules, byline in uppercase sans below.</p>
+
+  <h2>Numbered list (methodology)</h2>
+  <p>Leading-zero monospace counters in gold (<code>01 02 03 04</code>) at 11px, body in Fraunces italic at 18px, the leading word of each item in bold gold.</p>
+
+  <div class="page-footer"><span>Lumen · Site Design</span><span>Components · 07</span></div>
+</div>
+
+<!-- ============ 06 THE LUMEN ENGINE ============ -->
+<div class="page">
+  <span class="section-tag">06 · The Lumen Engine</span>
+  <h1>A glowing core.<br/><em>Four orbiting charts.</em></h1>
+  <p class="lead">The marketing site's central 3D piece. Built in Three.js, rendered live in the hero, restricted to the warm palette.</p>
+
+  <div class="engine-diagram">
+    <div class="engine-core"></div>
+    <div style="color: var(--brand); font-family: var(--serif); font-style: italic; font-size: 12pt; margin-bottom: 6mm">— The Lumen Core —</div>
+    <div style="color: rgba(245,239,227,0.55); font-size: 9pt; max-width: 120mm; margin: 0 auto;">Crystal inner sphere, faceted icosahedron with clearcoat material, wireframe outline, three sized halo layers, and twelve outward light beams.</div>
+
+    <div class="engine-sats">
+      <div class="engine-sat"><strong>Bar cluster</strong><span>6 gold bars on a holographic disc · orbits r=6.5 · speed 0.18</span></div>
+      <div class="engine-sat"><strong>Segmented donut</strong><span>4 torus arcs (gold→amber→brass→coral) · r=7.5 · counter-rotates</span></div>
+      <div class="engine-sat"><strong>Flowing line</strong><span>Animated sine ribbon with area fill · r=8.5 · diagonal orbit</span></div>
+      <div class="engine-sat"><strong>Holographic scatter</strong><span>80 points on a violet-free plane · r=9 · opposite tilt</span></div>
+    </div>
+  </div>
+
+  <h2>What it represents</h2>
+  <p>The piece embodies Lumen's promise — <em>"light on every number."</em> A central source of light (the Lumen) with four chart satellites (the analytics modules) connected by data-flow lines along which packet pulses travel outward. It is a planetary model for analytics.</p>
+
+  <h2>Why it's restrained</h2>
+  <p>Previous iterations used cosmic violet, electric cyan, magenta, and emerald — a typical "AI demo" rainbow. This version restricts the entire scene to <strong>gold, amber, brass, cream, coral</strong> only. The result is sculptural and editorial rather than flashy.</p>
+
+  <h2>Performance</h2>
+  <table>
+    <tr><th>Layer</th><th>Count</th><th>Approach</th></tr>
+    <tr><td>Stars</td><td>1,500</td><td>Points geometry, sprite texture, additive blend</td></tr>
+    <tr><td>Nebula clouds</td><td>4</td><td>Sprites, large soft radial gradients</td></tr>
+    <tr><td>Lumen Core</td><td>4 meshes + 12 beams</td><td>MeshPhysicalMaterial with clearcoat for crystal</td></tr>
+    <tr><td>Satellites</td><td>4 groups</td><td>MeshStandardMaterial with emissive</td></tr>
+    <tr><td>Data-flow lines</td><td>4 × 32 segments</td><td>BufferGeometry, color attribute updated per frame</td></tr>
+    <tr><td>KPI labels</td><td>6</td><td>Canvas-rendered text → SpriteMaterial</td></tr>
+  </table>
+
+  <div class="page-footer"><span>Lumen · Site Design</span><span>3D Engine · 08</span></div>
+</div>
+
+<!-- ============ 07 MOTION ============ -->
+<div class="page">
+  <span class="section-tag">07 · Motion</span>
+  <h1>Slow.<br/>Considered. <em>On-brand.</em></h1>
+  <p class="lead">Motion at Lumen is editorial-quality: gentle ease-outs, never bounces, no springs. Everything happens between 150ms and 800ms.</p>
+
+  <h2>Easing</h2>
+  <p>One canonical curve, used everywhere — <code>cubic-bezier(0.22, 1, 0.36, 1)</code>. It's an aggressive ease-out that feels confident on entrance and quiet on settle. No multi-curve symphonies.</p>
+
+  <h2>Durations</h2>
+  <table>
+    <tr><th>Element</th><th>Duration</th><th>Trigger</th></tr>
+    <tr><td>Button hover (color, transform)</td><td>150–180ms</td><td>:hover</td></tr>
+    <tr><td>Link underline grow</td><td>240–300ms</td><td>:hover</td></tr>
+    <tr><td>Card lift</td><td>400ms</td><td>:hover</td></tr>
+    <tr><td>Scroll-reveal fade-up</td><td>800ms</td><td>IntersectionObserver</td></tr>
+    <tr><td>Chapter indicator slide-in</td><td>300ms</td><td>Scroll past hero</td></tr>
+    <tr><td>Hero aura breathing</td><td>32s loop</td><td>Always</td></tr>
+    <tr><td>3D core pulse</td><td>1.6 Hz</td><td>Always</td></tr>
+    <tr><td>3D satellite orbit</td><td>0.09–0.18 rad/s</td><td>Always</td></tr>
+  </table>
+
+  <h2>Principles</h2>
+  <ul class="clean">
+    <li>Motion serves communication, never decoration</li>
+    <li>Auto-play motion is slow enough to read</li>
+    <li>All triggered motion respects <code>prefers-reduced-motion</code></li>
+    <li>No bounces, no springs, no overshoot — calm and confident</li>
+    <li>Stagger reveals on lists at 60ms intervals</li>
+  </ul>
+
+  <div class="page-footer"><span>Lumen · Site Design</span><span>Motion · 09</span></div>
+</div>
+
+<!-- ============ 08 RESPONSIVE ============ -->
+<div class="page">
+  <span class="section-tag">08 · Responsive</span>
+  <h1>Designed for four breakpoints.</h1>
+  <p class="lead">375 / 768 / 1024 / 1440. Each is tested. The site collapses gracefully into a single readable column on mobile.</p>
+
+  <h2>Breakpoints</h2>
+  <table>
+    <tr><th>Width</th><th>Layout decisions</th></tr>
+    <tr><td><strong>1440px+</strong></td><td>Full layout. 12-col grid. 1240px container. Trust marquee at 36s. Hero shape pill visible.</td></tr>
+    <tr><td><strong>1024–1440px</strong></td><td>Container fluid. Story-card right padding tightens. Hero title scales via clamp.</td></tr>
+    <tr><td><strong>900–1024px</strong></td><td>Stories grid stacks to one column. Three-up keeps three columns but tightens padding. Hero stays.</td></tr>
+    <tr><td><strong>700–900px</strong></td><td>Three-up collapses to one column. Hero cursor-hint hides. Chapter indicator hides. Footer grid 2-col.</td></tr>
+    <tr><td><strong>375–700px</strong></td><td>All multi-col grids → single column. Hero scroll cue hides. Hero shape pill bottom-centers. Mobile-friendly tap targets.</td></tr>
+  </table>
+
+  <h2>Touch behavior</h2>
+  <p>The 3D scene accepts <code>touchmove</code> as cursor input. Hover states have appropriate tap-state fallbacks. All buttons meet 44px minimum tap target.</p>
+
+  <div class="page-footer"><span>Lumen · Site Design</span><span>Responsive · 10</span></div>
+</div>
+
+<!-- ============ 09 ACCESSIBILITY ============ -->
+<div class="page">
+  <span class="section-tag">09 · Accessibility</span>
+  <h1>The basics.<br/>Done right.</h1>
+  <p class="lead">Color contrast, focus states, motion respect, semantic HTML. No exotic patterns required.</p>
+
+  <h2>Contrast ratios</h2>
+  <table>
+    <tr><th>Pair</th><th>Ratio</th><th>Requirement</th><th>Status</th></tr>
+    <tr><td>fg (#F5EFE3) on bg (#0E0B07)</td><td>15.9:1</td><td>4.5:1 (AA body)</td><td>Pass AAA</td></tr>
+    <tr><td>fg-2 (#B8AC9A) on bg (#0E0B07)</td><td>8.4:1</td><td>4.5:1</td><td>Pass AAA</td></tr>
+    <tr><td>brand (#FFD56B) on bg (#0E0B07)</td><td>12.1:1</td><td>4.5:1</td><td>Pass AAA</td></tr>
+    <tr><td>bg (#0E0B07) on brand (#FFD56B)</td><td>12.1:1</td><td>4.5:1</td><td>Pass AAA</td></tr>
+    <tr><td>fg-3 (#7A6F60) on bg (#0E0B07)</td><td>4.7:1</td><td>3:1 (AA large)</td><td>Pass AA</td></tr>
+  </table>
+
+  <h2>Focus states</h2>
+  <p>Every focusable element shows a <code>2px solid var(--brand)</code> outline with <code>3px offset</code>. Visible against any background. Set globally via <code>:focus-visible</code>.</p>
+
+  <h2>Motion</h2>
+  <p>The 3D engine continues to render, but reveal transitions and the trust marquee respect <code>prefers-reduced-motion: reduce</code>. Camera parallax and shape orbit are bounded.</p>
+
+  <h2>Semantic HTML</h2>
+  <ul class="clean">
+    <li><code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code> used semantically</li>
+    <li>Each section uses <code>&lt;section&gt;</code> with <code>data-chapter</code> for the indicator</li>
+    <li>Articles (story cards, columns, pricing) use <code>&lt;article&gt;</code></li>
+    <li>The hero canvas has an aria-label fallback for screen readers</li>
+  </ul>
+
+  <div class="page-footer"><span>Lumen · Site Design</span><span>Accessibility · 11</span></div>
+</div>
+
+<!-- ============ 10 REFERENCES ============ -->
+<div class="page">
+  <span class="section-tag">10 · References</span>
+  <h1>The brands<br/>we drew from.</h1>
+  <p class="lead">Three companies. Each represents one quality we copied.</p>
+
+  <h2>Anthropic — for warmth</h2>
+  <p>Anthropic's marketing site is unusual in tech: warm cream backgrounds, soft serif type, restrained palette. We copied the <strong>discipline of warmth</strong> — refusing the cool grays that dominate SaaS — and applied it to a dark variant.</p>
+
+  <h2>Linear — for restraint</h2>
+  <p>Linear ships with a single signature color (their slate blue) and almost no decorative chrome. Every element earns its presence. We copied <strong>the discipline of restraint</strong> — choosing gold as our one accent and refusing to add a second.</p>
+
+  <h2>Stripe — for editorial</h2>
+  <p>Stripe's marketing and blog set the standard for editorial-quality copywriting and typography in tech. Section structure, kicker patterns, dek-then-body rhythm. We copied <strong>the editorial discipline</strong> — magazine-grade hierarchy, generous spacing, considered illustrations.</p>
+
+  <h2>What we explicitly did not copy</h2>
+  <ul class="clean">
+    <li>The "AI rainbow" palette (purple-to-pink-to-blue gradients) common in the generation of AI startups</li>
+    <li>The 3D demo aesthetic of igloo.inc / Bruno Simon — too playful for our enterprise audience</li>
+    <li>The cool-blue corporate SaaS look — too generic</li>
+    <li>Brutalist / mono-only design — too cold for "light on every number"</li>
+  </ul>
+
+  <div class="callout">
+    <strong>The result</strong>
+    A site that reads as a serious analytics platform: warm, editorial, premium, and quietly confident. The 3D engine carries the brand promise of "light" without becoming a tech demo. Five colors do all the work.
+  </div>
+
+  <div class="page-footer"><span>Lumen · Site Design</span><span>References · 12</span></div>
+</div>
+
+</body>
+</html>

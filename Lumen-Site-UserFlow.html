@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Lumen — Site User Flow</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@page { size: A4; margin: 0; }
+
+:root {
+  --ink: #1B1F3B;
+  --warm: #2B2118;
+  --cream: #FAF6EC;
+  --cream-2: #F1EBD7;
+  --cream-3: #E5DDC2;
+  --brand: #FFD56B;
+  --brand-deep: #C8951F;
+  --coral: #E97A5E;
+  --muted: #7A685A;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter', -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+html, body {
+  font-family: var(--sans); color: var(--warm); background: var(--cream);
+  font-size: 11pt; line-height: 1.55;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+
+.page {
+  width: 210mm; min-height: 297mm; padding: 22mm 20mm;
+  background: var(--cream); page-break-after: always;
+  position: relative; overflow: hidden;
+}
+.page:last-child { page-break-after: auto; }
+
+.cover {
+  background: linear-gradient(180deg, #0E0B07 0%, #1F1810 100%);
+  color: var(--cream);
+  padding: 28mm 22mm;
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 297mm;
+}
+.cover::before {
+  content:''; position: absolute;
+  top:-80mm; right:-80mm; width: 220mm; height: 220mm;
+  background: radial-gradient(circle, rgba(255,213,107,0.18) 0%, transparent 65%);
+  border-radius: 50%;
+}
+.cover::after {
+  content:''; position: absolute;
+  bottom:-100mm; left:-80mm; width: 200mm; height: 200mm;
+  background: radial-gradient(circle, rgba(233,122,94,0.10) 0%, transparent 60%);
+  border-radius: 50%;
+}
+.cover-top { display: flex; align-items: center; gap: 6mm; position: relative; z-index: 2; }
+.brand-dot {
+  width: 14mm; height: 14mm; background: var(--brand); border-radius: 50%;
+  box-shadow: 0 0 25mm rgba(255,213,107,0.55);
+}
+.brand-name { font-family: var(--serif); font-size: 24pt; font-weight: 500; letter-spacing: -0.04em; }
+.cover-title { position: relative; z-index: 2; }
+.cover-eyebrow {
+  font-family: var(--mono); font-size: 10pt;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--brand); margin-bottom: 6mm;
+}
+.cover-title h1 {
+  font-family: var(--serif); font-size: 64pt; font-weight: 400;
+  line-height: 0.95; letter-spacing: -0.04em; margin-bottom: 6mm;
+}
+.cover-title h1 em { font-style: italic; color: var(--brand); }
+.cover-sub {
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: 16pt; color: rgba(245,239,227,0.75);
+  max-width: 130mm; line-height: 1.4;
+}
+.cover-meta {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 6mm;
+  padding-top: 6mm; border-top: 1px solid rgba(245,239,227,0.18);
+  font-size: 9pt; color: rgba(245,239,227,0.6);
+}
+.cover-meta strong { color: var(--cream); display: block; margin-bottom: 1mm; font-weight: 600; }
+
+.section-tag {
+  display: inline-block;
+  background: var(--brand); color: var(--ink);
+  padding: 1.5mm 5mm; font-size: 9pt; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.2px;
+  border-radius: 10mm; margin-bottom: 8mm;
+}
+h1 {
+  font-family: var(--serif); font-size: 38pt; font-weight: 500;
+  letter-spacing: -0.035em; line-height: 1.02; margin-bottom: 6mm;
+}
+h1 em { font-style: italic; color: var(--brand-deep); }
+h2 {
+  font-family: var(--serif); font-size: 20pt; font-weight: 500;
+  letter-spacing: -0.02em; line-height: 1.1; margin: 8mm 0 4mm;
+}
+h3 {
+  font-family: var(--serif); font-size: 13pt; font-weight: 600;
+  margin: 5mm 0 2mm;
+}
+h4 {
+  font-family: var(--sans); font-size: 9pt; font-weight: 700;
+  letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 3mm;
+}
+p { margin-bottom: 3mm; }
+p.lead {
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: 13pt; line-height: 1.4;
+  color: var(--muted); margin-bottom: 8mm; max-width: 145mm;
+}
+strong { color: var(--ink); font-weight: 600; }
+code, .mono { font-family: var(--mono); font-size: 9pt; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin: 4mm 0; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; margin: 4mm 0; }
+
+.card {
+  background: white; border: 1px solid var(--cream-3);
+  border-radius: 3mm; padding: 5mm;
+}
+.card h3 { margin-top: 0; font-size: 11pt; }
+.card p { font-size: 9.5pt; color: var(--muted); margin-bottom: 0; }
+.card-dark { background: #1F1810; color: var(--cream); border: none; }
+.card-dark h3 { color: var(--brand); }
+.card-dark p { color: rgba(245,239,227,0.7); }
+
+table {
+  width: 100%; border-collapse: collapse;
+  margin: 4mm 0; font-size: 9pt;
+}
+th {
+  background: var(--ink); color: var(--cream);
+  text-align: left; padding: 3mm 4mm; font-weight: 600;
+  font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.8px;
+}
+td {
+  padding: 3mm 4mm; border-bottom: 1px solid var(--cream-3); vertical-align: top;
+}
+tr:nth-child(even) td { background: rgba(245,221,194,0.18); }
+
+.callout {
+  background: white; border-left: 3mm solid var(--brand);
+  padding: 4mm 5mm; margin: 5mm 0; border-radius: 0 2mm 2mm 0;
+}
+.callout strong { display: block; margin-bottom: 1mm; }
+.callout-coral { border-left-color: var(--coral); }
+
+ul.clean { list-style: none; }
+ul.clean li {
+  padding: 2mm 0 2mm 7mm; position: relative; font-size: 10pt;
+}
+ul.clean li::before {
+  content:'→'; position: absolute; left: 0;
+  color: var(--brand-deep); font-weight: 700;
+}
+
+/* ============ FLOW DIAGRAM ============ */
+.flow {
+  background: linear-gradient(180deg, #1F1810 0%, #0E0B07 100%);
+  border-radius: 4mm; padding: 8mm 6mm;
+  margin: 5mm 0; color: var(--cream);
+}
+.flow-row {
+  display: flex; gap: 2mm; align-items: stretch;
+  justify-content: center; margin-bottom: 4mm;
+}
+.flow-step {
+  flex: 1; padding: 4mm;
+  background: rgba(245,239,227,0.06);
+  border: 1px solid rgba(255,213,107,0.2);
+  border-radius: 2mm;
+  text-align: center; font-size: 8.5pt;
+}
+.flow-step strong { display: block; color: var(--brand); font-size: 10pt; margin-bottom: 1mm; }
+.flow-step span { color: rgba(245,239,227,0.6); font-size: 7.5pt; }
+.flow-arrow {
+  display: flex; align-items: center; color: var(--brand); font-size: 14pt;
+}
+.flow-step.terminal { background: var(--brand); color: var(--ink); border-color: var(--brand); }
+.flow-step.terminal strong { color: var(--ink); }
+.flow-step.terminal span { color: rgba(27,31,59,0.7); }
+
+/* persona card */
+.persona {
+  display: grid; grid-template-columns: 30mm 1fr;
+  gap: 6mm; align-items: flex-start;
+  margin: 4mm 0;
+  padding: 5mm; background: white;
+  border: 1px solid var(--cream-3); border-radius: 3mm;
+}
+.persona-avatar {
+  width: 24mm; height: 24mm; border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand), var(--coral));
+  color: var(--ink); display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-size: 24pt; font-weight: 500;
+}
+.persona-body h3 { margin-top: 0; }
+.persona-body p { font-size: 9.5pt; margin-bottom: 2mm; }
+.persona-meta {
+  display: flex; gap: 4mm; margin-top: 2mm;
+  font-size: 8.5pt; color: var(--muted);
+}
+.persona-meta span strong { color: var(--ink); }
+
+.section-anatomy {
+  background: white; border: 1px solid var(--cream-3); border-radius: 3mm;
+  padding: 5mm 6mm; margin: 4mm 0;
+}
+.section-anatomy h3 {
+  font-family: var(--serif); font-style: italic;
+  display: flex; align-items: center; gap: 3mm;
+  margin-top: 0;
+}
+.section-anatomy h3::before {
+  content:''; width: 3mm; height: 3mm; background: var(--brand);
+  border-radius: 50%; box-shadow: 0 0 4mm rgba(255,213,107,0.4);
+}
+.section-anatomy .goal {
+  font-family: var(--mono); font-size: 8pt;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--brand-deep);
+  margin: 1mm 0 2mm;
+}
+.section-anatomy p { font-size: 9.5pt; margin-bottom: 2mm; }
+.section-anatomy table { margin-top: 3mm; font-size: 8.5pt; }
+.section-anatomy table th { padding: 2mm 3mm; font-size: 7.5pt; }
+.section-anatomy table td { padding: 2mm 3mm; }
+
+.page-footer {
+  position: absolute;
+  bottom: 10mm; left: 20mm; right: 20mm;
+  display: flex; justify-content: space-between;
+  font-size: 7.5pt; color: var(--muted);
+  border-top: 1px solid var(--cream-3); padding-top: 3mm;
+}
+.cover .page-footer { display: none; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="page cover">
+  <div class="cover-top">
+    <div class="brand-dot"></div>
+    <div class="brand-name">lumen</div>
+  </div>
+
+  <div class="cover-title">
+    <div class="cover-eyebrow">— Document II of III</div>
+    <h1>Site<br/><em>User Flow.</em></h1>
+    <p class="cover-sub">How visitors move through the marketing site — from landing to conversion — with the role of every section, the decision points, and the conversion paths.</p>
+  </div>
+
+  <div class="cover-meta">
+    <div><strong>Document</strong>User Flow v1.0</div>
+    <div><strong>Status</strong>Production</div>
+    <div><strong>Owner</strong>Growth + Design</div>
+    <div><strong>Updated</strong>May 2026</div>
+  </div>
+</div>
+
+<!-- ============ TOC ============ -->
+<div class="page">
+  <span class="section-tag">Contents</span>
+  <h1>The journey, in chapters.</h1>
+  <p class="lead">For marketing, product, and design teams who need a shared mental model of how visitors arrive, what they see, and where they go.</p>
+
+  <table style="margin-top: 10mm">
+    <tr><th>§</th><th>Section</th><th>Page</th></tr>
+    <tr><td>01</td><td>Personas — who arrives at the site</td><td>03</td></tr>
+    <tr><td>02</td><td>Entry points — how they get here</td><td>04</td></tr>
+    <tr><td>03</td><td>The full flow — top to bottom</td><td>05</td></tr>
+    <tr><td>04</td><td>Section anatomy I — Hero through Pillars</td><td>06</td></tr>
+    <tr><td>05</td><td>Section anatomy II — Anatomy through Stats</td><td>07</td></tr>
+    <tr><td>06</td><td>Section anatomy III — Methodology through Stories</td><td>08</td></tr>
+    <tr><td>07</td><td>Section anatomy IV — Pricing &amp; Newsletter</td><td>09</td></tr>
+    <tr><td>08</td><td>Conversion paths — the three exits</td><td>10</td></tr>
+    <tr><td>09</td><td>Decision moments &amp; objections</td><td>11</td></tr>
+    <tr><td>10</td><td>Drop-off mitigation &amp; success metrics</td><td>12</td></tr>
+  </table>
+
+  <div class="page-footer"><span>Lumen · User Flow</span><span>Contents · 02</span></div>
+</div>
+
+<!-- ============ 01 PERSONAS ============ -->
+<div class="page">
+  <span class="section-tag">01 · Personas</span>
+  <h1>Who lands on this page.</h1>
+  <p class="lead">Three primary personas. The site speaks to all of them, but with different signals in different sections.</p>
+
+  <div class="persona">
+    <div class="persona-avatar">M</div>
+    <div class="persona-body">
+      <h3>Maya — the operator</h3>
+      <p>Marketing manager at a mid-size SaaS. Non-technical. Tired of waiting on the data team for ad-hoc reports.</p>
+      <div class="persona-meta">
+        <span><strong>Looking for</strong> a tool I can use myself</span>
+        <span><strong>Fear</strong> too technical, will overwhelm me</span>
+      </div>
+      <div class="persona-meta">
+        <span><strong>Wants to see</strong> Lumen Ask demo + simple pricing</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="persona">
+    <div class="persona-avatar">D</div>
+    <div class="persona-body">
+      <h3>David — the analyst</h3>
+      <p>Senior data analyst at a scale-up. Drowning in ad-hoc requests. Wants leverage, not a toy.</p>
+      <div class="persona-meta">
+        <span><strong>Looking for</strong> governance + a real semantic layer</span>
+        <span><strong>Fear</strong> AI generates wrong SQL, breaks trust</span>
+      </div>
+      <div class="persona-meta">
+        <span><strong>Wants to see</strong> citations, the SQL view, lineage, certified content</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="persona">
+    <div class="persona-avatar">P</div>
+    <div class="persona-body">
+      <h3>Priya — the leader</h3>
+      <p>VP Ops or Head of Data at a public company. Buys software. Needs to justify decisions to a board.</p>
+      <div class="persona-meta">
+        <span><strong>Looking for</strong> credibility, security, ROI</span>
+        <span><strong>Fear</strong> another startup that disappears in 18 months</span>
+      </div>
+      <div class="persona-meta">
+        <span><strong>Wants to see</strong> stats, customer stories, SOC 2, enterprise tier</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer"><span>Lumen · User Flow</span><span>Personas · 03</span></div>
+</div>
+
+<!-- ============ 02 ENTRY POINTS ============ -->
+<div class="page">
+  <span class="section-tag">02 · Entry points</span>
+  <h1>How they get here.</h1>
+  <p class="lead">Five canonical entry paths, each with a different intent signal we honor with copy and CTAs.</p>
+
+  <table>
+    <tr><th>Source</th><th>Intent signal</th><th>What we surface first</th></tr>
+    <tr><td><strong>Organic search</strong> ("AI analytics platform")</td><td>Researching options</td><td>Hero promise + Lumen Ask demo + pricing</td></tr>
+    <tr><td><strong>Paid ads</strong> (Google, LinkedIn)</td><td>Comparing competitors</td><td>Customer stories, stats, "vs Tableau" if landing variants exist</td></tr>
+    <tr><td><strong>Direct / referral</strong> (word of mouth)</td><td>High intent</td><td>Skip to product details quickly — anatomy section, pricing</td></tr>
+    <tr><td><strong>Press / blog mention</strong></td><td>Curious, low intent</td><td>The thesis, the editorial promise — convince first, sell later</td></tr>
+    <tr><td><strong>Existing customer</strong></td><td>Coming for docs / pricing</td><td>Top-right sign-in + pricing in nav</td></tr>
+  </table>
+
+  <h2>UTM parameters &amp; first-fold tuning</h2>
+  <p>The site is designed to read well from any entry point but supports lightweight personalization via UTM. A future enhancement: swap the hero kicker text and customer story order based on the source.</p>
+
+  <h2>The masthead is the universal landing pad</h2>
+  <p>Regardless of source, every visitor lands at the masthead. <strong>"Sign in"</strong> and <strong>"Start free"</strong> are always present in the top-right. This means even high-intent visitors who arrived from a specific page have a one-click escape to conversion.</p>
+
+  <div class="page-footer"><span>Lumen · User Flow</span><span>Entry points · 04</span></div>
+</div>
+
+<!-- ============ 03 FULL FLOW ============ -->
+<div class="page">
+  <span class="section-tag">03 · The full flow</span>
+  <h1>End to end.</h1>
+  <p class="lead">Eleven moments. Each does one job in the journey from arrival to action.</p>
+
+  <div class="flow">
+    <div class="flow-row">
+      <div class="flow-step"><strong>Land</strong><span>Masthead</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><strong>Hook</strong><span>Hero + 3D engine</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><strong>Validate</strong><span>Trust bar</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><strong>Convince</strong><span>I. The thesis</span></div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step"><strong>Understand</strong><span>II. Three verbs</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><strong>See it work</strong><span>III. Specimen</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><strong>Hear it</strong><span>Pull quote</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><strong>Numbers</strong><span>IV. Stats</span></div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step"><strong>How</strong><span>V. Methodology</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><strong>Proof</strong><span>VI. Stories</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><strong>Decide</strong><span>VII. Pricing</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step terminal"><strong>ACT</strong><span>Start free / Demo</span></div>
+    </div>
+  </div>
+
+  <h2>Each scroll is a sales conversation</h2>
+  <p>The order mirrors how a salesperson would walk a prospect through Lumen on a call: <strong>set the stage → tell a story → prove the claim → show the work → quote the price → close.</strong> A visitor who reads top to bottom has heard the full pitch.</p>
+
+  <h2>Visitors can skip ahead</h2>
+  <p>The masthead has anchors to each section. High-intent visitors (developers, returning prospects) often jump directly to <strong>Pricing</strong> or <strong>Stories</strong>. The chapter indicator (top-right sticky, appears after the hero) reminds them where they are.</p>
+
+  <div class="page-footer"><span>Lumen · User Flow</span><span>Full flow · 05</span></div>
+</div>
+
+<!-- ============ 04 SECTIONS I ============ -->
+<div class="page">
+  <span class="section-tag">04 · Sections I</span>
+  <h1>Hero through Pillars.</h1>
+  <p class="lead">The first three moments. The job here is to earn the next scroll.</p>
+
+  <div class="section-anatomy">
+    <h3>Hero</h3>
+    <div class="goal">Goal — earn the second scroll in &lt; 8 seconds</div>
+    <p>Full-bleed warm-dark canvas. The Lumen Engine (3D) auto-rotates. The headline "<em>Light on every number.</em>" reads as a promise. Two CTAs: <strong>Start free</strong> (gold, primary) and <strong>Watch the 90-second demo</strong> (ghost). The 90-second demo is the lower-friction action for hesitant visitors.</p>
+  </div>
+
+  <div class="section-anatomy">
+    <h3>Trust bar</h3>
+    <div class="goal">Goal — borrow credibility</div>
+    <p>A marquee of 7 fictional customer names (Novastack, Orbital, Helix, Parallax &amp; Co., Quantum/X, Stratus, Vector) scrolling slowly. Subliminal: "real companies use this." Should be replaced with real customer logos as they're signed.</p>
+  </div>
+
+  <div class="section-anatomy">
+    <h3>I. The thesis</h3>
+    <div class="goal">Goal — set up the problem in a way only Lumen solves</div>
+    <p>Two-column editorial article. Left: pull-headline <em>"The dashboard was a halfway solution."</em> Right: three paragraphs of body copy explaining why dashboards required two-in-tension parties (builder + reader), and how Lumen's premise is different: the unit is the answer, not the dashboard.</p>
+    <p>This is the most important section after the hero. It tells a story that re-frames the category. By the end of this section, the visitor should think <strong>"oh — they're not selling another Tableau."</strong></p>
+  </div>
+
+  <div class="section-anatomy">
+    <h3>II. Three verbs (Pillars)</h3>
+    <div class="goal">Goal — make the product memorable</div>
+    <p>Three columns: <strong>See. Ask. Know.</strong> Each gets one paragraph and a "Explore" link. This is the elevator pitch. If a visitor remembers nothing else, they should remember three verbs.</p>
+    <table>
+      <tr><th>Verb</th><th>What it sells</th><th>CTA</th></tr>
+      <tr><td>See</td><td>Beautiful dashboards (table stakes)</td><td>Explore Boards →</td></tr>
+      <tr><td>Ask</td><td>NL → SQL (the differentiator)</td><td>Try Lumen Ask →</td></tr>
+      <tr><td>Know</td><td>AI insights, anomalies, forecasts (the wow)</td><td>See Lumen Watch →</td></tr>
+    </table>
+  </div>
+
+  <div class="page-footer"><span>Lumen · User Flow</span><span>Sections I · 06</span></div>
+</div>
+
+<!-- ============ 05 SECTIONS II ============ -->
+<div class="page">
+  <span class="section-tag">05 · Sections II</span>
+  <h1>Anatomy through Stats.</h1>
+  <p class="lead">The middle act. Show that the product actually works, then back it up with numbers.</p>
+
+  <div class="section-anatomy">
+    <h3>III. A specimen (Anatomy)</h3>
+    <div class="goal">Goal — show, don't tell</div>
+    <p>A real screenshot-style mock of Lumen Ask resolving a typical question, presented as "Fig. 1" with an italic caption. Includes the question, three KPI tiles, a line chart with forecast overlay, an AI-generated narrative summary, and source citations.</p>
+    <p>This section silently does two things at once: (1) demonstrates the product working, (2) shows that AI answers cite their sources — the key trust signal for David the analyst.</p>
+  </div>
+
+  <div class="section-anatomy">
+    <h3>Pull quote</h3>
+    <div class="goal">Goal — emotional validation</div>
+    <p>A centered, italic Fraunces quote at large size from Diane Reyes at Novastack: <em>"Lumen replaced two BI tools and three full-time analysts on dashboarding duty. The whole team self-serves now. I got my engineers back."</em></p>
+    <p>This testimonial speaks to two ROI levers — tool consolidation and headcount efficiency — which is what Priya the VP needs to justify the purchase upward.</p>
+  </div>
+
+  <div class="section-anatomy">
+    <h3>IV. By the numbers (Stats)</h3>
+    <div class="goal">Goal — quantitative proof</div>
+    <p>Four hairline-bordered stat cells:</p>
+    <table>
+      <tr><th>Stat</th><th>What it proves</th></tr>
+      <tr><td><strong>98%</strong> find first chart in &lt; 5 min</td><td>Onboarding works (counters Maya's fear of complexity)</td></tr>
+      <tr><td><strong>14×</strong> faster than dashboards-by-hand</td><td>Time ROI (Priya's board justification)</td></tr>
+      <tr><td><strong>200+</strong> connectors out of the box</td><td>Integration confidence (David's concern)</td></tr>
+      <tr><td><strong>99.94%</strong> uptime, SOC 2 audited</td><td>Enterprise readiness (Priya's compliance)</td></tr>
+    </table>
+  </div>
+
+  <div class="page-footer"><span>Lumen · User Flow</span><span>Sections II · 07</span></div>
+</div>
+
+<!-- ============ 06 SECTIONS III ============ -->
+<div class="page">
+  <span class="section-tag">06 · Sections III</span>
+  <h1>Methodology through Stories.</h1>
+  <p class="lead">The closing third. Explain the workflow, then prove it with peer evidence.</p>
+
+  <div class="section-anatomy">
+    <h3>V. Methodology (numbered list)</h3>
+    <div class="goal">Goal — reduce perceived implementation effort</div>
+    <p>A four-step numbered list with monospace leading-zero counters. Each step has one bolded leading word:</p>
+    <table>
+      <tr><th>Step</th><th>Hook</th></tr>
+      <tr><td><strong>01 Connect</strong></td><td>Read-only role, never copies your data</td></tr>
+      <tr><td><strong>02 Model</strong></td><td>Semantic layer = single source of truth</td></tr>
+      <tr><td><strong>03 Ask</strong></td><td>Anyone types a question; cites sources</td></tr>
+      <tr><td><strong>04 Know</strong></td><td>Pin, share, or let Watch alert you</td></tr>
+    </table>
+    <p>The reassuring detail is "<em>never copies your data</em>" — the strongest objection from data leaders is "where does my data live?" This section answers it in step 01.</p>
+  </div>
+
+  <div class="section-anatomy">
+    <h3>VI. Dispatches (Stories)</h3>
+    <div class="goal">Goal — social proof with depth</div>
+    <p>Four customer story cards, each with an uppercase company tag, an italic-headline quote, a one-line outcome, and a "Read the story →" link. Two stories per row.</p>
+    <p>Diversity across stories is intentional: SaaS, fintech, healthcare, media. Each persona finds someone like themselves.</p>
+    <table>
+      <tr><th>Story</th><th>Persona it resonates with</th></tr>
+      <tr><td>Novastack — replaced tools + analyst headcount</td><td>Priya (the leader)</td></tr>
+      <tr><td>Orbital — Lumen Watch caught outage before pager</td><td>David (the analyst)</td></tr>
+      <tr><td>Helix — embedded white-label in one afternoon</td><td>Engineering leaders (secondary)</td></tr>
+      <tr><td>Parallax — non-technical editor built her own dashboard</td><td>Maya (the operator)</td></tr>
+    </table>
+  </div>
+
+  <div class="page-footer"><span>Lumen · User Flow</span><span>Sections III · 08</span></div>
+</div>
+
+<!-- ============ 07 SECTIONS IV ============ -->
+<div class="page">
+  <span class="section-tag">07 · Sections IV</span>
+  <h1>Pricing &amp; Newsletter.</h1>
+  <p class="lead">The decision and the consolation. Designed to convert ready buyers and capture undecided visitors.</p>
+
+  <div class="section-anatomy">
+    <h3>VII. Pricing (Terms of subscription)</h3>
+    <div class="goal">Goal — convert ready buyers, route unready ones</div>
+    <p>An editorial 4-column comparison table — feature row × plan column. The middle plan ("Team") is marked <strong>Most popular</strong> via a gold tab. Each plan ends with a CTA:</p>
+    <table>
+      <tr><th>Plan</th><th>Price</th><th>CTA</th><th>Routing</th></tr>
+      <tr><td>Starter</td><td>Free, forever</td><td>Get started</td><td>Self-serve signup</td></tr>
+      <tr><td>Team</td><td>$24 / user / month</td><td>Start 14-day trial</td><td>Self-serve signup, billing capture</td></tr>
+      <tr><td>Enterprise</td><td>Custom</td><td>Contact sales</td><td>Sales-assisted, demo booking</td></tr>
+    </table>
+    <p><strong>Pricing transparency</strong> is the strongest credibility signal here — most enterprise AI tools refuse to publish numbers, which signals desperation. Lumen leads with a confident $24/user.</p>
+  </div>
+
+  <div class="section-anatomy">
+    <h3>Newsletter (The dispatch)</h3>
+    <div class="goal">Goal — capture undecided visitors</div>
+    <p>A quiet warm-dark section with a centered headline ("<em>A monthly note on analytics, AI, and the craft of clarity.</em>") and an email field with a gold submit button.</p>
+    <p>This is the consolation prize for the 95% of visitors who won't convert today. Anyone who signs up enters a low-pressure nurture sequence. Counter-positioning: explicitly editorial, explicitly not marketing email.</p>
+  </div>
+
+  <div class="section-anatomy">
+    <h3>Footer</h3>
+    <div class="goal">Goal — final nav, credibility, exit</div>
+    <p>5 columns — brand statement + Product / Company / Resources / Legal. Italic brand line ("Light on every number. Built quietly in Beirut &amp; San Francisco."). Includes Privacy, Terms, GDPR, DPA links — important for enterprise buyers vetting the company.</p>
+  </div>
+
+  <div class="page-footer"><span>Lumen · User Flow</span><span>Sections IV · 09</span></div>
+</div>
+
+<!-- ============ 08 CONVERSION ============ -->
+<div class="page">
+  <span class="section-tag">08 · Conversion paths</span>
+  <h1>The three exits.</h1>
+  <p class="lead">Every visitor has three possible conversion outcomes. The site is structured to channel them gracefully.</p>
+
+  <div class="grid-3">
+    <div class="card card-dark">
+      <h3>1. Start free</h3>
+      <p>Self-serve. Maya or David clicks "Start free" anywhere on the page (masthead, hero, pricing). Lands at the signup wizard. Onboarded in &lt;5 minutes via the brand book's promised flow.</p>
+    </div>
+    <div class="card card-dark">
+      <h3>2. Book demo</h3>
+      <p>Sales-assisted. Priya or her procurement team click "Contact sales" from Enterprise pricing, or "Watch demo" from the hero. Routes to a calendar booking + qualification form.</p>
+    </div>
+    <div class="card card-dark">
+      <h3>3. Subscribe</h3>
+      <p>Soft conversion. Anyone leaves their email in the newsletter form, enters a 6-email nurture sequence, may convert in 14–60 days.</p>
+    </div>
+  </div>
+
+  <h2>CTA frequency</h2>
+  <table>
+    <tr><th>Section</th><th>Primary CTA</th><th>Secondary CTA</th></tr>
+    <tr><td>Masthead (sticky)</td><td>Start free</td><td>Sign in</td></tr>
+    <tr><td>Hero</td><td>Start free</td><td>Watch the 90-second demo</td></tr>
+    <tr><td>Pillars (Three verbs)</td><td>Explore Boards / Try Ask / See Watch (all section-anchor)</td><td>—</td></tr>
+    <tr><td>Pricing (per plan)</td><td>Get started / Start trial / Contact sales</td><td>—</td></tr>
+    <tr><td>Newsletter</td><td>Subscribe</td><td>—</td></tr>
+    <tr><td>Footer</td><td>(navigational)</td><td>—</td></tr>
+  </table>
+  <p><strong>Total primary CTAs:</strong> 5 high-intent CTAs ("Start free" or equivalent). <strong>Total secondary:</strong> 2. We never crowd the page with conversion asks.</p>
+
+  <div class="page-footer"><span>Lumen · User Flow</span><span>Conversion paths · 10</span></div>
+</div>
+
+<!-- ============ 09 DECISIONS ============ -->
+<div class="page">
+  <span class="section-tag">09 · Decision moments</span>
+  <h1>Where they pause.<br/><em>What we say.</em></h1>
+  <p class="lead">Six predictable objections happen between landing and converting. Each section is designed to handle a specific one.</p>
+
+  <table>
+    <tr><th>Where they pause</th><th>The objection</th><th>Where the site answers it</th></tr>
+    <tr><td>After hero</td><td>"Is this just another Tableau?"</td><td>I. The thesis re-frames the category</td></tr>
+    <tr><td>After thesis</td><td>"OK but what is it really?"</td><td>II. Three verbs gives the elevator pitch</td></tr>
+    <tr><td>After pillars</td><td>"Does it actually work?"</td><td>III. Specimen shows a real query</td></tr>
+    <tr><td>After specimen</td><td>"Can I trust the AI's answer?"</td><td>The mock shows source citations</td></tr>
+    <tr><td>After stats</td><td>"What's the implementation cost?"</td><td>V. Methodology — 4 steps, no data copy</td></tr>
+    <tr><td>After stories</td><td>"Is it secure enough for us?"</td><td>VII. Pricing — SOC 2 in Enterprise tier</td></tr>
+  </table>
+
+  <h2>The trust ladder</h2>
+  <p>Each section adds a layer of credibility, building cumulatively to the pricing decision:</p>
+  <ul class="clean">
+    <li><strong>Hero</strong> — promise (the dream)</li>
+    <li><strong>Trust bar</strong> — others use it (peer signal)</li>
+    <li><strong>Thesis</strong> — a clear point of view (intellectual credibility)</li>
+    <li><strong>Pillars</strong> — clear product structure</li>
+    <li><strong>Specimen</strong> — it actually works (functional credibility)</li>
+    <li><strong>Pull quote</strong> — emotional credibility (a real human said this)</li>
+    <li><strong>Stats</strong> — quantitative credibility</li>
+    <li><strong>Methodology</strong> — operational credibility (low effort)</li>
+    <li><strong>Stories</strong> — case credibility (your peers)</li>
+    <li><strong>Pricing</strong> — financial credibility (we know our worth)</li>
+  </ul>
+
+  <div class="callout">
+    <strong>The principle</strong>
+    A visitor at any scroll depth should have just been given <em>more</em> reason to keep going. The site never asks for more than it has earned.
+  </div>
+
+  <div class="page-footer"><span>Lumen · User Flow</span><span>Decision moments · 11</span></div>
+</div>
+
+<!-- ============ 10 METRICS ============ -->
+<div class="page">
+  <span class="section-tag">10 · Metrics</span>
+  <h1>What to measure.<br/><em>What to fix.</em></h1>
+  <p class="lead">Eight key metrics. Each maps to a specific section's job.</p>
+
+  <h2>North-star metrics</h2>
+  <table>
+    <tr><th>Metric</th><th>Target</th><th>What it measures</th></tr>
+    <tr><td>Visit → Start free</td><td>3.5%+</td><td>Top-of-funnel efficiency</td></tr>
+    <tr><td>Visit → Demo booked</td><td>0.8%+</td><td>Enterprise pipeline</td></tr>
+    <tr><td>Visit → Email captured</td><td>5%+</td><td>Soft funnel</td></tr>
+    <tr><td>Time on page (avg)</td><td>2:30+</td><td>Editorial engagement</td></tr>
+    <tr><td>Scroll depth to pricing</td><td>40%+</td><td>Content quality</td></tr>
+  </table>
+
+  <h2>Section-level drop-off signals</h2>
+  <table>
+    <tr><th>Drop point</th><th>Likely cause</th><th>Fix</th></tr>
+    <tr><td>&lt; 5% scroll past hero</td><td>Headline/3D not earning the scroll</td><td>A/B test the headline; simplify the 3D</td></tr>
+    <tr><td>&lt; 30% reach Pricing</td><td>Middle of page is dragging</td><td>Tighten Thesis copy; shorten Methodology</td></tr>
+    <tr><td>Pricing bounce</td><td>Pricing shock</td><td>Add ROI calculator; expand free tier</td></tr>
+    <tr><td>Demo form abandonment</td><td>Too many fields</td><td>3 fields only on demo booking</td></tr>
+  </table>
+
+  <h2>Edge cases</h2>
+  <ul class="clean">
+    <li><strong>Mobile-first visitors</strong> — chapter indicator hides; ensure key CTAs are still tap-friendly</li>
+    <li><strong>Slow connections</strong> — 3D engine should not block first paint; fonts use <code>font-display: swap</code></li>
+    <li><strong>JavaScript disabled</strong> — all content readable, only 3D and reveals miss</li>
+    <li><strong>Returning visitors</strong> — masthead "Sign in" should be prominent</li>
+    <li><strong>Press / blog visitors</strong> — soft, intellectual sections (Thesis, Pull quote) read well in isolation if they only see one fold</li>
+  </ul>
+
+  <div class="callout">
+    <strong>The conversion equation</strong>
+    Visit × scroll-rate × CTA-rate × form-completion = customers. The site optimizes scroll-rate (via editorial copy) and CTA-rate (via accumulated trust). The signup wizard handles form completion.
+  </div>
+
+  <div class="page-footer"><span>Lumen · User Flow</span><span>Metrics · 12</span></div>
+</div>
+
+</body>
+</html>
