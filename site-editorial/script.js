@@ -75,6 +75,41 @@
     Array.from(clone.children).forEach(c => trustRow.appendChild(c.cloneNode(true)));
   }
 
+  /* ============ NEWSLETTER FORM → backend ============ */
+  const newsletterForm = document.getElementById('newsletterForm');
+  const newsletterStatus = document.getElementById('newsletterStatus');
+  if (newsletterForm) {
+    newsletterForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = newsletterForm.querySelector('input').value.trim();
+      if (!email) return;
+      newsletterStatus.textContent = 'Sending…';
+      newsletterStatus.style.color = '#B8AC9A';
+      try {
+        // Relative URL — works when served by the FastAPI backend at :8000.
+        // If opened from file://, falls back to absolute localhost URL.
+        const base = location.protocol === 'file:' ? 'http://localhost:8000' : '';
+        const r = await fetch(base + '/api/newsletter/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+        const json = await r.json();
+        if (r.ok) {
+          newsletterStatus.textContent = '✓ ' + json.message;
+          newsletterStatus.style.color = '#FFD56B';
+          newsletterForm.querySelector('input').value = '';
+        } else {
+          newsletterStatus.textContent = 'Could not subscribe. Please try again.';
+          newsletterStatus.style.color = '#E97A5E';
+        }
+      } catch {
+        newsletterStatus.textContent = 'Backend not running. Start it with: cd backend && python main.py';
+        newsletterStatus.style.color = '#E97A5E';
+      }
+    });
+  }
+
   /* ================================================================
      THE LUMEN ENGINE — 3D SCENE
      ================================================================ */

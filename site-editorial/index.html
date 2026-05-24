@@ -500,10 +500,11 @@
     <p style="font-family: var(--serif); font-size: 18px; font-style: italic; color: rgba(250,248,243,0.7); margin: 28px auto 36px; max-width: 480px;">
       One email a month. No marketing. Just the field notes our team would share with a friend who runs a data team.
     </p>
-    <form class="newsletter-form">
-      <input type="email" placeholder="you@company.com" />
+    <form class="newsletter-form" id="newsletterForm">
+      <input type="email" placeholder="you@company.com" required />
       <button type="submit">Subscribe</button>
     </form>
+    <p id="newsletterStatus" style="margin-top:12px;font-size:13px;color:var(--brand);min-height:18px"></p>
     <p class="newsletter-fine">Free · Unsubscribe in one click · 8,400 readers</p>
   </div>
 </section>

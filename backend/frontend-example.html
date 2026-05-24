@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Lumen API · live demo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Inter', system-ui, sans-serif;
+    background: #0E0B07; color: #F5EFE3;
+    padding: 32px; min-height: 100vh;
+    line-height: 1.5;
+  }
+  h1 {
+    font-family: Georgia, serif;
+    font-size: 36px; font-weight: 500; letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  h1 em { color: #FFD56B; font-style: italic; }
+  .sub { color: #B8AC9A; margin-bottom: 32px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 1100px; }
+  .card {
+    background: #16110B; border: 1px solid rgba(245,239,227,0.08);
+    border-radius: 12px; padding: 20px;
+  }
+  .card h2 {
+    font-family: Georgia, serif; font-weight: 500;
+    font-size: 18px; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card h2::before {
+    content: ''; width: 8px; height: 8px; border-radius: 50%;
+    background: #FFD56B; box-shadow: 0 0 8px rgba(255,213,107,0.5);
+  }
+  button {
+    background: #FFD56B; color: #0E0B07;
+    border: none; border-radius: 100px;
+    padding: 8px 16px; font-weight: 600; cursor: pointer;
+    margin-right: 8px; margin-bottom: 8px;
+    transition: transform 120ms, box-shadow 200ms;
+    font-size: 13px;
+  }
+  button:hover { transform: translateY(-1px); box-shadow: 0 0 20px rgba(255,213,107,0.4); }
+  button.ghost {
+    background: transparent; color: #F5EFE3;
+    border: 1px solid rgba(245,239,227,0.14);
+  }
+  button.ghost:hover { background: rgba(245,239,227,0.04); }
+  input {
+    background: #0E0B07; border: 1px solid rgba(245,239,227,0.14);
+    color: #F5EFE3; padding: 8px 14px; border-radius: 100px;
+    font: inherit; flex: 1; outline: none;
+    margin-right: 8px;
+  }
+  input:focus { border-color: #FFD56B; }
+  pre {
+    background: #0E0B07; border: 1px solid rgba(245,239,227,0.08);
+    border-radius: 8px; padding: 12px; overflow: auto;
+    font-family: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+    font-size: 12px; line-height: 1.5; color: #B8AC9A;
+    max-height: 280px; margin-top: 8px;
+  }
+  pre.success { border-color: rgba(94, 250, 140, 0.3); }
+  pre.error   { border-color: rgba(233, 122, 94, 0.4); color: #E97A5E; }
+  .row { display: flex; align-items: center; margin-top: 8px; }
+  .badge {
+    display: inline-block; padding: 2px 8px;
+    background: rgba(255,213,107,0.12); color: #FFD56B;
+    border-radius: 100px; font-size: 11px; font-weight: 600;
+    margin-left: 6px;
+  }
+  .ts { font-size: 11px; color: #7A6F60; font-family: 'JetBrains Mono', monospace; }
+</style>
+</head>
+<body>
+
+<h1>Lumen API · <em>live demo</em></h1>
+<p class="sub">Click any button. The output below shows the real JSON response from the mock backend at <code>http://localhost:8000</code>.</p>
+
+<div class="grid">
+
+  <div class="card">
+    <h2>Health check</h2>
+    <button onclick="call('GET', '/api/health', null, 'out1')">GET /api/health</button>
+    <button onclick="call('GET', '/api/_stats', null, 'out1')" class="ghost">GET /api/_stats</button>
+    <pre id="out1">Click a button to see the response.</pre>
+  </div>
+
+  <div class="card">
+    <h2>Workspace home</h2>
+    <button onclick="call('GET', '/api/workspace/home', null, 'out2')">GET /api/workspace/home</button>
+    <button onclick="call('GET', '/api/boards', null, 'out2')" class="ghost">List boards</button>
+    <pre id="out2">—</pre>
+  </div>
+
+  <div class="card">
+    <h2>Ask the AI</h2>
+    <div class="row">
+      <input id="q" placeholder="Ask anything…" value="Show me Q1 revenue by region" />
+      <button onclick="ask()">Send</button>
+    </div>
+    <pre id="out3">—</pre>
+  </div>
+
+  <div class="card">
+    <h2>Admin actions</h2>
+    <button onclick="call('GET', '/api/admin/overview', null, 'out4')">Overview</button>
+    <button onclick="call('GET', '/api/admin/companies', null, 'out4')" class="ghost">List companies</button>
+    <button onclick="call('POST', '/api/admin/companies/wsp_acme/pause', {reason:'payment-pending'}, 'out4')" class="ghost">Pause Acme</button>
+    <button onclick="call('POST', '/api/admin/companies/wsp_acme/resume', null, 'out4')" class="ghost">Resume Acme</button>
+    <pre id="out4">—</pre>
+  </div>
+
+  <div class="card">
+    <h2>Marketing forms</h2>
+    <div class="row">
+      <input id="email" placeholder="you@company.com" value="hello@example.com" />
+      <button onclick="newsletter()">Subscribe</button>
+      <button onclick="trial()" class="ghost">Start trial</button>
+    </div>
+    <pre id="out5">—</pre>
+  </div>
+
+  <div class="card">
+    <h2>Insights, alerts, workflows</h2>
+    <button onclick="call('GET', '/api/insights', null, 'out6')">Spark insights</button>
+    <button onclick="call('GET', '/api/alerts', null, 'out6')" class="ghost">Watch alerts</button>
+    <button onclick="call('GET', '/api/workflows', null, 'out6')" class="ghost">Workflows</button>
+    <pre id="out6">—</pre>
+  </div>
+
+</div>
+
+<script>
+async function call(method, url, body, outId) {
+  const out = document.getElementById(outId);
+  const ts = new Date().toLocaleTimeString();
+  out.textContent = `→ ${method} ${url}\n  ${ts}`;
+  out.classList.remove('success', 'error');
+  try {
+    const opts = { method, headers: {'Content-Type': 'application/json'} };
+    if (body) opts.body = JSON.stringify(body);
+    const t0 = performance.now();
+    const r = await fetch(url, opts);
+    const dt = Math.round(performance.now() - t0);
+    const json = await r.json();
+    out.classList.add(r.ok ? 'success' : 'error');
+    out.textContent = `${method} ${url}  →  ${r.status}  ·  ${dt}ms  ·  ${ts}\n\n` + JSON.stringify(json, null, 2);
+  } catch (e) {
+    out.classList.add('error');
+    out.textContent = `${method} ${url}  →  ERROR\n\n${e.message}\n\nIs the backend running on :8000?`;
+  }
+}
+
+function ask() {
+  const q = document.getElementById('q').value;
+  call('POST', '/api/ask', { question: q }, 'out3');
+}
+
+function newsletter() {
+  const email = document.getElementById('email').value;
+  call('POST', '/api/newsletter/subscribe', { email }, 'out5');
+}
+
+function trial() {
+  const email = document.getElementById('email').value;
+  call('POST', '/api/trial', { email, workspace_name: 'Demo Workspace' }, 'out5');
+}
+</script>
+
+</body>
+</html>
