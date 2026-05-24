@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lumen — Workspace</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="app.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ============= SIDEBAR ============= -->
+  <aside class="sidebar">
+    <div class="sb-top">
+      <div class="workspace-switcher">
+        <div class="ws-avatar">N</div>
+        <div class="ws-info">
+          <div class="ws-name">Novastack</div>
+          <div class="ws-plan">Team plan</div>
+        </div>
+        <svg width="14" height="14" viewBox="0 0 14 14" class="ws-arrow"><path d="M3 5 L7 9 L11 5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      </div>
+
+      <button class="ask-launcher" data-view="ask">
+        <span class="ask-launcher-icon">⚡</span>
+        <span class="ask-launcher-text">Ask Lumen…</span>
+        <span class="kbd">⌘K</span>
+      </button>
+    </div>
+
+    <nav class="sb-nav">
+      <div class="sb-section">
+        <div class="sb-section-label">Workspace</div>
+        <a class="sb-link active" data-view="home"><svg viewBox="0 0 16 16" class="sb-icon"><path d="M2 8 L8 2 L14 8 V14 H10 V10 H6 V14 H2 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> Home</a>
+        <a class="sb-link" data-view="ask"><svg viewBox="0 0 16 16" class="sb-icon"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg> Ask</a>
+        <a class="sb-link" data-view="boards"><svg viewBox="0 0 16 16" class="sb-icon"><rect x="2" y="2" width="5" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="2" width="5" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="5" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="9" width="5" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg> Boards</a>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-section-label">AI tools</div>
+        <a class="sb-link" data-view="watch"><svg viewBox="0 0 16 16" class="sb-icon"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/></svg> Watch <span class="sb-badge">3</span></a>
+        <a class="sb-link" data-view="spark"><svg viewBox="0 0 16 16" class="sb-icon"><path d="M8 1 L10 6 L15 7 L10 9 L8 14 L6 9 L1 7 L6 6 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> Spark</a>
+        <a class="sb-link" data-view="forecast"><svg viewBox="0 0 16 16" class="sb-icon"><path d="M2 12 L6 8 L9 10 L14 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M11 4 L14 4 L14 7" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg> Forecast</a>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-section-label">Data</div>
+        <a class="sb-link" data-view="bridge"><svg viewBox="0 0 16 16" class="sb-icon"><path d="M2 5 C2 3, 3 2, 5 2 L11 2 C13 2, 14 3, 14 5 L14 11 C14 13, 13 14, 11 14 L5 14 C3 14, 2 13, 2 11 Z M2 8 L14 8 M8 2 L8 14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg> Sources</a>
+        <a class="sb-link" data-view="models"><svg viewBox="0 0 16 16" class="sb-icon"><rect x="2" y="3" width="12" height="3" rx="0.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="10" width="12" height="3" rx="0.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg> Models</a>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-section-label">Pinned boards</div>
+        <a class="sb-link sm"><span class="pin-dot" style="background:#3DD9D6"></span> Revenue overview</a>
+        <a class="sb-link sm"><span class="pin-dot" style="background:#9B6BFF"></span> Marketing funnel</a>
+        <a class="sb-link sm"><span class="pin-dot" style="background:#FF6B6B"></span> Customer health</a>
+        <a class="sb-link sm"><span class="pin-dot" style="background:#A6E22E"></span> Cohort retention</a>
+      </div>
+    </nav>
+
+    <div class="sb-bottom">
+      <a class="sb-link" data-view="settings"><svg viewBox="0 0 16 16" class="sb-icon"><circle cx="8" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1 V3 M8 13 V15 M1 8 H3 M13 8 H15 M3 3 L4.5 4.5 M11.5 11.5 L13 13 M3 13 L4.5 11.5 M11.5 4.5 L13 3" stroke="currentColor" stroke-width="1.5"/></svg> Settings</a>
+      <div class="sb-user">
+        <div class="avatar-sm">J</div>
+        <div class="user-info">
+          <div class="user-name">Jihad C.</div>
+          <div class="user-role">Owner</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============= MAIN ============= -->
+  <main class="main">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="breadcrumb" id="breadcrumb">
+        <span>Workspace</span>
+        <span class="bc-sep">/</span>
+        <span class="bc-current">Home</span>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" title="Search">
+          <svg viewBox="0 0 16 16" width="16"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11 L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-btn" title="Notifications">
+          <svg viewBox="0 0 16 16" width="16"><path d="M8 2 C5 2, 4 4, 4 7 V10 L3 12 H13 L12 10 V7 C12 4, 11 2, 8 2 Z M6 13 C6 14, 7 15, 8 15 C9 15, 10 14, 10 13" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          <span class="notif-dot"></span>
+        </button>
+        <button class="btn-primary-sm">Invite</button>
+        <div class="avatar-sm">J</div>
+      </div>
+    </header>
+
+    <!-- ============= VIEW: HOME ============= -->
+    <section class="view view-home active" data-view="home">
+      <div class="content">
+        <div class="hello">
+          <h1>Good morning, Jihad.</h1>
+          <p>Here's what's happening in your workspace today.</p>
+        </div>
+
+        <div class="quick-ask">
+          <span class="qa-icon">⚡</span>
+          <input type="text" placeholder="Ask Lumen anything — e.g. 'Why did revenue dip last Tuesday?'" />
+          <button class="btn-primary-sm">Ask</button>
+        </div>
+
+        <div class="qa-suggestions">
+          <span class="qa-sug">💡 Show me revenue by region this quarter</span>
+          <span class="qa-sug">📈 Forecast next month's signups</span>
+          <span class="qa-sug">🔍 What's driving the EMEA spike?</span>
+          <span class="qa-sug">📊 Top 10 customers by ARR</span>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Revenue today</span><span class="kpi-delta up">▲ 14.2%</span></div>
+            <div class="kpi-value">$48,210</div>
+            <svg class="kpi-spark" viewBox="0 0 120 30" preserveAspectRatio="none"><path d="M0,22 L20,18 L40,20 L60,12 L80,14 L100,8 L120,4" stroke="#3DD9D6" stroke-width="2" fill="none"/></svg>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Active users</span><span class="kpi-delta up">▲ 8.6%</span></div>
+            <div class="kpi-value">3,184</div>
+            <svg class="kpi-spark" viewBox="0 0 120 30" preserveAspectRatio="none"><path d="M0,20 L20,16 L40,18 L60,14 L80,10 L100,12 L120,6" stroke="#9B6BFF" stroke-width="2" fill="none"/></svg>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Conversion</span><span class="kpi-delta down">▼ 1.2%</span></div>
+            <div class="kpi-value">4.82%</div>
+            <svg class="kpi-spark" viewBox="0 0 120 30" preserveAspectRatio="none"><path d="M0,8 L20,10 L40,8 L60,14 L80,12 L100,16 L120,18" stroke="#FF6B6B" stroke-width="2" fill="none"/></svg>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">CAC</span><span class="kpi-delta up">▼ 4.1%</span></div>
+            <div class="kpi-value">$182</div>
+            <svg class="kpi-spark" viewBox="0 0 120 30" preserveAspectRatio="none"><path d="M0,8 L20,12 L40,14 L60,16 L80,18 L100,20 L120,22" stroke="#A6E22E" stroke-width="2" fill="none"/></svg>
+          </div>
+        </div>
+
+        <div class="home-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Recent boards</h3>
+              <a href="#" class="link-yellow">View all →</a>
+            </div>
+            <div class="boards-grid">
+              <a class="board-tile" data-view="board-detail">
+                <div class="board-thumb">
+                  <svg viewBox="0 0 100 50" preserveAspectRatio="none"><path d="M0,40 L20,30 L40,32 L60,18 L80,22 L100,10" stroke="#3DD9D6" stroke-width="2" fill="none"/><path d="M0,40 L20,30 L40,32 L60,18 L80,22 L100,10 L100,50 L0,50 Z" fill="#3DD9D6" opacity="0.15"/></svg>
+                </div>
+                <div class="board-meta">
+                  <div class="board-name">Revenue overview</div>
+                  <div class="board-sub">14 widgets · Updated 2h ago</div>
+                </div>
+              </a>
+              <a class="board-tile">
+                <div class="board-thumb">
+                  <svg viewBox="0 0 100 50" preserveAspectRatio="none"><rect x="5" y="20" width="10" height="25" fill="#9B6BFF" opacity="0.6"/><rect x="20" y="14" width="10" height="31" fill="#9B6BFF" opacity="0.7"/><rect x="35" y="22" width="10" height="23" fill="#9B6BFF" opacity="0.5"/><rect x="50" y="8" width="10" height="37" fill="#9B6BFF"/><rect x="65" y="16" width="10" height="29" fill="#9B6BFF" opacity="0.7"/><rect x="80" y="10" width="10" height="35" fill="#9B6BFF" opacity="0.9"/></svg>
+                </div>
+                <div class="board-meta">
+                  <div class="board-name">Marketing funnel</div>
+                  <div class="board-sub">8 widgets · Updated 5h ago</div>
+                </div>
+              </a>
+              <a class="board-tile">
+                <div class="board-thumb">
+                  <svg viewBox="0 0 100 50" preserveAspectRatio="none"><circle cx="25" cy="25" r="18" fill="none" stroke="#FF6B6B" stroke-width="6" stroke-dasharray="60 30"/><circle cx="75" cy="25" r="18" fill="none" stroke="#FFD56B" stroke-width="6" stroke-dasharray="40 50"/></svg>
+                </div>
+                <div class="board-meta">
+                  <div class="board-name">Customer health</div>
+                  <div class="board-sub">11 widgets · Updated 1d ago</div>
+                </div>
+              </a>
+              <a class="board-tile">
+                <div class="board-thumb">
+                  <svg viewBox="0 0 100 50" preserveAspectRatio="none">
+                    <rect x="0" y="0" width="20" height="50" fill="#A6E22E" opacity="0.9"/>
+                    <rect x="20" y="0" width="20" height="50" fill="#A6E22E" opacity="0.7"/>
+                    <rect x="40" y="0" width="20" height="50" fill="#A6E22E" opacity="0.5"/>
+                    <rect x="60" y="0" width="20" height="50" fill="#A6E22E" opacity="0.3"/>
+                    <rect x="80" y="0" width="20" height="50" fill="#A6E22E" opacity="0.15"/>
+                  </svg>
+                </div>
+                <div class="board-meta">
+                  <div class="board-name">Cohort retention</div>
+                  <div class="board-sub">6 widgets · Updated 3d ago</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Insights for you <span class="badge-ai">AI</span></h3>
+              <a href="#" class="link-yellow">See all →</a>
+            </div>
+            <div class="insights-list">
+              <div class="insight-item">
+                <div class="insight-bar" style="background:#FF6B6B"></div>
+                <div>
+                  <div class="insight-title">EMEA revenue dropped 22% yesterday</div>
+                  <div class="insight-sub">Driven by 3 SKUs: NS-204, NS-198, NS-211</div>
+                  <div class="insight-time">2h ago · severity: high</div>
+                </div>
+              </div>
+              <div class="insight-item">
+                <div class="insight-bar" style="background:#A6E22E"></div>
+                <div>
+                  <div class="insight-title">Signups in APAC up 38% week over week</div>
+                  <div class="insight-sub">Spike attributed to LinkedIn campaign "Q2-launch"</div>
+                  <div class="insight-time">5h ago · severity: info</div>
+                </div>
+              </div>
+              <div class="insight-item">
+                <div class="insight-bar" style="background:#9B6BFF"></div>
+                <div>
+                  <div class="insight-title">Conversion forecast: 4.5–5.1% next 7 days</div>
+                  <div class="insight-sub">Based on seasonality + paid spend trajectory</div>
+                  <div class="insight-time">8h ago · severity: info</div>
+                </div>
+              </div>
+              <div class="insight-item">
+                <div class="insight-bar" style="background:#FFD56B"></div>
+                <div>
+                  <div class="insight-title">Customer NS-19422 likely to churn</div>
+                  <div class="insight-sub">Engagement score dropped 60% in 14 days</div>
+                  <div class="insight-time">1d ago · severity: medium</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Workspace activity</h3>
+          </div>
+          <div class="activity">
+            <div class="act-row"><div class="avatar-sm sm-2">D</div><span><strong>Diane</strong> shared <em>Revenue overview</em> with the team</span><span class="act-time">12m ago</span></div>
+            <div class="act-row"><div class="avatar-sm sm-2 c2">M</div><span><strong>Marco</strong> created a new board <em>Q2 OKRs</em></span><span class="act-time">1h ago</span></div>
+            <div class="act-row"><div class="avatar-sm sm-2 c3">A</div><span><strong>Aisha</strong> connected a new source <em>Stripe production</em></span><span class="act-time">3h ago</span></div>
+            <div class="act-row"><div class="avatar-sm sm-2 c4">L</div><span><strong>Lumen</strong> auto-generated 4 insights from <em>fct_orders</em></span><span class="act-time">5h ago</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= VIEW: ASK ============= -->
+    <section class="view view-ask" data-view="ask">
+      <div class="ask-layout">
+        <aside class="ask-sidebar">
+          <button class="new-chat-btn">+ New conversation</button>
+          <div class="ask-history">
+            <div class="ah-section">Today</div>
+            <div class="ah-item active">Q1 revenue by region</div>
+            <div class="ah-item">Top customers by churn risk</div>
+            <div class="ah-item">EMEA signup analysis</div>
+            <div class="ah-section">Yesterday</div>
+            <div class="ah-item">Marketing spend ROI</div>
+            <div class="ah-item">Cohort retention curves</div>
+            <div class="ah-item">CAC by channel</div>
+            <div class="ah-section">Last week</div>
+            <div class="ah-item">Stripe payment failures</div>
+            <div class="ah-item">Feature adoption analysis</div>
+          </div>
+        </aside>
+
+        <div class="ask-main">
+          <div class="ask-thread" id="askThread">
+
+            <div class="msg msg-user">
+              <div class="msg-avatar">J</div>
+              <div class="msg-body">
+                <div class="msg-name">You</div>
+                <div class="msg-text">Show me Q1 revenue by region with a 30-day forecast</div>
+              </div>
+            </div>
+
+            <div class="msg msg-ai">
+              <div class="msg-avatar ai">⚡</div>
+              <div class="msg-body">
+                <div class="msg-name">Lumen <span class="badge-ai-sm">AI</span></div>
+                <div class="msg-text">Here's Q1 revenue broken down by region, with a forecast for the next 30 days based on seasonality and current trends.</div>
+
+                <div class="msg-card">
+                  <div class="msg-card-head">
+                    <strong>Revenue by region — Q1 2026 + forecast</strong>
+                    <span class="latency-pill">2.4s</span>
+                  </div>
+                  <div class="msg-kpis">
+                    <div class="mk"><span>EMEA</span><strong>$1.42M</strong><em class="up">+24%</em></div>
+                    <div class="mk"><span>Americas</span><strong>$1.86M</strong><em class="up">+9%</em></div>
+                    <div class="mk"><span>APAC</span><strong>$0.56M</strong><em class="up">+38%</em></div>
+                  </div>
+                  <svg class="msg-chart" viewBox="0 0 600 220" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3DD9D6" stop-opacity="0.4"/><stop offset="100%" stop-color="#3DD9D6" stop-opacity="0"/></linearGradient>
+                      <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9B6BFF" stop-opacity="0.3"/><stop offset="100%" stop-color="#9B6BFF" stop-opacity="0"/></linearGradient>
+                    </defs>
+                    <path d="M0,160 L60,140 L120,150 L180,110 L240,120 L300,90 L360,100 L420,60 L480,75 L540,50 L600,40 L600,220 L0,220 Z" fill="url(#g1)"/>
+                    <path d="M0,160 L60,140 L120,150 L180,110 L240,120 L300,90 L360,100 L420,60 L480,75 L540,50 L600,40" stroke="#3DD9D6" stroke-width="2.5" fill="none"/>
+                    <path d="M0,190 L60,180 L120,175 L180,160 L240,155 L300,140 L360,135 L420,120 L480,105 L540,95 L600,85 L600,220 L0,220 Z" fill="url(#g2)"/>
+                    <path d="M0,190 L60,180 L120,175 L180,160 L240,155 L300,140 L360,135 L420,120 L480,105 L540,95 L600,85" stroke="#9B6BFF" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>
+                  </svg>
+                  <div class="chart-legend">
+                    <span><i style="background:#3DD9D6"></i>Actual revenue</span>
+                    <span><i style="background:#9B6BFF"></i>Forecast (next 30 days)</span>
+                  </div>
+                </div>
+
+                <div class="msg-citations">
+                  <span class="cit-chip">📂 fct_orders</span>
+                  <span class="cit-chip">📂 dim_region</span>
+                  <span class="cit-chip">📅 2026-01-01 → 2026-03-31</span>
+                  <span class="cit-chip">🤖 Sonnet 4.6</span>
+                </div>
+
+                <div class="msg-actions">
+                  <button class="ma-btn">📌 Pin to board</button>
+                  <button class="ma-btn">🔗 Copy link</button>
+                  <button class="ma-btn">📄 View SQL</button>
+                  <button class="ma-btn">📤 Export CSV</button>
+                  <button class="ma-btn">👍</button>
+                  <button class="ma-btn">👎</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="msg msg-user">
+              <div class="msg-avatar">J</div>
+              <div class="msg-body">
+                <div class="msg-name">You</div>
+                <div class="msg-text">What's driving the EMEA growth?</div>
+              </div>
+            </div>
+
+            <div class="msg msg-ai">
+              <div class="msg-avatar ai">⚡</div>
+              <div class="msg-body">
+                <div class="msg-name">Lumen <span class="badge-ai-sm">AI</span></div>
+                <div class="msg-text">EMEA grew <strong>+24%</strong> in Q1, driven primarily by Germany and France. Three customer segments account for 78% of that growth:</div>
+                <div class="msg-card">
+                  <div class="driver-row"><span class="driver-label">Enterprise (Germany)</span><div class="driver-bar"><span style="width: 86%; background:#3DD9D6"></span></div><span class="driver-val">+$184k</span></div>
+                  <div class="driver-row"><span class="driver-label">Mid-market (France)</span><div class="driver-bar"><span style="width: 64%; background:#9B6BFF"></span></div><span class="driver-val">+$132k</span></div>
+                  <div class="driver-row"><span class="driver-label">SMB (UK)</span><div class="driver-bar"><span style="width: 42%; background:#A6E22E"></span></div><span class="driver-val">+$88k</span></div>
+                  <div class="driver-row"><span class="driver-label">Other</span><div class="driver-bar"><span style="width: 24%; background:#5B6478"></span></div><span class="driver-val">+$48k</span></div>
+                </div>
+                <div class="msg-actions">
+                  <button class="ma-btn">📌 Pin to board</button>
+                  <button class="ma-btn">📄 View SQL</button>
+                  <button class="ma-btn">👍</button>
+                  <button class="ma-btn">👎</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="ask-input">
+            <div class="ask-suggestions">
+              <button class="ask-sug">📊 Break down by sales rep</button>
+              <button class="ask-sug">⏱ Compare to Q4</button>
+              <button class="ask-sug">🎯 Forecast Q2</button>
+            </div>
+            <div class="ask-input-bar">
+              <span class="qa-icon">⚡</span>
+              <input type="text" placeholder="Ask a follow-up…" />
+              <button class="send-btn">Send →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= VIEW: BOARD DETAIL ============= -->
+    <section class="view view-board" data-view="board-detail">
+      <div class="content">
+        <div class="board-head">
+          <div>
+            <div class="board-title-row">
+              <h1>Revenue overview</h1>
+              <span class="badge-live">🟢 Live</span>
+            </div>
+            <p class="board-sub">14 widgets · Last refreshed 2 minutes ago · Owned by Diane Reyes</p>
+          </div>
+          <div class="board-actions">
+            <button class="btn-glass-sm">📥 Export</button>
+            <button class="btn-glass-sm">🔗 Share</button>
+            <button class="btn-glass-sm">+ Add widget</button>
+            <button class="btn-primary-sm">▶ Refresh</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-chip active">Last 90 days</div>
+          <div class="filter-chip">All regions</div>
+          <div class="filter-chip">All products</div>
+          <div class="filter-chip">All channels</div>
+          <button class="filter-add">+ Add filter</button>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Total revenue</span><span class="kpi-delta up">▲ 14.2%</span></div>
+            <div class="kpi-value">$3.84M</div>
+            <svg class="kpi-spark" viewBox="0 0 120 30" preserveAspectRatio="none"><path d="M0,22 L20,18 L40,20 L60,12 L80,14 L100,8 L120,4" stroke="#3DD9D6" stroke-width="2" fill="none"/></svg>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">New customers</span><span class="kpi-delta up">▲ 22.1%</span></div>
+            <div class="kpi-value">412</div>
+            <svg class="kpi-spark" viewBox="0 0 120 30" preserveAspectRatio="none"><path d="M0,20 L20,16 L40,18 L60,14 L80,10 L100,12 L120,6" stroke="#9B6BFF" stroke-width="2" fill="none"/></svg>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">ARR</span><span class="kpi-delta up">▲ 18.4%</span></div>
+            <div class="kpi-value">$14.2M</div>
+            <svg class="kpi-spark" viewBox="0 0 120 30" preserveAspectRatio="none"><path d="M0,24 L20,22 L40,20 L60,16 L80,12 L100,8 L120,4" stroke="#A6E22E" stroke-width="2" fill="none"/></svg>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Churn rate</span><span class="kpi-delta up">▼ 0.8%</span></div>
+            <div class="kpi-value">2.1%</div>
+            <svg class="kpi-spark" viewBox="0 0 120 30" preserveAspectRatio="none"><path d="M0,8 L20,10 L40,12 L60,14 L80,16 L100,18 L120,22" stroke="#FFD56B" stroke-width="2" fill="none"/></svg>
+          </div>
+        </div>
+
+        <div class="widget-grid">
+          <div class="widget w-large">
+            <div class="widget-head"><h4>Revenue over time</h4><button class="widget-menu">⋯</button></div>
+            <svg class="widget-chart" viewBox="0 0 600 240" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3DD9D6" stop-opacity="0.35"/><stop offset="100%" stop-color="#3DD9D6" stop-opacity="0"/></linearGradient>
+              </defs>
+              <g class="grid">
+                <line x1="0" y1="60" x2="600" y2="60" stroke="#1f2440" stroke-width="1"/>
+                <line x1="0" y1="120" x2="600" y2="120" stroke="#1f2440" stroke-width="1"/>
+                <line x1="0" y1="180" x2="600" y2="180" stroke="#1f2440" stroke-width="1"/>
+              </g>
+              <path d="M0,200 C50,180 100,170 150,150 S250,120 300,110 S450,80 500,60 S590,40 600,30 L600,240 L0,240 Z" fill="url(#bg1)"/>
+              <path d="M0,200 C50,180 100,170 150,150 S250,120 300,110 S450,80 500,60 S590,40 600,30" stroke="#3DD9D6" stroke-width="2.5" fill="none"/>
+            </svg>
+          </div>
+
+          <div class="widget">
+            <div class="widget-head"><h4>By region</h4><button class="widget-menu">⋯</button></div>
+            <div class="bar-list">
+              <div class="bl-row"><span class="bl-name">Americas</span><div class="bl-bar"><span style="width:92%; background:#3DD9D6"></span></div><span class="bl-val">$1.86M</span></div>
+              <div class="bl-row"><span class="bl-name">EMEA</span><div class="bl-bar"><span style="width:74%; background:#9B6BFF"></span></div><span class="bl-val">$1.42M</span></div>
+              <div class="bl-row"><span class="bl-name">APAC</span><div class="bl-bar"><span style="width:32%; background:#A6E22E"></span></div><span class="bl-val">$0.56M</span></div>
+            </div>
+          </div>
+
+          <div class="widget">
+            <div class="widget-head"><h4>By plan tier</h4><button class="widget-menu">⋯</button></div>
+            <div class="donut-wrap">
+              <svg class="donut" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#1f2440" stroke-width="14"/>
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#3DD9D6" stroke-width="14" stroke-dasharray="138 252" stroke-dashoffset="0" transform="rotate(-90 50 50)"/>
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#9B6BFF" stroke-width="14" stroke-dasharray="76 252" stroke-dashoffset="-138" transform="rotate(-90 50 50)"/>
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#FFD56B" stroke-width="14" stroke-dasharray="38 252" stroke-dashoffset="-214" transform="rotate(-90 50 50)"/>
+              </svg>
+              <div class="donut-legend">
+                <div><i style="background:#3DD9D6"></i>Enterprise — 55%</div>
+                <div><i style="background:#9B6BFF"></i>Team — 30%</div>
+                <div><i style="background:#FFD56B"></i>Starter — 15%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="widget w-wide">
+            <div class="widget-head"><h4>Top customers by ARR</h4><button class="widget-menu">⋯</button></div>
+            <table class="data-table">
+              <thead><tr><th>Customer</th><th>Plan</th><th>ARR</th><th>Δ vs Q4</th><th>Health</th></tr></thead>
+              <tbody>
+                <tr><td><div class="cust"><div class="avatar-sm c2">A</div>Acme Corp</div></td><td>Enterprise</td><td class="mono">$248,000</td><td class="up">+12%</td><td><span class="health good">●</span> Healthy</td></tr>
+                <tr><td><div class="cust"><div class="avatar-sm c3">G</div>Globex Inc</div></td><td>Enterprise</td><td class="mono">$182,400</td><td class="up">+8%</td><td><span class="health good">●</span> Healthy</td></tr>
+                <tr><td><div class="cust"><div class="avatar-sm c4">I</div>Initech</div></td><td>Team</td><td class="mono">$96,000</td><td class="down">-4%</td><td><span class="health warn">●</span> At risk</td></tr>
+                <tr><td><div class="cust"><div class="avatar-sm c2">U</div>Umbrella</div></td><td>Enterprise</td><td class="mono">$84,200</td><td class="up">+18%</td><td><span class="health good">●</span> Healthy</td></tr>
+                <tr><td><div class="cust"><div class="avatar-sm c3">S</div>Stark Industries</div></td><td>Team</td><td class="mono">$62,800</td><td class="up">+22%</td><td><span class="health good">●</span> Healthy</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="widget">
+            <div class="widget-head"><h4>Conversion funnel</h4><button class="widget-menu">⋯</button></div>
+            <div class="funnel">
+              <div class="fn-step" style="width:100%; background:#3DD9D6"><span>Visitors</span><strong>184,210</strong></div>
+              <div class="fn-step" style="width:78%; background:#3DD9D6dd"><span>Signups</span><strong>14,820</strong></div>
+              <div class="fn-step" style="width:52%; background:#9B6BFF"><span>Activated</span><strong>5,640</strong></div>
+              <div class="fn-step" style="width:28%; background:#9B6BFFdd"><span>Paid</span><strong>1,420</strong></div>
+              <div class="fn-step" style="width:18%; background:#FFD56B"><span>Retained</span><strong>892</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= VIEW: WATCH ============= -->
+    <section class="view view-watch" data-view="watch">
+      <div class="content">
+        <div class="page-head">
+          <div>
+            <h1>Watch</h1>
+            <p>Anomalies and alerts across your metrics. Lumen scans hourly.</p>
+          </div>
+          <button class="btn-primary-sm">+ Add metric</button>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-chip active">All severity</div>
+          <div class="filter-chip">High <span class="dot-coral">3</span></div>
+          <div class="filter-chip">Medium <span class="dot-yellow">7</span></div>
+          <div class="filter-chip">Info <span class="dot-cyan">12</span></div>
+        </div>
+
+        <div class="alert-list">
+          <article class="alert sev-high">
+            <div class="alert-sev"><span class="dot dot-red"></span> HIGH</div>
+            <div class="alert-body">
+              <h3>EMEA revenue dropped 22% vs. 7-day baseline</h3>
+              <p>Detected at 14:32 UTC. Driven by SKUs <code>NS-204</code>, <code>NS-198</code>, <code>NS-211</code>. Likely cause: stock-out in EU warehouse.</p>
+              <div class="alert-meta">
+                <span>Metric: <strong>daily_revenue_emea</strong></span>
+                <span>Confidence: <strong>94%</strong></span>
+                <span>z-score: <strong>-3.8</strong></span>
+              </div>
+            </div>
+            <svg class="alert-chart" viewBox="0 0 200 60" preserveAspectRatio="none">
+              <path d="M0,20 L20,18 L40,22 L60,20 L80,18 L100,22 L120,20 L140,24 L160,28 L180,48 L200,52" stroke="#FF6B6B" stroke-width="2" fill="none"/>
+              <circle cx="180" cy="48" r="4" fill="#FF6B6B"/>
+              <circle cx="200" cy="52" r="4" fill="#FF6B6B"/>
+            </svg>
+          </article>
+
+          <article class="alert sev-info">
+            <div class="alert-sev"><span class="dot dot-cyan"></span> INFO</div>
+            <div class="alert-body">
+              <h3>APAC signups +38% week over week</h3>
+              <p>Sustained spike across Singapore and Japan. Correlated with LinkedIn campaign launch on 05-14.</p>
+              <div class="alert-meta">
+                <span>Metric: <strong>signups_apac</strong></span>
+                <span>Confidence: <strong>89%</strong></span>
+                <span>z-score: <strong>+3.1</strong></span>
+              </div>
+            </div>
+            <svg class="alert-chart" viewBox="0 0 200 60" preserveAspectRatio="none">
+              <path d="M0,40 L20,38 L40,42 L60,38 L80,36 L100,32 L120,28 L140,22 L160,16 L180,12 L200,8" stroke="#3DD9D6" stroke-width="2" fill="none"/>
+              <circle cx="200" cy="8" r="4" fill="#3DD9D6"/>
+            </svg>
+          </article>
+
+          <article class="alert sev-med">
+            <div class="alert-sev"><span class="dot dot-yellow"></span> MEDIUM</div>
+            <div class="alert-body">
+              <h3>Customer NS-19422 engagement dropped 60%</h3>
+              <p>Daily active sessions fell from avg 12 to 4 over 14 days. Churn risk score: high.</p>
+              <div class="alert-meta">
+                <span>Metric: <strong>customer_engagement_score</strong></span>
+                <span>Confidence: <strong>76%</strong></span>
+              </div>
+            </div>
+            <svg class="alert-chart" viewBox="0 0 200 60" preserveAspectRatio="none">
+              <path d="M0,12 L20,14 L40,16 L60,18 L80,22 L100,28 L120,34 L140,40 L160,46 L180,48 L200,50" stroke="#FFD56B" stroke-width="2" fill="none"/>
+            </svg>
+          </article>
+
+          <article class="alert sev-high">
+            <div class="alert-sev"><span class="dot dot-red"></span> HIGH</div>
+            <div class="alert-body">
+              <h3>Stripe payment failure rate jumped to 4.8%</h3>
+              <p>Spike began 03:14 UTC. Concentrated in EU card network. Possible Stripe outage or BIN-level issue.</p>
+              <div class="alert-meta">
+                <span>Metric: <strong>stripe_failure_rate</strong></span>
+                <span>Confidence: <strong>97%</strong></span>
+                <span>z-score: <strong>+4.2</strong></span>
+              </div>
+            </div>
+            <svg class="alert-chart" viewBox="0 0 200 60" preserveAspectRatio="none">
+              <path d="M0,48 L20,46 L40,48 L60,46 L80,48 L100,46 L120,44 L140,30 L160,18 L180,12 L200,8" stroke="#FF6B6B" stroke-width="2" fill="none"/>
+              <circle cx="200" cy="8" r="4" fill="#FF6B6B"/>
+            </svg>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= VIEW: SPARK ============= -->
+    <section class="view view-spark" data-view="spark">
+      <div class="content">
+        <div class="page-head">
+          <div>
+            <h1>Spark <span class="badge-ai">AI</span></h1>
+            <p>Automatically generated insights from your data. Reads like a daily briefing.</p>
+          </div>
+          <button class="btn-glass-sm">⚙ Configure</button>
+        </div>
+
+        <div class="spark-grid">
+          <article class="spark-card big">
+            <div class="spark-tag">📈 Trend</div>
+            <h3>Revenue growth is accelerating, led by EMEA</h3>
+            <p>Q1 closed at <strong>$3.84M</strong>, up 14.2% over Q4. The story isn't volume — it's mix. EMEA grew 24% while Americas grew 9%, suggesting the European GTM playbook is finally working. If this holds, EMEA will overtake Americas by Q4 2026.</p>
+            <svg class="spark-chart" viewBox="0 0 400 120" preserveAspectRatio="none">
+              <defs><linearGradient id="sg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3DD9D6" stop-opacity="0.3"/><stop offset="100%" stop-color="#3DD9D6" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0,80 L50,75 L100,70 L150,55 L200,50 L250,38 L300,28 L350,18 L400,10 L400,120 L0,120 Z" fill="url(#sg1)"/>
+              <path d="M0,80 L50,75 L100,70 L150,55 L200,50 L250,38 L300,28 L350,18 L400,10" stroke="#3DD9D6" stroke-width="2.5" fill="none"/>
+            </svg>
+          </article>
+
+          <article class="spark-card">
+            <div class="spark-tag">⚠ Anomaly</div>
+            <h3>EU stock-out cost ~$84k in revenue</h3>
+            <p>Three SKUs went out of stock May 18 in the German warehouse. Estimated lost revenue based on 30-day demand baseline: <strong>$84,210</strong>.</p>
+          </article>
+
+          <article class="spark-card">
+            <div class="spark-tag">🎯 Opportunity</div>
+            <h3>Top 8 customers represent 64% of expansion</h3>
+            <p>Concentration is a risk and an opportunity. Dedicated CSM coverage on these 8 accounts could lift NRR another 6pp.</p>
+          </article>
+
+          <article class="spark-card">
+            <div class="spark-tag">🔮 Forecast</div>
+            <h3>April will close between $1.32M and $1.48M</h3>
+            <p>90% confidence interval. Central estimate: <strong>$1.42M</strong>. Largest downside risk: paid search efficiency reverting to Q4 levels.</p>
+          </article>
+
+          <article class="spark-card">
+            <div class="spark-tag">👥 Cohort</div>
+            <h3>February cohort retains 32% better than January's</h3>
+            <p>Driven by the new onboarding email sequence shipped Feb 4. Retention difference is statistically significant (p &lt; 0.01).</p>
+          </article>
+
+          <article class="spark-card">
+            <div class="spark-tag">💡 Recommendation</div>
+            <h3>Consider raising Starter price</h3>
+            <p>Conversion from Starter → Team is 11%, well above target. Pricing test suggests room to raise Starter $5/mo with minimal volume impact.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= VIEW: FORECAST ============= -->
+    <section class="view view-forecast" data-view="forecast">
+      <div class="content">
+        <div class="page-head">
+          <div>
+            <h1>Forecast</h1>
+            <p>No-code predictive models on your time series.</p>
+          </div>
+          <button class="btn-primary-sm">+ New forecast</button>
+        </div>
+
+        <div class="forecast-config">
+          <div class="cfg-item"><label>Metric</label><select><option>daily_revenue</option><option>signups</option><option>active_users</option></select></div>
+          <div class="cfg-item"><label>Horizon</label><select><option>30 days</option><option>60 days</option><option>90 days</option></select></div>
+          <div class="cfg-item"><label>Model</label><select><option>Auto (Prophet)</option><option>NeuralProphet</option><option>DeepAR</option></select></div>
+          <div class="cfg-item"><label>Confidence</label><select><option>90%</option><option>95%</option><option>99%</option></select></div>
+          <button class="btn-primary-sm" style="align-self: end">▶ Run</button>
+        </div>
+
+        <div class="widget w-large" style="margin-top:24px">
+          <div class="widget-head">
+            <h4>Daily revenue — next 30 days</h4>
+            <span class="latency-pill">1.8s</span>
+          </div>
+          <svg class="widget-chart" viewBox="0 0 800 280" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="fcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9B6BFF" stop-opacity="0.3"/><stop offset="100%" stop-color="#9B6BFF" stop-opacity="0"/></linearGradient>
+              <linearGradient id="acg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3DD9D6" stop-opacity="0.3"/><stop offset="100%" stop-color="#3DD9D6" stop-opacity="0"/></linearGradient>
+            </defs>
+            <g class="grid">
+              <line x1="0" y1="70" x2="800" y2="70" stroke="#1f2440"/>
+              <line x1="0" y1="140" x2="800" y2="140" stroke="#1f2440"/>
+              <line x1="0" y1="210" x2="800" y2="210" stroke="#1f2440"/>
+              <line x1="500" y1="0" x2="500" y2="280" stroke="#FFD56B" stroke-width="1" stroke-dasharray="4 4" opacity="0.4"/>
+            </g>
+            <text x="510" y="20" fill="#FFD56B" font-size="11" font-family="JetBrains Mono">▶ Today</text>
+            <path d="M0,180 L40,170 L80,175 L120,160 L160,165 L200,150 L240,140 L280,145 L320,130 L360,135 L400,120 L440,115 L480,110 L500,108" stroke="#3DD9D6" stroke-width="2.5" fill="none"/>
+            <path d="M0,180 L40,170 L80,175 L120,160 L160,165 L200,150 L240,140 L280,145 L320,130 L360,135 L400,120 L440,115 L480,110 L500,108 L500,280 L0,280 Z" fill="url(#acg)"/>
+            <path d="M500,108 L540,100 L580,95 L620,88 L660,82 L700,76 L740,68 L780,60 L800,55" stroke="#9B6BFF" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>
+            <path d="M500,80 L540,72 L580,66 L620,58 L660,50 L700,42 L740,32 L780,22 L800,16 L800,180 L780,150 L740,128 L700,116 L660,108 L620,102 L580,96 L540,92 L500,90 Z" fill="url(#fcg)"/>
+          </svg>
+          <div class="chart-legend">
+            <span><i style="background:#3DD9D6"></i>Actual</span>
+            <span><i style="background:#9B6BFF"></i>Forecast (point estimate)</span>
+            <span><i style="background:#9B6BFF; opacity:0.3"></i>90% confidence interval</span>
+          </div>
+        </div>
+
+        <div class="kpi-row" style="margin-top:24px">
+          <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">Next 7 days</span></div><div class="kpi-value">$348k</div><div class="kpi-sub">± $24k</div></div>
+          <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">Next 30 days</span></div><div class="kpi-value">$1.42M</div><div class="kpi-sub">± $80k</div></div>
+          <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">vs. last period</span></div><div class="kpi-value">+14%</div><div class="kpi-sub">Growing</div></div>
+          <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">Model accuracy</span></div><div class="kpi-value">94.2%</div><div class="kpi-sub">MAPE: 5.8%</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= VIEW: BRIDGE / SOURCES ============= -->
+    <section class="view view-bridge" data-view="bridge">
+      <div class="content">
+        <div class="page-head">
+          <div>
+            <h1>Sources</h1>
+            <p>Connected data sources. Lumen never copies your data — it queries in place.</p>
+          </div>
+          <button class="btn-primary-sm">+ Connect source</button>
+        </div>
+
+        <div class="source-list">
+          <article class="source">
+            <div class="source-logo" style="background:#29B5E8">❄</div>
+            <div class="source-info">
+              <h3>Snowflake — production</h3>
+              <p>analytics.NOVASTACK_PROD · 42 schemas · 1,284 tables</p>
+            </div>
+            <div class="source-meta">
+              <span class="badge-live">🟢 Connected</span>
+              <span class="src-sub">Last sync: 2m ago</span>
+            </div>
+            <button class="icon-btn">⋯</button>
+          </article>
+
+          <article class="source">
+            <div class="source-logo" style="background:#4285F4">G</div>
+            <div class="source-info">
+              <h3>BigQuery — marketing</h3>
+              <p>novastack-mkt.analytics · 8 datasets · 312 tables</p>
+            </div>
+            <div class="source-meta">
+              <span class="badge-live">🟢 Connected</span>
+              <span class="src-sub">Last sync: 5m ago</span>
+            </div>
+            <button class="icon-btn">⋯</button>
+          </article>
+
+          <article class="source">
+            <div class="source-logo" style="background:#635BFF">S</div>
+            <div class="source-info">
+              <h3>Stripe — production</h3>
+              <p>Billing &amp; subscriptions · 12 entities</p>
+            </div>
+            <div class="source-meta">
+              <span class="badge-live">🟢 Connected</span>
+              <span class="src-sub">Last sync: 8m ago</span>
+            </div>
+            <button class="icon-btn">⋯</button>
+          </article>
+
+          <article class="source">
+            <div class="source-logo" style="background:#3D5A80">P</div>
+            <div class="source-info">
+              <h3>Postgres — app DB</h3>
+              <p>app_db · read replica · 84 tables</p>
+            </div>
+            <div class="source-meta">
+              <span class="badge-warn">🟡 Slow</span>
+              <span class="src-sub">Last sync: 22m ago</span>
+            </div>
+            <button class="icon-btn">⋯</button>
+          </article>
+
+          <article class="source">
+            <div class="source-logo" style="background:#FF7A59">H</div>
+            <div class="source-info">
+              <h3>HubSpot — CRM</h3>
+              <p>Contacts, deals, companies · 6 entities</p>
+            </div>
+            <div class="source-meta">
+              <span class="badge-live">🟢 Connected</span>
+              <span class="src-sub">Last sync: 14m ago</span>
+            </div>
+            <button class="icon-btn">⋯</button>
+          </article>
+        </div>
+
+        <h3 style="margin: 32px 0 16px">Available connectors</h3>
+        <div class="connector-grid">
+          <div class="connector">❄ Snowflake</div>
+          <div class="connector">G BigQuery</div>
+          <div class="connector">D Databricks</div>
+          <div class="connector">P Postgres</div>
+          <div class="connector">M MySQL</div>
+          <div class="connector">R Redshift</div>
+          <div class="connector">S Stripe</div>
+          <div class="connector">H HubSpot</div>
+          <div class="connector">SF Salesforce</div>
+          <div class="connector">GA Google Analytics</div>
+          <div class="connector">SH Shopify</div>
+          <div class="connector">+ 190 more</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= VIEW: SETTINGS ============= -->
+    <section class="view view-settings" data-view="settings">
+      <div class="content">
+        <div class="page-head">
+          <div>
+            <h1>Settings</h1>
+            <p>Workspace, team, billing, and security.</p>
+          </div>
+        </div>
+
+        <div class="settings-layout">
+          <nav class="settings-nav">
+            <a class="active">Workspace</a>
+            <a>Team &amp; members</a>
+            <a>Billing</a>
+            <a>Security &amp; SSO</a>
+            <a>API keys</a>
+            <a>Audit log</a>
+            <a>Notifications</a>
+          </nav>
+
+          <div class="settings-content">
+            <div class="setting-card">
+              <h3>Workspace</h3>
+              <div class="setting-row">
+                <label>Workspace name</label>
+                <input type="text" value="Novastack" />
+              </div>
+              <div class="setting-row">
+                <label>URL</label>
+                <input type="text" value="novastack.lumen.ai" />
+              </div>
+              <div class="setting-row">
+                <label>Logo</label>
+                <div class="logo-upload"><div class="ws-avatar">N</div><button class="btn-glass-sm">Upload</button></div>
+              </div>
+            </div>
+
+            <div class="setting-card">
+              <h3>Plan</h3>
+              <div class="plan-info">
+                <div>
+                  <div class="plan-name">Team plan <span class="badge-ai">Active</span></div>
+                  <div class="plan-sub">$24 per user / month · 12 users · Next invoice May 28 — $288</div>
+                </div>
+                <button class="btn-glass-sm">Upgrade to Enterprise →</button>
+              </div>
+            </div>
+
+            <div class="setting-card">
+              <h3>Defaults</h3>
+              <div class="setting-row">
+                <label>Default timezone</label>
+                <select><option>Europe / Beirut</option><option>UTC</option><option>America / New York</option></select>
+              </div>
+              <div class="setting-row">
+                <label>Default currency</label>
+                <select><option>USD</option><option>EUR</option><option>GBP</option></select>
+              </div>
+              <div class="setting-row">
+                <label>Week starts on</label>
+                <select><option>Monday</option><option>Sunday</option></select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============= COMMAND PALETTE ============= -->
+<div class="cmdk-overlay" id="cmdkOverlay">
+  <div class="cmdk">
+    <div class="cmdk-input"><span>⚡</span><input type="text" placeholder="Ask Lumen or search…" autofocus/><span class="kbd">esc</span></div>
+    <div class="cmdk-list">
+      <div class="cmdk-section">Suggested questions</div>
+      <div class="cmdk-item"><span class="cmdk-icon">⚡</span> What drove revenue growth last quarter?</div>
+      <div class="cmdk-item"><span class="cmdk-icon">⚡</span> Forecast next 30 days of signups</div>
+      <div class="cmdk-item"><span class="cmdk-icon">⚡</span> Top 10 customers by churn risk</div>
+      <div class="cmdk-section">Navigate</div>
+      <div class="cmdk-item"><span class="cmdk-icon">📊</span> Go to Boards</div>
+      <div class="cmdk-item"><span class="cmdk-icon">👁</span> Go to Watch</div>
+      <div class="cmdk-item"><span class="cmdk-icon">⚙</span> Go to Settings</div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

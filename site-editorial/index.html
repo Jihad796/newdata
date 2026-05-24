@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Lumen — the AI-native analytics platform. Ask in plain English. See beautiful charts in seconds." />
+<meta name="theme-color" content="#FAF8F3" />
+<title>Lumen — Light on every number.</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Reading progress bar -->
+<div class="reading-progress" id="readingProgress"></div>
+
+<!-- Sticky chapter indicator -->
+<div class="chapter-indicator" id="chapterIndicator">
+  <span class="chapter-num" id="chapterNum">I</span>
+  <span class="chapter-sep">/</span>
+  <span class="chapter-total">VIII</span>
+  <span class="chapter-name" id="chapterName">The thesis</span>
+</div>
+
+<!-- ============================================================
+     MASTHEAD
+     ============================================================ -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <a href="#" class="brand">
+      <span class="brand-dot"></span>
+      <span>Lumen</span>
+      <span class="brand-tag">Vol. 01 · 2026</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#product">The Product</a>
+      <a href="#anatomy">Anatomy</a>
+      <a href="#stories">Stories</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#archive">Archive</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#" class="btn-link" style="font-size:14px">Sign in
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#" class="btn btn-primary btn-sm">Start free</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO — Immersive
+     ============================================================ -->
+<section class="hero hero-immersive" data-chapter="I" data-chapter-name="The thesis">
+  <canvas id="lumenCanvas"></canvas>
+  <div class="hero-vignette"></div>
+
+  <div class="hero-overlay">
+    <div class="container">
+      <div class="hero-meta">
+        <span class="kicker">A field guide</span>
+        <span class="hero-issue">No. 01 · May 22, 2026</span>
+        <span class="byline">By the <strong>Lumen</strong> editorial team</span>
+      </div>
+
+      <h1 class="hero-title">Light on<br/>every <em>number.</em></h1>
+
+      <p class="dek hero-dek">
+        Lumen is an analytics platform for the era when answers matter more than dashboards. Ask in plain English; receive a beautiful, honest chart in seconds.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#" class="btn btn-primary">
+          Start free
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#" class="btn btn-ghost">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4 3l8 5-8 5V3z" fill="currentColor"/></svg>
+          Watch the 90-second demo
+        </a>
+      </div>
+      <p class="hero-footnote">No credit card · Works with Snowflake, BigQuery, Databricks</p>
+    </div>
+  </div>
+
+  <!-- Scene indicator -->
+  <div class="hero-shape" id="heroShape">
+    <span class="hero-shape-label">Live view</span>
+    <span class="hero-shape-name" id="shapeName">Revenue Q1</span>
+    <span class="hero-shape-dots">
+      <i class="active"></i><i></i><i></i><i></i>
+    </span>
+  </div>
+
+  <!-- Cursor hint -->
+  <div class="hero-cursor-hint">
+    <span class="mono">Move cursor · Live data</span>
+  </div>
+
+  <!-- Scroll cue -->
+  <div class="hero-scroll-cue">
+    <span class="mono">Continue</span>
+    <div class="cue-line"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TRUST
+     ============================================================ -->
+<section class="trust">
+  <div class="container">
+    <div class="trust-label">Trusted by data teams at</div>
+    <div class="trust-row">
+      <span class="trust-name italic">Novastack</span>
+      <span class="trust-name mono">ORBITAL.IO</span>
+      <span class="trust-name">Helix</span>
+      <span class="trust-name italic">Parallax &amp; Co.</span>
+      <span class="trust-name mono">QUANTUM/X</span>
+      <span class="trust-name">Stratus</span>
+      <span class="trust-name mono">VECTOR</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STORY / FEATURE ARTICLE
+     ============================================================ -->
+<section class="story" id="product" data-chapter="II" data-chapter-name="The dashboard problem">
+  <div class="container">
+
+    <div class="story-head">
+      <span class="story-roman">I. — The thesis</span>
+      <span class="byline">7-minute read · Updated May 22, 2026</span>
+    </div>
+
+    <div class="story-grid">
+      <div>
+        <h2>The dashboard<br/>was a halfway<br/>solution.</h2>
+      </div>
+      <div class="story-body">
+        <p>
+          <strong>For twenty years</strong>, business intelligence has lived inside dashboards — fixed grids of charts, designed by an analyst, consumed by everyone else. They were the best we had. But they have always required two things in tension: someone to build them, and someone to read them.
+        </p>
+        <p>
+          Lumen begins with a different premise. The unit of analytics is not the dashboard. <strong>It is the answer.</strong> When a question arrives — Why did revenue dip last Tuesday? What is the CAC by channel? — Lumen returns a chart, a number, and a sentence of context. In seconds. From plain English. No SQL, no waiting, no analyst bottleneck.
+        </p>
+        <p>
+          We built it because we have all been the analyst who fielded the same three questions every Monday morning. We have all been the operator who could not get a number before Wednesday. Neither side enjoyed it. Both deserved better.
+        </p>
+        <a href="#" class="btn-link">Read our founding letter
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     THREE PILLARS
+     ============================================================ -->
+<section class="three-up" data-chapter="III" data-chapter-name="Three verbs">
+  <div class="container">
+    <div class="three-up-head">
+      <div class="kicker" style="margin-bottom: 24px">III. — Three verbs</div>
+      <h2>Three verbs.<br/><em>That is the whole product.</em></h2>
+    </div>
+
+    <div class="three-up-grid">
+      <article class="column">
+        <div class="column-num">— 01</div>
+        <h3>See.</h3>
+        <p>Beautiful, fast, honest visualisations. Dashboards your team will actually open. Annotations, drill-downs, cross-filters — all the rigor of professional BI, none of the chartjunk.</p>
+        <a href="#" class="btn-link">Explore Boards
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+      <article class="column">
+        <div class="column-num">— 02</div>
+        <h3>Ask.</h3>
+        <p>Type the question. Lumen writes the SQL, runs it against your warehouse, and chooses the right chart. Every answer cites its sources, every chart shows its math.</p>
+        <a href="#" class="btn-link">Try Lumen Ask
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+      <article class="column">
+        <div class="column-num">— 03</div>
+        <h3>Know.</h3>
+        <p>Anomalies surfaced before you ask. Forecasts that account for seasonality. Root-cause analysis on every metric that drifts. The watchful colleague who never sleeps.</p>
+        <a href="#" class="btn-link">See Lumen Watch
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ANATOMY / PRODUCT FIGURE
+     ============================================================ -->
+<section class="anatomy" id="anatomy" data-chapter="IV" data-chapter-name="A specimen">
+  <div class="container">
+
+    <div class="story-head">
+      <span class="story-roman">IV. — A specimen</span>
+      <span class="byline">A real query, a real answer</span>
+    </div>
+
+    <div class="grid-12" style="margin-bottom: 40px">
+      <div class="col-8">
+        <h2>One question.<br/>One answer.<br/><em>Four seconds.</em></h2>
+      </div>
+    </div>
+
+    <p class="lead" style="max-width: 720px; margin-bottom: 40px">
+      Below: a screenshot of Lumen Ask resolving a typical executive question against a live Snowflake warehouse. The image is unaltered. We left the latency timer in.
+    </p>
+
+    <figure class="anatomy-figure">
+      <div class="mock">
+        <div class="mock-sb">
+          <div style="font-family:var(--serif); font-style:italic; font-size:14px; margin-bottom:14px; color:var(--ink-soft)">Conversations</div>
+          <div class="mock-sb-item active">Q1 revenue by region</div>
+          <div class="mock-sb-item">Top customers by churn</div>
+          <div class="mock-sb-item">EMEA spike — why?</div>
+          <div class="mock-sb-item">Cohort retention curves</div>
+          <div style="font-family:var(--serif); font-style:italic; font-size:14px; margin:18px 0 8px; color:var(--ink-soft)">Prompts</div>
+          <div class="mock-sb-item">Weekly review</div>
+          <div class="mock-sb-item">Root cause</div>
+          <div class="mock-sb-item">Cohort compare</div>
+        </div>
+        <div class="mock-main">
+          <div class="mock-q">Show Q1 revenue by region with a 30-day forecast</div>
+          <div class="mock-kpi-row">
+            <div class="mock-kpi"><div class="mock-kpi-label">EMEA</div><div class="mock-kpi-value">$1.42M</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Americas</div><div class="mock-kpi-value">$1.86M</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">APAC</div><div class="mock-kpi-value">$0.56M</div></div>
+          </div>
+          <div class="mock-chart">
+            <svg viewBox="0 0 600 140" preserveAspectRatio="none" style="width:100%;height:100px">
+              <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFD56B" stop-opacity="0.25"/><stop offset="100%" stop-color="#FFD56B" stop-opacity="0"/></linearGradient></defs>
+              <line x1="0" y1="50" x2="600" y2="50" stroke="rgba(245,239,227,0.08)"/>
+              <line x1="0" y1="100" x2="600" y2="100" stroke="rgba(245,239,227,0.08)"/>
+              <line x1="400" y1="0" x2="400" y2="140" stroke="#FFD56B" stroke-dasharray="3 3" opacity="0.6"/>
+              <path d="M0,110 L50,100 L100,104 L150,86 L200,90 L250,72 L300,76 L350,52 L400,46 L400,140 L0,140 Z" fill="url(#g)"/>
+              <path d="M0,110 L50,100 L100,104 L150,86 L200,90 L250,72 L300,76 L350,52 L400,46" stroke="#FFD56B" stroke-width="1.5" fill="none"/>
+              <path d="M400,46 L460,38 L520,32 L580,22 L600,18" stroke="#FFE19E" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+            </svg>
+          </div>
+          <div style="margin-top:14px; font-family:var(--serif); font-size:13px; color:var(--muted); font-style:italic; line-height:1.5">
+            Q1 revenue grew 14.2% over Q4, driven by EMEA (+24%). Forecast suggests $1.42M in April if current trends hold. <span style="color:var(--brand-deep); font-style:normal">Sources: fct_orders, dim_region</span>
+          </div>
+        </div>
+      </div>
+      <figcaption class="anatomy-caption">
+        <strong>Fig. 1</strong> — Lumen Ask resolving a multi-step revenue query, with attribution and inline forecast. Latency: 2.4 seconds, end to end.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================
+     PULL QUOTE
+     ============================================================ -->
+<section class="quote-section">
+  <div class="container-narrow">
+    <div class="kicker" style="margin-bottom: 32px">From the field</div>
+    <blockquote class="pull-quote">
+      Lumen replaced two BI tools and three full-time analysts on dashboarding duty. The whole team self-serves now. I got my engineers back.
+      <cite class="pull-quote-cite">Diane Reyes — VP Data, Novastack</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ============================================================
+     STATS
+     ============================================================ -->
+<section class="stat-strip" data-chapter="V" data-chapter-name="By the numbers">
+  <div class="container">
+    <div class="kicker" style="margin-bottom: 28px">V. — By the numbers</div>
+    <div class="stat-strip-grid">
+      <div class="stat-cell">
+        <div class="stat-big">98<sup>%</sup></div>
+        <div class="stat-text">of users find their first useful chart in under five minutes from signup.</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-big">14×</div>
+        <div class="stat-text">faster than building dashboards by hand. Time we returned to your analysts.</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-big">200+</div>
+        <div class="stat-text">data sources connected out of the box. Snowflake to Stripe, Shopify to SAP.</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-big">99.94<sup>%</sup></div>
+        <div class="stat-text">uptime over the trailing twelve months. SOC 2 Type II audited.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     NUMBERED — HOW IT WORKS
+     ============================================================ -->
+<section class="three-up" style="border-top: 0" data-chapter="VI" data-chapter-name="Methodology">
+  <div class="container">
+    <div class="story-head">
+      <span class="story-roman">VI. — Methodology</span>
+    </div>
+
+    <div class="grid-12">
+      <div class="col-5">
+        <h2>From data to decision in four moves.</h2>
+      </div>
+      <div class="col-7">
+        <ol class="numbered">
+          <li><strong>Connect.</strong> Sign in to your warehouse with a read-only role. Lumen discovers your schema in seconds — never copies your data, never leaves your environment.</li>
+          <li><strong>Model.</strong> Define your metrics once in the semantic layer. Lumen enforces a single source of truth for every team that asks.</li>
+          <li><strong>Ask.</strong> Anyone on your team types a question. Lumen generates the SQL, runs it, and picks the right chart. The answer cites its sources.</li>
+          <li><strong>Know.</strong> Pin to a board, share via link, or let Lumen Watch alert you when something matters — anomalies, drifts, opportunities.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STORIES / CUSTOMERS
+     ============================================================ -->
+<section class="stories" id="stories" data-chapter="VII" data-chapter-name="Dispatches">
+  <div class="container">
+    <div class="stories-head">
+      <div class="kicker" style="margin-bottom: 24px">VII. — Dispatches</div>
+      <h2>How others<br/>are using Lumen.</h2>
+    </div>
+
+    <div class="stories-grid">
+      <article class="story-card">
+        <div class="story-card-company">Novastack · SaaS · 240 employees</div>
+        <h3>"Our weekly business review is now four minutes instead of forty."</h3>
+        <p class="lead" style="font-size:16px">Replaced a Tableau farm and three full-time analysts dedicated to dashboarding. Marketing, sales, and product now self-serve every metric.</p>
+        <div class="story-card-meta">
+          <span>By Diane Reyes</span>
+          <span>·</span>
+          <span>5 min read</span>
+          <a href="#" class="btn-link" style="margin-left:auto">Read the story
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="story-card-company">Orbital · Fintech · 1,200 employees</div>
+        <h3>"Lumen Watch caught a payment-system failure 38 minutes before our pager did."</h3>
+        <p class="lead" style="font-size:16px">Embedded Lumen into their ops console. Anomaly detection on Stripe failure rates prevented a six-hour outage from becoming customer-visible.</p>
+        <div class="story-card-meta">
+          <span>By Marco Diaz</span>
+          <span>·</span>
+          <span>7 min read</span>
+          <a href="#" class="btn-link" style="margin-left:auto">Read the story
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="story-card-company">Helix · Healthcare · 6,800 employees</div>
+        <h3>"We standardised on Lumen Inside for embedded analytics. White-labelled in a single afternoon."</h3>
+        <p class="lead" style="font-size:16px">Patient-portal analytics, branded as their own. JWT-scoped per-customer isolation, GDPR-ready out of the box.</p>
+        <div class="story-card-meta">
+          <span>By Aisha Kahn</span>
+          <span>·</span>
+          <span>4 min read</span>
+          <a href="#" class="btn-link" style="margin-left:auto">Read the story
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="story-card-company">Parallax &amp; Co. · Media · 80 employees</div>
+        <h3>"Three of our four 'we should hire an analyst' problems disappeared in week one."</h3>
+        <p class="lead" style="font-size:16px">Lumen Ask gave their non-technical editors direct access to ad and engagement data. The editor-in-chief built her own dashboard.</p>
+        <div class="story-card-meta">
+          <span>By Liam Park</span>
+          <span>·</span>
+          <span>6 min read</span>
+          <a href="#" class="btn-link" style="margin-left:auto">Read the story
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PRICING
+     ============================================================ -->
+<section class="pricing" id="pricing" data-chapter="VIII" data-chapter-name="Terms">
+  <div class="container">
+    <div class="pricing-head">
+      <div class="kicker" style="margin-bottom: 24px">VIII. — Terms of subscription</div>
+      <h2>Start free.<br/><em>Grow when you do.</em></h2>
+      <p class="lead" style="margin-top: 24px; max-width: 620px">No hidden fees. No long contracts. Cancel anytime, with one click, from inside the product.</p>
+    </div>
+
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th style="border-bottom: 2px solid var(--ink);"></th>
+          <th>
+            Starter
+            <span class="price-amount">Free, forever</span>
+          </th>
+          <th class="featured">
+            Team
+            <span class="price-amount">$24 per user / month</span>
+          </th>
+          <th>
+            Enterprise
+            <span class="price-amount">Custom · talk to us</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="feature-row">
+          <td>Users</td>
+          <td>Up to 3</td>
+          <td class="featured">Unlimited</td>
+          <td>Unlimited</td>
+        </tr>
+        <tr class="feature-row">
+          <td>Data sources</td>
+          <td>1</td>
+          <td class="featured">5</td>
+          <td>Unlimited</td>
+        </tr>
+        <tr class="feature-row">
+          <td>Lumen Ask (questions per month)</td>
+          <td>100</td>
+          <td class="featured">Unlimited</td>
+          <td>Unlimited</td>
+        </tr>
+        <tr class="feature-row">
+          <td>Lumen Watch (anomaly alerts)</td>
+          <td><span class="dash">—</span></td>
+          <td class="featured check">✓</td>
+          <td class="check">✓</td>
+        </tr>
+        <tr class="feature-row">
+          <td>Lumen Forecast</td>
+          <td><span class="dash">—</span></td>
+          <td class="featured check">✓</td>
+          <td class="check">✓</td>
+        </tr>
+        <tr class="feature-row">
+          <td>Lumen Inside SDK</td>
+          <td><span class="dash">—</span></td>
+          <td class="featured"><span class="dash">—</span></td>
+          <td class="check">✓</td>
+        </tr>
+        <tr class="feature-row">
+          <td>SSO / SAML / SCIM</td>
+          <td><span class="dash">—</span></td>
+          <td class="featured"><span class="dash">—</span></td>
+          <td class="check">✓</td>
+        </tr>
+        <tr class="feature-row">
+          <td>Audit log &amp; CMEK</td>
+          <td><span class="dash">—</span></td>
+          <td class="featured"><span class="dash">—</span></td>
+          <td class="check">✓</td>
+        </tr>
+        <tr class="feature-row">
+          <td>Support</td>
+          <td>Community</td>
+          <td class="featured">Email · 4h SLA</td>
+          <td>Dedicated success · 99.9% SLA</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td class="price-cta"><a href="#" class="btn btn-ghost btn-sm">Get started</a></td>
+          <td class="featured price-cta"><a href="#" class="btn btn-primary btn-sm">Start 14-day trial</a></td>
+          <td class="price-cta"><a href="#" class="btn btn-ghost btn-sm">Contact sales</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================
+     NEWSLETTER
+     ============================================================ -->
+<section class="newsletter">
+  <div class="container-narrow">
+    <span class="kicker" style="color:var(--brand); margin-bottom: 32px; display:inline-flex">
+      <span style="background:var(--brand); width:24px; height:1px; display:inline-block; margin-right:10px"></span>
+      The dispatch
+    </span>
+    <h2>A monthly note on<br/>analytics, AI, and<br/>the craft of clarity.</h2>
+    <p style="font-family: var(--serif); font-size: 18px; font-style: italic; color: rgba(250,248,243,0.7); margin: 28px auto 36px; max-width: 480px;">
+      One email a month. No marketing. Just the field notes our team would share with a friend who runs a data team.
+    </p>
+    <form class="newsletter-form">
+      <input type="email" placeholder="you@company.com" />
+      <button type="submit">Subscribe</button>
+    </form>
+    <p class="newsletter-fine">Free · Unsubscribe in one click · 8,400 readers</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="brand">
+          <span class="brand-dot"></span>
+          <span>Lumen</span>
+        </a>
+        <p>Light on every number. Built quietly in Beirut &amp; San Francisco.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <a href="#">Lumen Ask</a>
+        <a href="#">Lumen Boards</a>
+        <a href="#">Lumen Watch</a>
+        <a href="#">Lumen Forecast</a>
+        <a href="#">Lumen Spark</a>
+        <a href="#">Lumen Inside</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#">About</a>
+        <a href="#">Editorial team</a>
+        <a href="#">Careers</a>
+        <a href="#">Press kit</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h5>Resources</h5>
+        <a href="#">Documentation</a>
+        <a href="#">API reference</a>
+        <a href="#">Changelog</a>
+        <a href="#">Status</a>
+        <a href="#">Security</a>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">GDPR</a>
+        <a href="#">DPA</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Lumen, Inc. · Made with care.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Cookies</a>
+        <a href="#">Sitemap</a>
+        <a href="#">Status</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

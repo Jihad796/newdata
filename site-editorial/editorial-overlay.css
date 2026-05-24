@@ -1,0 +1,83 @@
+/* ================================================================
+   LUMEN — Editorial typography overlay
+   Loads AFTER the v2 design system to upgrade headings to serif.
+   Functional UI stays unchanged.
+   ================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&display=swap');
+
+/* Page titles & section heads become editorial serif */
+.page-head h1,
+.ds-section-head h2,
+.heading-1,
+.heading-2,
+.heading-3,
+.hello h1 {
+  font-family: 'Fraunces', Georgia, serif !important;
+  font-weight: 400 !important;
+  font-variation-settings: "SOFT" 30, "opsz" 144;
+  letter-spacing: -0.025em !important;
+}
+
+/* H1 specifically — larger, more dramatic */
+.page-head h1,
+.hello h1 {
+  font-size: clamp(32px, 4vw, 48px) !important;
+  line-height: 1.05 !important;
+  font-weight: 400 !important;
+}
+
+/* Sub-headings on detail pages — serif italic */
+.page-head p,
+.hello p {
+  font-family: 'Fraunces', Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 300 !important;
+  font-size: 16px !important;
+  color: var(--fg-2) !important;
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+}
+
+/* Card titles stay sans (functional) but become slightly more refined */
+.card-head h3,
+.widget-head h4 {
+  letter-spacing: -0.005em;
+}
+
+/* Breadcrumb current item — small italic serif */
+.breadcrumb .crumb.current {
+  font-family: 'Fraunces', Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  font-size: 14px !important;
+}
+
+/* KPI labels — small caps treatment */
+.stat-label,
+.metric-label,
+.kpi-label,
+.sb-section-label {
+  letter-spacing: 0.06em !important;
+}
+
+/* The big stat numbers get the serif treatment for editorial gravity */
+.stat-value,
+.metric-value {
+  font-family: 'Fraunces', Georgia, serif !important;
+  font-variation-settings: "SOFT" 0, "opsz" 144;
+  font-weight: 500 !important;
+  letter-spacing: -0.03em !important;
+}
+
+/* The brand "Lumen" in the workspace switcher gets italic serif accent */
+.workspace-name {
+  font-family: 'Fraunces', Georgia, serif !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.015em !important;
+}
+
+/* Quote-marked badges & eyebrow accents */
+.eyebrow,
+.badge-brand {
+  font-family: var(--font-sans) !important;
+}

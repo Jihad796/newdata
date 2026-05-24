@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lumen Admin — Control Panel</title>
+<link rel="stylesheet" href="../app-v2/styles.css" />
+<link rel="stylesheet" href="admin.css" />
+<link rel="stylesheet" href="../site-editorial/editorial-overlay.css" />
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============================================================
+       SIDEBAR
+       ============================================================ -->
+  <aside class="sidebar">
+    <div class="sb-header">
+      <div class="workspace admin">
+        <div class="avatar avatar-sm brand">L</div>
+        <div class="workspace-info">
+          <div class="workspace-name">Lumen Admin</div>
+          <div class="workspace-plan">Staff console</div>
+        </div>
+        <span class="admin-tag">Staff</span>
+      </div>
+    </div>
+
+    <div class="sb-search">
+      <div class="input-group" id="cmdkOpen" style="cursor: pointer">
+        <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input placeholder="Search anything…" readonly style="cursor: pointer" />
+        <span class="kbd">⌘K</span>
+      </div>
+    </div>
+
+    <nav class="sb-nav">
+      <div class="sb-section">
+        <div class="sb-section-label">Operations</div>
+        <a class="sb-link active" data-view="overview">
+          <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="0.5" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="2" width="5" height="5" rx="0.5" stroke="currentColor" stroke-width="1.3"/><rect x="2" y="9" width="5" height="5" rx="0.5" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="9" width="5" height="5" rx="0.5" stroke="currentColor" stroke-width="1.3"/></svg>
+          Overview
+        </a>
+        <a class="sb-link" data-view="companies">
+          <svg viewBox="0 0 16 16" fill="none"><rect x="2.5" y="3" width="11" height="10" rx="1" stroke="currentColor" stroke-width="1.3"/><path d="M5 6h1M5 8h1M5 10h1M8 6h1M8 8h1M8 10h1M11 6h1M11 8h1M11 10h1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Companies
+          <span class="sb-badge">142</span>
+        </a>
+        <a class="sb-link" data-view="users">
+          <svg viewBox="0 0 16 16" fill="none"><circle cx="6" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.3"/><circle cx="11" cy="6" r="2" stroke="currentColor" stroke-width="1.3"/><path d="M2 13c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M10 13c0-1.5 1-3 3-3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Users
+          <span class="sb-badge">2,184</span>
+        </a>
+        <a class="sb-link" data-view="subscriptions">
+          <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="4" width="12" height="9" rx="1" stroke="currentColor" stroke-width="1.3"/><path d="M2 7h12" stroke="currentColor" stroke-width="1.3"/><path d="M5 10h2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Subscriptions
+        </a>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-section-label">Monitoring</div>
+        <a class="sb-link" data-view="audit">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M4 2h6l3 3v9H4V2z" stroke="currentColor" stroke-width="1.3"/><path d="M10 2v3h3M6 8h5M6 10h5M6 12h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Audit log
+        </a>
+        <a class="sb-link" data-view="incidents">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M8 2L14 13H2L8 2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 7v3M8 12v0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Incidents
+          <span class="sb-badge" style="background:var(--danger-soft); color:var(--danger); border-color:rgba(255,77,77,0.3)">2</span>
+        </a>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-section-label">Governance</div>
+        <a class="sb-link" data-view="permissions">
+          <svg viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="7" rx="1" stroke="currentColor" stroke-width="1.3"/><path d="M5 7V5a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.3"/></svg>
+          Permissions
+        </a>
+        <a class="sb-link" data-view="quotas">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M2 13l4-4 3 2 5-6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 3h3v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Quotas &amp; usage
+        </a>
+        <a class="sb-link" data-view="quality">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M8 2L13 4v4c0 3-2 5-5 6-3-1-5-3-5-6V4l5-2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+          Data quality
+        </a>
+        <a class="sb-link" data-view="certifications">
+          <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="4" stroke="currentColor" stroke-width="1.3"/><path d="M6 9l-2 5 4-2 4 2-2-5" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+          Certifications
+        </a>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-section-label">System</div>
+        <a class="sb-link" data-view="staff">
+          <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="2.5" stroke="currentColor" stroke-width="1.3"/><path d="M3 13c0-2.5 2-5 5-5s5 2.5 5 5" stroke="currentColor" stroke-width="1.3"/></svg>
+          Staff &amp; roles
+        </a>
+        <a class="sb-link" data-view="settings">
+          <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5V3M8 13V14.5M14.5 8H13M3 8H1.5M12.6 3.4L11.5 4.5M4.5 11.5L3.4 12.6M12.6 12.6L11.5 11.5M4.5 4.5L3.4 3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Settings
+        </a>
+      </div>
+    </nav>
+
+    <div class="sb-footer">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 8px">
+        <div class="avatar avatar-sm color-3">J</div>
+        <div style="flex: 1; min-width: 0">
+          <div class="text-base" style="font-weight: 500">Jihad C.</div>
+          <div class="text-xs text-faded">Superadmin</div>
+        </div>
+        <button class="btn btn-ghost btn-icon btn-sm tooltip" data-tip="Sign out">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M6 14H4a1 1 0 01-1-1V3a1 1 0 011-1h2M10 11l3-3-3-3M13 8H7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================================================
+       TOPBAR
+       ============================================================ -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="breadcrumb" id="breadcrumb">
+        <span class="crumb">Lumen</span>
+        <span class="sep">/</span>
+        <span class="crumb">Admin</span>
+        <span class="sep">/</span>
+        <span class="crumb current">Overview</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="status active text-xs"><span></span>All systems normal</span>
+      <button class="btn btn-ghost btn-icon btn-sm tooltip" data-tip="Notifications">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M4 7C4 4.8 5.8 3 8 3C10.2 3 12 4.8 12 7V10L13 11H3L4 10V7Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.5 12C6.5 12.8 7.2 13.5 8 13.5C8.8 13.5 9.5 12.8 9.5 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </button>
+      <a href="../app-v2/index.html" class="btn btn-secondary btn-sm">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Open app
+      </a>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN
+       ============================================================ -->
+  <main class="main">
+
+    <!-- ============= OVERVIEW ============= -->
+    <section class="view active" data-view="overview">
+      <div class="container">
+
+        <div class="page-head">
+          <div class="title">
+            <h1>Operations overview</h1>
+            <p>Health of the business at a glance.</p>
+          </div>
+          <div class="actions">
+            <div class="segment">
+              <button>24h</button>
+              <button>7d</button>
+              <button class="active">30d</button>
+              <button>QTD</button>
+              <button>YTD</button>
+            </div>
+            <button class="btn btn-secondary btn-sm">Export</button>
+          </div>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric">
+            <div class="metric-label"><span class="dot"></span>MRR</div>
+            <div class="metric-value">$184,210</div>
+            <div class="metric-meta"><span class="stat-delta up">+12.4%</span> vs. previous 30d</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label"><span class="dot"></span>Active workspaces</div>
+            <div class="metric-value">142</div>
+            <div class="metric-meta"><span class="stat-delta up">+8</span> new this period</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label"><span class="dot"></span>Active users</div>
+            <div class="metric-value">2,184</div>
+            <div class="metric-meta"><span class="stat-delta up">+184</span> net new</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label"><span class="dot" style="background:var(--warning)"></span>Churn (30d)</div>
+            <div class="metric-value">1.4%</div>
+            <div class="metric-meta"><span class="stat-delta up">-0.3%</span> vs. prev</div>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <h3>Subscription status</h3>
+              <button class="btn btn-ghost btn-sm">Filter →</button>
+            </div>
+            <div class="card-body">
+              <div class="bar-list">
+                <div class="bar-row"><span class="bar-name"><span class="status active"></span>Active</span><div class="bar-track"><div class="bar-fill" style="width:78%;background:var(--success)"></div></div><span class="bar-val">118</span></div>
+                <div class="bar-row"><span class="bar-name"><span class="status trial"></span>Trial</span><div class="bar-track"><div class="bar-fill" style="width:14%;background:var(--info)"></div></div><span class="bar-val">14</span></div>
+                <div class="bar-row"><span class="bar-name"><span class="status paused"></span>Paused</span><div class="bar-track"><div class="bar-fill" style="width:6%;background:var(--warning)"></div></div><span class="bar-val">6</span></div>
+                <div class="bar-row"><span class="bar-name"><span class="status past_due"></span>Past due</span><div class="bar-track"><div class="bar-fill" style="width:3%;background:var(--danger)"></div></div><span class="bar-val">3</span></div>
+                <div class="bar-row"><span class="bar-name"><span class="status cancelled"></span>Cancelled</span><div class="bar-track"><div class="bar-fill" style="width:7%;background:var(--fg-4)"></div></div><span class="bar-val">11</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>By plan</h3>
+            </div>
+            <div class="card-body">
+              <table class="table" style="font-size:var(--t-sm)">
+                <thead><tr><th>Plan</th><th>Customers</th><th>MRR</th><th>ARPU</th></tr></thead>
+                <tbody>
+                  <tr><td>Starter</td><td>54</td><td class="text-mono">$0</td><td class="text-mono">$0</td></tr>
+                  <tr><td>Team</td><td>72</td><td class="text-mono">$76,800</td><td class="text-mono">$1,067</td></tr>
+                  <tr><td>Enterprise</td><td>16</td><td class="text-mono">$107,410</td><td class="text-mono">$6,713</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Recent admin activity</h3>
+            <button class="btn btn-ghost btn-sm" data-view="audit">View full log →</button>
+          </div>
+          <div class="card-body">
+            <div class="audit-row">
+              <div class="audit-icon yellow">
+                <svg viewBox="0 0 12 12" fill="none"><rect x="3" y="2" width="2" height="8" fill="currentColor"/><rect x="7" y="2" width="2" height="8" fill="currentColor"/></svg>
+              </div>
+              <div class="audit-body"><strong>You</strong> paused subscription for <em>Initech</em> · reason: payment-pending</div>
+              <div class="audit-time">12m ago</div>
+            </div>
+            <div class="audit-row">
+              <div class="audit-icon green">
+                <svg viewBox="0 0 12 12" fill="none"><path d="M3 6l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              </div>
+              <div class="audit-body"><strong>Marco</strong> upgraded <em>Acme Corp</em> from Team → Enterprise</div>
+              <div class="audit-time">38m ago</div>
+            </div>
+            <div class="audit-row">
+              <div class="audit-icon red">
+                <svg viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="audit-body"><strong>Aisha</strong> cancelled subscription for <em>Soylent Corp</em> · reason: customer-request</div>
+              <div class="audit-time">2h ago</div>
+            </div>
+            <div class="audit-row">
+              <div class="audit-icon green">
+                <svg viewBox="0 0 12 12" fill="none"><path d="M6 3v6M3 6h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="audit-body"><strong>Marco</strong> added <em>Hooli</em> as a new workspace · Trial</div>
+              <div class="audit-time">4h ago</div>
+            </div>
+            <div class="audit-row">
+              <div class="audit-icon green">
+                <svg viewBox="0 0 12 12" fill="none"><path d="M3 6l3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              </div>
+              <div class="audit-body"><strong>System</strong> resumed billing for <em>Wonka Industries</em> · payment received</div>
+              <div class="audit-time">6h ago</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============= COMPANIES ============= -->
+    <section class="view" data-view="companies">
+      <div class="container">
+
+        <div class="page-head">
+          <div class="title">
+            <h1>Companies</h1>
+            <p>All workspaces using Lumen. Search, filter, and manage their subscriptions.</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-secondary btn-sm">Export CSV</button>
+            <button class="btn btn-brand btn-sm">+ New company</button>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-toolbar">
+            <div class="table-toolbar-left">
+              <div class="input-group">
+                <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <input placeholder="Search by name, ID, owner email…" id="companySearch" />
+              </div>
+              <div class="segment">
+                <button class="active" data-filter="all">All <span class="text-faded">142</span></button>
+                <button data-filter="active">Active <span class="text-faded">118</span></button>
+                <button data-filter="trial">Trial <span class="text-faded">14</span></button>
+                <button data-filter="paused">Paused <span class="text-faded">6</span></button>
+                <button data-filter="past_due">Past due <span class="text-faded">3</span></button>
+              </div>
+            </div>
+            <div class="table-toolbar-right">
+              <button class="btn btn-secondary btn-sm">
+                <svg viewBox="0 0 16 16" fill="none"><path d="M3 5h10M5 8h6M7 11h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                Filters
+              </button>
+            </div>
+          </div>
+
+          <table class="table" id="companyTable">
+            <thead>
+              <tr>
+                <th style="width: 32px"><div class="checkbox" data-checkbox-all></div></th>
+                <th>Company</th>
+                <th>Plan</th>
+                <th>Status</th>
+                <th>Users</th>
+                <th>Sources</th>
+                <th>Usage</th>
+                <th>MRR</th>
+                <th>Renews</th>
+                <th style="width: 40px"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Populated by JS for dynamic state -->
+            </tbody>
+          </table>
+
+          <div class="table-stats">
+            <span><strong style="color:var(--fg)" id="rowCount">142</strong> companies · <strong style="color:var(--fg)">$184,210</strong> MRR</span>
+            <div style="display:flex; gap:var(--s-2); align-items:center">
+              <button class="btn btn-ghost btn-sm">← Prev</button>
+              <span>Page 1 of 6</span>
+              <button class="btn btn-ghost btn-sm">Next →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= COMPANY DETAIL ============= -->
+    <section class="view" data-view="company-detail">
+      <div class="container">
+
+        <div class="detail-head">
+          <div class="detail-head-info">
+            <div class="avatar avatar-xl color-1" id="cdAvatar">A</div>
+            <div>
+              <h1 class="heading-3" id="cdName">Acme Corp</h1>
+              <div class="detail-head-meta">
+                <span class="status active" id="cdStatus"><span></span><span id="cdStatusText">Active</span></span>
+                <span class="sep">·</span>
+                <span><span class="text-faded">ID:</span> <code>wsp_8a3f29bx2nq</code></span>
+                <span class="sep">·</span>
+                <span><span class="text-faded">Owner:</span> diane.reyes@acme.com</span>
+                <span class="sep">·</span>
+                <span><span class="text-faded">Joined:</span> Mar 18, 2025</span>
+              </div>
+            </div>
+          </div>
+          <div class="detail-actions" id="cdActions">
+            <button class="btn btn-secondary btn-sm" data-action="impersonate">
+              <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="2" stroke="currentColor" stroke-width="1.3"/><path d="M3 13c0-2.5 2-5 5-5s5 2.5 5 5" stroke="currentColor" stroke-width="1.3"/></svg>
+              Open as
+            </button>
+            <button class="btn btn-secondary btn-sm" data-action="pause">
+              <svg viewBox="0 0 16 16" fill="none"><rect x="5" y="3" width="2" height="10" fill="currentColor"/><rect x="9" y="3" width="2" height="10" fill="currentColor"/></svg>
+              Pause
+            </button>
+            <button class="btn btn-danger btn-sm" data-action="cancel">Cancel subscription</button>
+          </div>
+        </div>
+
+        <div class="tabs" style="margin-bottom: 24px">
+          <button class="tab active">Overview</button>
+          <button class="tab">Members <span class="text-faded" style="margin-left:6px">12</span></button>
+          <button class="tab">Billing</button>
+          <button class="tab">Usage</button>
+          <button class="tab">Audit</button>
+        </div>
+
+        <div class="metric-grid" style="margin-bottom: 24px">
+          <div class="metric">
+            <div class="metric-label">MRR</div>
+            <div class="metric-value">$2,880</div>
+            <div class="metric-meta">12 users × $240/mo · billed monthly</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Lifetime value</div>
+            <div class="metric-value">$34,560</div>
+            <div class="metric-meta">14 months · $30,720 paid</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Users (active 30d)</div>
+            <div class="metric-value">11 / 12</div>
+            <div class="metric-meta">92% activation</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Queries this month</div>
+            <div class="metric-value">8,412</div>
+            <div class="metric-meta">vs. 6,184 last month</div>
+          </div>
+        </div>
+
+        <div class="detail-grid">
+          <div>
+            <div class="card" style="margin-bottom: 16px">
+              <div class="card-head">
+                <h3>Members</h3>
+                <button class="btn btn-ghost btn-sm">View all →</button>
+              </div>
+              <table class="table">
+                <thead><tr><th>Name</th><th>Role</th><th>Status</th><th>Last seen</th><th></th></tr></thead>
+                <tbody>
+                  <tr class="row-link">
+                    <td><div style="display:flex; align-items:center; gap:10px"><div class="avatar avatar-sm color-1">D</div><div><div>Diane Reyes</div><div class="text-xs text-faded">diane.reyes@acme.com</div></div></div></td>
+                    <td><span class="badge badge-brand">Owner</span></td>
+                    <td><span class="status active"></span>Active</td>
+                    <td class="text-muted">2m ago</td>
+                    <td>→</td>
+                  </tr>
+                  <tr class="row-link">
+                    <td><div style="display:flex; align-items:center; gap:10px"><div class="avatar avatar-sm color-2">M</div><div><div>Marco Diaz</div><div class="text-xs text-faded">marco@acme.com</div></div></div></td>
+                    <td><span class="badge">Admin</span></td>
+                    <td><span class="status active"></span>Active</td>
+                    <td class="text-muted">28m ago</td>
+                    <td>→</td>
+                  </tr>
+                  <tr class="row-link">
+                    <td><div style="display:flex; align-items:center; gap:10px"><div class="avatar avatar-sm color-3">A</div><div><div>Aisha Kahn</div><div class="text-xs text-faded">aisha@acme.com</div></div></div></td>
+                    <td><span class="badge">Editor</span></td>
+                    <td><span class="status active"></span>Active</td>
+                    <td class="text-muted">3h ago</td>
+                    <td>→</td>
+                  </tr>
+                  <tr class="row-link">
+                    <td><div style="display:flex; align-items:center; gap:10px"><div class="avatar avatar-sm color-4">L</div><div><div>Liam Park</div><div class="text-xs text-faded">liam@acme.com</div></div></div></td>
+                    <td><span class="badge">Viewer</span></td>
+                    <td><span class="status active"></span>Active</td>
+                    <td class="text-muted">1d ago</td>
+                    <td>→</td>
+                  </tr>
+                  <tr class="row-link">
+                    <td><div style="display:flex; align-items:center; gap:10px"><div class="avatar avatar-sm color-5">S</div><div><div>Sara Olin</div><div class="text-xs text-faded">sara@acme.com</div></div></div></td>
+                    <td><span class="badge">Editor</span></td>
+                    <td><span class="status churned"></span>Invited</td>
+                    <td class="text-muted">Never</td>
+                    <td>→</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Audit log for this workspace</h3>
+              </div>
+              <div class="card-body">
+                <div class="audit-row">
+                  <div class="audit-icon green"><svg viewBox="0 0 12 12" fill="none"><path d="M3 6l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+                  <div class="audit-body"><strong>Diane</strong> connected <em>Stripe production</em></div>
+                  <div class="audit-time">3h ago</div>
+                </div>
+                <div class="audit-row">
+                  <div class="audit-icon"><svg viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="4" stroke="currentColor" stroke-width="1.3" fill="none"/></svg></div>
+                  <div class="audit-body"><strong>Marco</strong> created board <em>Q2 OKRs</em></div>
+                  <div class="audit-time">1h ago</div>
+                </div>
+                <div class="audit-row">
+                  <div class="audit-icon green"><svg viewBox="0 0 12 12" fill="none"><path d="M6 3v6M3 6h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+                  <div class="audit-body"><strong>Diane</strong> invited <em>sara@acme.com</em> as Editor</div>
+                  <div class="audit-time">5h ago</div>
+                </div>
+                <div class="audit-row">
+                  <div class="audit-icon"><svg viewBox="0 0 12 12" fill="none"><path d="M3 4h6M3 6h6M3 8h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+                  <div class="audit-body"><strong>Aisha</strong> ran 142 queries today</div>
+                  <div class="audit-time">today</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside>
+            <div class="card card-pad-lg" style="margin-bottom: 16px">
+              <h3 class="heading-5" style="margin-bottom: 16px">Subscription</h3>
+              <div class="facts">
+                <div class="fact"><div class="fact-label">Plan</div><div class="fact-value">Team</div></div>
+                <div class="fact"><div class="fact-label">Status</div><div class="fact-value"><span class="status active"></span>Active</div></div>
+                <div class="fact"><div class="fact-label">Started</div><div class="fact-value">Mar 18, 2025</div></div>
+                <div class="fact"><div class="fact-label">Renews</div><div class="fact-value">Jun 18, 2026</div></div>
+                <div class="fact"><div class="fact-label">Method</div><div class="fact-value mono">VISA •••• 4242</div></div>
+                <div class="fact"><div class="fact-label">Tax ID</div><div class="fact-value mono">US-EIN-12-3456789</div></div>
+              </div>
+              <div style="display:flex; gap:var(--s-2); margin-top:var(--s-4); flex-wrap:wrap">
+                <button class="btn btn-secondary btn-sm" data-action="change-plan">Change plan</button>
+                <button class="btn btn-secondary btn-sm" data-action="pause">Pause</button>
+                <button class="btn btn-danger btn-sm" data-action="cancel">Cancel</button>
+              </div>
+            </div>
+
+            <div class="card card-pad-lg">
+              <h3 class="heading-5" style="margin-bottom: 16px">Workspace facts</h3>
+              <div class="facts">
+                <div class="fact"><div class="fact-label">Workspace ID</div><div class="fact-value mono text-sm">wsp_8a3f29bx2nq</div></div>
+                <div class="fact"><div class="fact-label">URL</div><div class="fact-value mono text-sm">acme.lumen.ai</div></div>
+                <div class="fact"><div class="fact-label">Region</div><div class="fact-value">us-east-1</div></div>
+                <div class="fact"><div class="fact-label">Created</div><div class="fact-value">Mar 18, 2025</div></div>
+                <div class="fact"><div class="fact-label">Sources</div><div class="fact-value">5 connected</div></div>
+                <div class="fact"><div class="fact-label">Boards</div><div class="fact-value">14</div></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============= USERS ============= -->
+    <section class="view" data-view="users">
+      <div class="container">
+
+        <div class="page-head">
+          <div class="title">
+            <h1>Users</h1>
+            <p>All users across all workspaces.</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-secondary btn-sm">Export CSV</button>
+            <button class="btn btn-brand btn-sm">+ Invite user</button>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-toolbar">
+            <div class="table-toolbar-left">
+              <div class="input-group">
+                <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <input placeholder="Search by name, email, workspace…" id="userSearch" />
+              </div>
+              <div class="segment">
+                <button class="active" data-filter="all">All <span class="text-faded">2,184</span></button>
+                <button data-filter="active">Active <span class="text-faded">1,892</span></button>
+                <button data-filter="invited">Invited <span class="text-faded">142</span></button>
+                <button data-filter="suspended">Suspended <span class="text-faded">12</span></button>
+              </div>
+            </div>
+          </div>
+
+          <table class="table" id="userTable">
+            <thead>
+              <tr>
+                <th style="width: 32px"><div class="checkbox" data-checkbox-all></div></th>
+                <th>User</th>
+                <th>Workspace</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Last seen</th>
+                <th>2FA</th>
+                <th style="width: 40px"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+
+          <div class="table-stats">
+            <span><strong style="color:var(--fg)" id="userCount">2,184</strong> users · <strong style="color:var(--fg)">1,892</strong> active in last 30d</span>
+            <div style="display:flex; gap:var(--s-2); align-items:center">
+              <button class="btn btn-ghost btn-sm">← Prev</button>
+              <span>Page 1 of 88</span>
+              <button class="btn btn-ghost btn-sm">Next →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= SUBSCRIPTIONS ============= -->
+    <section class="view" data-view="subscriptions">
+      <div class="container">
+
+        <div class="page-head">
+          <div class="title">
+            <h1>Subscriptions</h1>
+            <p>Billing-focused view. Start, pause, resume, and cancel any subscription.</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-secondary btn-sm">Stripe dashboard ↗</button>
+          </div>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric">
+            <div class="metric-label">MRR</div>
+            <div class="metric-value">$184,210</div>
+            <div class="metric-meta"><span class="stat-delta up">+12.4%</span> MoM</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">ARR (projected)</div>
+            <div class="metric-value">$2.21M</div>
+            <div class="metric-meta"><span class="stat-delta up">+14.8%</span> YoY</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Net new MRR</div>
+            <div class="metric-value">+$22,840</div>
+            <div class="metric-meta">8 expansions · 2 downgrades</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Failed payments</div>
+            <div class="metric-value" style="color:var(--danger)">3</div>
+            <div class="metric-meta">Past due · needs attention</div>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-toolbar">
+            <div class="table-toolbar-left">
+              <div class="input-group">
+                <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <input placeholder="Search subscriptions…" />
+              </div>
+              <div class="segment">
+                <button class="active">All</button>
+                <button>Active</button>
+                <button>Trial</button>
+                <button>Past due</button>
+                <button>Cancelled</button>
+              </div>
+            </div>
+          </div>
+
+          <table class="table" id="subTable">
+            <thead>
+              <tr>
+                <th>Subscription</th>
+                <th>Customer</th>
+                <th>Plan</th>
+                <th>Status</th>
+                <th>MRR</th>
+                <th>Started</th>
+                <th>Next bill</th>
+                <th style="width: 200px">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+
+          <div class="table-stats">
+            <span><strong style="color:var(--fg)">152</strong> subscriptions</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= AUDIT LOG ============= -->
+    <section class="view" data-view="audit">
+      <div class="container">
+
+        <div class="page-head">
+          <div class="title">
+            <h1>Audit log</h1>
+            <p>Every administrative action, forever, with the who/what/when/why.</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-secondary btn-sm">Export</button>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-toolbar">
+            <div class="table-toolbar-left">
+              <div class="input-group">
+                <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <input placeholder="Filter by actor, workspace, action…" />
+              </div>
+              <div class="segment">
+                <button class="active">All</button>
+                <button>Subscription</button>
+                <button>User</button>
+                <button>Workspace</button>
+                <button>Security</button>
+              </div>
+            </div>
+          </div>
+
+          <table class="table">
+            <thead>
+              <tr>
+                <th>When</th>
+                <th>Actor</th>
+                <th>Action</th>
+                <th>Target</th>
+                <th>Reason</th>
+                <th>IP</th>
+              </tr>
+            </thead>
+            <tbody id="auditTable">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= INCIDENTS ============= -->
+    <section class="view" data-view="incidents">
+      <div class="container">
+        <div class="page-head">
+          <div class="title">
+            <h1>Incidents</h1>
+            <p>Open issues and outages affecting customers.</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-brand btn-sm">+ New incident</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:var(--s-3)">
+          <article class="alert-card">
+            <div class="alert-sev"><span class="dot-sev high"></span> CRITICAL</div>
+            <div>
+              <div class="alert-title">Snowflake connector degraded for 4 workspaces</div>
+              <div class="alert-body">Query latency >30s on EU-region Snowflake accounts. Workspaces affected: Acme, Initech, Globex, Wonka.</div>
+              <div class="alert-meta">
+                <span>Started · <strong>14:32 UTC</strong></span>
+                <span>Duration · <strong>1h 24m</strong></span>
+                <span>Owner · <strong>Marco</strong></span>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px; align-items:flex-end">
+              <span class="badge badge-danger badge-dot">Investigating</span>
+              <button class="btn btn-secondary btn-sm">Manage →</button>
+            </div>
+          </article>
+
+          <article class="alert-card">
+            <div class="alert-sev"><span class="dot-sev med"></span> MEDIUM</div>
+            <div>
+              <div class="alert-title">Anthropic API rate limited — 0.4% of requests retried</div>
+              <div class="alert-body">No user-visible impact; transparent retries handled it. Monitoring.</div>
+              <div class="alert-meta">
+                <span>Started · <strong>11:08 UTC</strong></span>
+                <span>Duration · <strong>4h 48m</strong></span>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px; align-items:flex-end">
+              <span class="badge badge-warning badge-dot">Monitoring</span>
+              <button class="btn btn-secondary btn-sm">Manage →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= PERMISSIONS MATRIX ============= -->
+    <section class="view" data-view="permissions">
+      <div class="container">
+        <div class="page-head">
+          <div class="title">
+            <h1>Permissions</h1>
+            <p>Roles, row-level security policies, and approval workflows.</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-brand btn-sm">+ New role</button>
+          </div>
+        </div>
+
+        <div class="tabs" style="margin-bottom: 24px">
+          <button class="tab active">Role matrix</button>
+          <button class="tab">Row-level security</button>
+          <button class="tab">Approval workflows</button>
+          <button class="tab">Sensitivity labels</button>
+        </div>
+
+        <div class="table-card">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th style="text-align:center">Owner</th>
+                <th style="text-align:center">Admin</th>
+                <th style="text-align:center">Editor</th>
+                <th style="text-align:center">Viewer</th>
+                <th style="text-align:center">Guest</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>View boards</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--success)">✓</td></tr>
+              <tr><td>Create boards</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--fg-4)">—</td><td style="text-align:center;color:var(--fg-4)">—</td></tr>
+              <tr><td>Edit shared boards</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--fg-4)">—</td><td style="text-align:center;color:var(--fg-4)">—</td></tr>
+              <tr><td>Ask AI (Lumen Ask)</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--fg-4)">—</td></tr>
+              <tr><td>View raw SQL</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--fg-4)">—</td><td style="text-align:center;color:var(--fg-4)">—</td></tr>
+              <tr><td>Manage data sources</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--fg-4)">—</td><td style="text-align:center;color:var(--fg-4)">—</td><td style="text-align:center;color:var(--fg-4)">—</td></tr>
+              <tr><td>Edit semantic models</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--fg-4)">—</td><td style="text-align:center;color:var(--fg-4)">—</td><td style="text-align:center;color:var(--fg-4)">—</td></tr>
+              <tr><td>Run workflows</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--fg-4)">—</td><td style="text-align:center;color:var(--fg-4)">—</td></tr>
+              <tr><td>Certify boards</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--fg-4)">—</td><td style="text-align:center;color:var(--fg-4)">—</td><td style="text-align:center;color:var(--fg-4)">—</td></tr>
+              <tr><td>Invite members</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--fg-4)">—</td><td style="text-align:center;color:var(--fg-4)">—</td><td style="text-align:center;color:var(--fg-4)">—</td></tr>
+              <tr><td>Manage billing</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--fg-4)">—</td><td style="text-align:center;color:var(--fg-4)">—</td><td style="text-align:center;color:var(--fg-4)">—</td><td style="text-align:center;color:var(--fg-4)">—</td></tr>
+              <tr><td>View audit log</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--fg-4)">—</td><td style="text-align:center;color:var(--fg-4)">—</td><td style="text-align:center;color:var(--fg-4)">—</td></tr>
+              <tr><td>Delete workspace</td><td style="text-align:center;color:var(--success)">✓</td><td style="text-align:center;color:var(--fg-4)">—</td><td style="text-align:center;color:var(--fg-4)">—</td><td style="text-align:center;color:var(--fg-4)">—</td><td style="text-align:center;color:var(--fg-4)">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card" style="margin-top: 16px">
+          <div class="card-head">
+            <h3>Row-level security policies <span class="text-faded" style="margin-left:6px">5</span></h3>
+            <button class="btn btn-brand btn-sm">+ New policy</button>
+          </div>
+          <table class="table">
+            <thead><tr><th>Policy</th><th>Applies to</th><th>Logic</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><strong>Sales rep can only see their accounts</strong></td><td><code>fct_orders</code>, <code>fct_subscriptions</code></td><td class="text-mono text-sm">user.email = owner_email</td><td><span class="badge badge-success badge-dot">Active</span></td><td>⋯</td></tr>
+              <tr><td><strong>Region-scoped revenue</strong></td><td><code>fct_orders</code></td><td class="text-mono text-sm">user.region = order.region</td><td><span class="badge badge-success badge-dot">Active</span></td><td>⋯</td></tr>
+              <tr><td><strong>EU users cannot see US PII</strong></td><td><code>dim_customers</code></td><td class="text-mono text-sm">user.region != 'EU' OR customer.region = 'EU'</td><td><span class="badge badge-success badge-dot">Active</span></td><td>⋯</td></tr>
+              <tr><td><strong>Hide salary for non-HR</strong></td><td><code>dim_employees</code></td><td class="text-mono text-sm">user.dept = 'HR' OR mask(salary)</td><td><span class="badge badge-warning badge-dot">Draft</span></td><td>⋯</td></tr>
+              <tr><td><strong>Customer tier limits</strong></td><td><code>fct_subscriptions</code></td><td class="text-mono text-sm">user.tier &gt;= customer.tier</td><td><span class="badge badge-success badge-dot">Active</span></td><td>⋯</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= QUOTAS ============= -->
+    <section class="view" data-view="quotas">
+      <div class="container">
+        <div class="page-head">
+          <div class="title">
+            <h1>Quotas &amp; usage</h1>
+            <p>Cap warehouse spend and AI usage per workspace. Prevent runaway costs.</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-brand btn-sm">+ New quota</button>
+          </div>
+        </div>
+
+        <div class="metric-grid" style="margin-bottom: 24px">
+          <div class="metric">
+            <div class="metric-label"><span class="dot"></span>Total queries (24h)</div>
+            <div class="metric-value">128k</div>
+            <div class="metric-meta">Across 142 workspaces</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label"><span class="dot"></span>AI requests (24h)</div>
+            <div class="metric-value">12.4k</div>
+            <div class="metric-meta">$184 total spend</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label"><span class="dot" style="background:var(--warning)"></span>Over quota</div>
+            <div class="metric-value">3</div>
+            <div class="metric-meta">workspaces flagged</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label"><span class="dot" style="background:var(--danger)"></span>Hard cap hit</div>
+            <div class="metric-value">1</div>
+            <div class="metric-meta">workspace throttled</div>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-toolbar">
+            <div class="table-toolbar-left">
+              <div class="input-group">
+                <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <input placeholder="Search workspaces" />
+              </div>
+              <div class="segment">
+                <button class="active">All</button>
+                <button>Over quota</button>
+                <button>Throttled</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="cost-row">
+              <div>
+                <div style="display:flex; align-items:center; gap:10px"><div class="avatar avatar-sm color-4">U</div><strong>Umbrella</strong></div>
+                <div class="text-xs text-faded">Enterprise · Queries 92% · AI 88%</div>
+              </div>
+              <div class="cost-meter"><div class="cost-meter-fill warn" style="width:92%"></div></div>
+              <span class="text-mono text-sm">92% used</span>
+              <span class="badge badge-warning badge-dot">Over quota</span>
+            </div>
+            <div class="cost-row">
+              <div>
+                <div style="display:flex; align-items:center; gap:10px"><div class="avatar avatar-sm color-2">G</div><strong>Globex Inc</strong></div>
+                <div class="text-xs text-faded">Enterprise · Queries 62% · AI 54%</div>
+              </div>
+              <div class="cost-meter"><div class="cost-meter-fill" style="width:62%"></div></div>
+              <span class="text-mono text-sm">62% used</span>
+              <span class="badge badge-success badge-dot">Healthy</span>
+            </div>
+            <div class="cost-row">
+              <div>
+                <div style="display:flex; align-items:center; gap:10px"><div class="avatar avatar-sm color-3">I</div><strong>Initech</strong></div>
+                <div class="text-xs text-faded">Team · Queries 100% · AI 100%</div>
+              </div>
+              <div class="cost-meter"><div class="cost-meter-fill crit" style="width:100%"></div></div>
+              <span class="text-mono text-sm">100% used</span>
+              <span class="badge badge-danger badge-dot">Throttled</span>
+            </div>
+            <div class="cost-row">
+              <div>
+                <div style="display:flex; align-items:center; gap:10px"><div class="avatar avatar-sm color-1">A</div><strong>Acme Corp</strong></div>
+                <div class="text-xs text-faded">Team · Queries 38% · AI 42%</div>
+              </div>
+              <div class="cost-meter"><div class="cost-meter-fill" style="width:38%"></div></div>
+              <span class="text-mono text-sm">38% used</span>
+              <span class="badge badge-success badge-dot">Healthy</span>
+            </div>
+            <div class="cost-row">
+              <div>
+                <div style="display:flex; align-items:center; gap:10px"><div class="avatar avatar-sm color-2">C</div><strong>Cyberdyne</strong></div>
+                <div class="text-xs text-faded">Enterprise · Queries 84% · AI 92%</div>
+              </div>
+              <div class="cost-meter"><div class="cost-meter-fill warn" style="width:88%"></div></div>
+              <span class="text-mono text-sm">88% used</span>
+              <span class="badge badge-warning badge-dot">Over quota</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= DATA QUALITY (admin) ============= -->
+    <section class="view" data-view="quality">
+      <div class="container">
+        <div class="page-head">
+          <div class="title">
+            <h1>Data quality (platform-wide)</h1>
+            <p>Schema changes, source outages, and failed syncs across all workspaces.</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-secondary btn-sm">Export report</button>
+          </div>
+        </div>
+
+        <div class="metric-grid" style="margin-bottom: 24px">
+          <div class="metric">
+            <div class="metric-label"><span class="dot"></span>Sources healthy</div>
+            <div class="metric-value">684</div>
+            <div class="metric-meta">98.4% of all connections</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label"><span class="dot" style="background:var(--warning)"></span>Slow sync</div>
+            <div class="metric-value">8</div>
+            <div class="metric-meta">Lagging behind SLA</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label"><span class="dot" style="background:var(--danger)"></span>Failed</div>
+            <div class="metric-value">3</div>
+            <div class="metric-meta">Active outages</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label"><span class="dot" style="background:var(--info)"></span>Schema changes (24h)</div>
+            <div class="metric-value">14</div>
+            <div class="metric-meta">12 auto-promoted, 2 flagged</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Active issues</h3>
+            <div class="segment">
+              <button class="active">All</button>
+              <button>Critical</button>
+              <button>Warnings</button>
+            </div>
+          </div>
+          <div>
+            <div class="dq-row">
+              <div>
+                <div class="dq-name">acme.fct_orders</div>
+                <div class="text-xs text-faded">Workspace: Acme Corp · Schema check failed</div>
+              </div>
+              <span class="dq-status broken">Failed</span>
+              <span class="text-mono text-xs text-muted">14m ago</span>
+              <span class="text-mono text-xs text-muted">column dropped</span>
+              <button class="btn btn-secondary btn-sm">Investigate</button>
+            </div>
+            <div class="dq-row">
+              <div>
+                <div class="dq-name">globex.raw.events</div>
+                <div class="text-xs text-faded">Workspace: Globex Inc · BigQuery sync</div>
+              </div>
+              <span class="dq-status stale">Stale</span>
+              <span class="text-mono text-xs text-muted">38m ago</span>
+              <span class="text-mono text-xs text-muted">SLA: 15m</span>
+              <button class="btn btn-secondary btn-sm">Investigate</button>
+            </div>
+            <div class="dq-row">
+              <div>
+                <div class="dq-name">initech.dim_customers</div>
+                <div class="text-xs text-faded">Workspace: Initech · Postgres replica</div>
+              </div>
+              <span class="dq-status broken">Connection lost</span>
+              <span class="text-mono text-xs text-muted">1h 24m ago</span>
+              <span class="text-mono text-xs text-muted">retry: 12/15</span>
+              <button class="btn btn-secondary btn-sm">Investigate</button>
+            </div>
+            <div class="dq-row">
+              <div>
+                <div class="dq-name">stark.fct_marketing</div>
+                <div class="text-xs text-faded">Workspace: Stark Industries · Completeness</div>
+              </div>
+              <span class="dq-status stale">82% complete</span>
+              <span class="text-mono text-xs text-muted">2h ago</span>
+              <span class="text-mono text-xs text-muted">expected: 95%+</span>
+              <button class="btn btn-secondary btn-sm">Investigate</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= CERTIFICATIONS ============= -->
+    <section class="view" data-view="certifications">
+      <div class="container">
+        <div class="page-head">
+          <div class="title">
+            <h1>Certifications</h1>
+            <p>Boards and metrics marked as the official source of truth.</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-secondary btn-sm">Pending review <span class="badge badge-warning" style="margin-left:6px">4</span></button>
+            <button class="btn btn-brand btn-sm">+ Certify content</button>
+          </div>
+        </div>
+
+        <div class="metric-grid" style="margin-bottom: 24px">
+          <div class="metric">
+            <div class="metric-label"><span class="dot"></span>Certified boards</div>
+            <div class="metric-value">128</div>
+            <div class="metric-meta">Across 142 workspaces</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label"><span class="dot"></span>Certified metrics</div>
+            <div class="metric-value">342</div>
+            <div class="metric-meta">Single source of truth</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label"><span class="dot" style="background:var(--warning)"></span>Pending review</div>
+            <div class="metric-value">4</div>
+            <div class="metric-meta">Awaiting governance approval</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label"><span class="dot" style="background:var(--info)"></span>Sensitivity-labeled</div>
+            <div class="metric-value">62</div>
+            <div class="metric-meta">PII or Confidential</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Pending review</h3>
+          </div>
+          <table class="table">
+            <thead><tr><th>Content</th><th>Workspace</th><th>Submitted by</th><th>Submitted</th><th>Type</th><th></th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Q2 revenue forecast</strong></td>
+                <td>Acme Corp</td>
+                <td><div style="display:flex;align-items:center;gap:8px"><div class="avatar avatar-sm color-1">D</div>Diane</div></td>
+                <td class="text-muted text-sm">2h ago</td>
+                <td><span class="badge">Board</span></td>
+                <td><button class="btn btn-secondary btn-sm">Review</button></td>
+              </tr>
+              <tr>
+                <td><strong>MRR (definition v3)</strong></td>
+                <td>Globex Inc</td>
+                <td><div style="display:flex;align-items:center;gap:8px"><div class="avatar avatar-sm color-2">E</div>Eliot</div></td>
+                <td class="text-muted text-sm">5h ago</td>
+                <td><span class="badge">Metric</span></td>
+                <td><button class="btn btn-secondary btn-sm">Review</button></td>
+              </tr>
+              <tr>
+                <td><strong>Customer LTV (definition v2)</strong></td>
+                <td>Stark Industries</td>
+                <td><div style="display:flex;align-items:center;gap:8px"><div class="avatar avatar-sm color-5">P</div>Pepper</div></td>
+                <td class="text-muted text-sm">1d ago</td>
+                <td><span class="badge">Metric</span></td>
+                <td><button class="btn btn-secondary btn-sm">Review</button></td>
+              </tr>
+              <tr>
+                <td><strong>Board executive dashboard</strong></td>
+                <td>Novastack</td>
+                <td><div style="display:flex;align-items:center;gap:8px"><div class="avatar avatar-sm color-3">J</div>Jihad</div></td>
+                <td class="text-muted text-sm">2d ago</td>
+                <td><span class="badge">Board</span></td>
+                <td><button class="btn btn-secondary btn-sm">Review</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card" style="margin-top: 16px">
+          <div class="card-head">
+            <h3>Recently certified</h3>
+            <button class="btn btn-ghost btn-sm">View all →</button>
+          </div>
+          <table class="table">
+            <thead><tr><th>Content</th><th>Workspace</th><th>Certified by</th><th>Date</th></tr></thead>
+            <tbody>
+              <tr><td><div style="display:flex;align-items:center;gap:8px"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8l3 3 7-7" stroke="var(--success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Revenue overview</strong></div></td><td>Acme Corp</td><td>Marco (Admin)</td><td class="text-muted">2 days ago</td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8l3 3 7-7" stroke="var(--success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>NRR (definition v2)</strong></div></td><td>Globex Inc</td><td>Jihad (Superadmin)</td><td class="text-muted">5 days ago</td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8l3 3 7-7" stroke="var(--success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Customer health scorecard</strong></div></td><td>Umbrella</td><td>Aisha (Admin)</td><td class="text-muted">1 week ago</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= STAFF ============= -->
+    <section class="view" data-view="staff">
+      <div class="container">
+        <div class="page-head">
+          <div class="title">
+            <h1>Staff &amp; roles</h1>
+            <p>Lumen team members with admin console access.</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-brand btn-sm">+ Invite staff</button>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <table class="table">
+            <thead><tr><th>Person</th><th>Role</th><th>Last sign-in</th><th>2FA</th><th>Access</th><th style="width:40px"></th></tr></thead>
+            <tbody>
+              <tr><td><div style="display:flex; align-items:center; gap:10px"><div class="avatar avatar-sm color-3">J</div><div><div>Jihad C. <span class="badge badge-brand" style="margin-left:4px">You</span></div><div class="text-xs text-faded">jihad@lumen.ai</div></div></div></td><td><span class="badge badge-brand">Superadmin</span></td><td class="text-muted">now</td><td><span class="badge badge-success badge-dot">Yes</span></td><td>Full</td><td>→</td></tr>
+              <tr><td><div style="display:flex; align-items:center; gap:10px"><div class="avatar avatar-sm color-2">M</div><div><div>Marco Diaz</div><div class="text-xs text-faded">marco@lumen.ai</div></div></div></td><td><span class="badge">Admin</span></td><td class="text-muted">12m ago</td><td><span class="badge badge-success badge-dot">Yes</span></td><td>Customers, Billing</td><td>→</td></tr>
+              <tr><td><div style="display:flex; align-items:center; gap:10px"><div class="avatar avatar-sm color-4">A</div><div><div>Aisha Kahn</div><div class="text-xs text-faded">aisha@lumen.ai</div></div></div></td><td><span class="badge">Support</span></td><td class="text-muted">28m ago</td><td><span class="badge badge-success badge-dot">Yes</span></td><td>Customers</td><td>→</td></tr>
+              <tr><td><div style="display:flex; align-items:center; gap:10px"><div class="avatar avatar-sm color-5">N</div><div><div>Noor R.</div><div class="text-xs text-faded">noor@lumen.ai</div></div></div></td><td><span class="badge">Engineer</span></td><td class="text-muted">2h ago</td><td><span class="badge badge-warning badge-dot">No</span></td><td>Read-only</td><td>→</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= SETTINGS ============= -->
+    <section class="view" data-view="settings">
+      <div class="container">
+        <div class="page-head">
+          <div class="title">
+            <h1>Settings</h1>
+            <p>Admin console preferences and security.</p>
+          </div>
+        </div>
+
+        <div class="settings-layout">
+          <nav class="settings-nav">
+            <a class="active">General</a>
+            <a>Security</a>
+            <a>Notifications</a>
+            <a>Webhooks</a>
+            <a>API keys</a>
+            <a>Compliance</a>
+          </nav>
+
+          <div class="settings-form">
+            <div class="card card-pad-lg">
+              <h3 class="heading-5" style="margin-bottom: 4px">General</h3>
+              <p class="text-sm text-muted" style="margin-bottom: 20px">Console-wide preferences.</p>
+
+              <div class="form-row">
+                <div>
+                  <div class="form-label">Two-factor auth required</div>
+                  <div class="form-help">All staff must use 2FA to access the console.</div>
+                </div>
+                <div style="padding-top:4px"><span class="switch on" data-toggle></span></div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <div class="form-label">Audit log retention</div>
+                  <div class="form-help">How long to keep admin actions.</div>
+                </div>
+                <div class="form-control"><select class="input"><option>3 years (recommended)</option><option>1 year</option><option>5 years</option><option>Forever</option></select></div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <div class="form-label">Customer impersonation</div>
+                  <div class="form-help">Allow staff to "Open as" a customer. Always logged.</div>
+                </div>
+                <div style="padding-top:4px"><span class="switch on" data-toggle></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============================================================
+     MODAL — confirm destructive actions
+     ============================================================ -->
+<div class="modal-overlay" id="modal">
+  <div class="modal" role="dialog">
+    <div class="modal-head">
+      <div class="modal-icon warning" id="modalIcon">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M8 2L14 13H2L8 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 7v3M8 12v0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="modal-title" id="modalTitle">Confirm action</div>
+    </div>
+    <div class="modal-body" id="modalBody">
+      <p>Are you sure?</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary btn-sm" data-modal-close>Cancel</button>
+      <button class="btn btn-primary btn-sm" id="modalConfirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast stack -->
+<div class="toast-stack" id="toastStack"></div>
+
+<!-- Command palette -->
+<div class="cmdk-overlay" id="cmdk">
+  <div class="cmdk" role="dialog">
+    <div class="cmdk-input">
+      <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <input placeholder="Search companies, users, or actions…" />
+      <span class="kbd">esc</span>
+    </div>
+    <div class="cmdk-list">
+      <div class="cmdk-section">Navigate</div>
+      <div class="cmdk-item selected" data-cmd-view="overview">→ Overview</div>
+      <div class="cmdk-item" data-cmd-view="companies">→ Companies</div>
+      <div class="cmdk-item" data-cmd-view="users">→ Users</div>
+      <div class="cmdk-item" data-cmd-view="subscriptions">→ Subscriptions</div>
+      <div class="cmdk-item" data-cmd-view="audit">→ Audit log</div>
+      <div class="cmdk-section">Actions</div>
+      <div class="cmdk-item">+ New company</div>
+      <div class="cmdk-item">+ Invite user</div>
+      <div class="cmdk-item">+ Invite staff</div>
+    </div>
+  </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

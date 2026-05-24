@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lumen — Design System</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="system">
+
+<div class="ds-shell">
+
+  <!-- ============= SIDEBAR ============= -->
+  <aside class="ds-sidebar">
+    <div class="ds-brand">
+      <div class="ds-brand-dot"></div>
+      <div class="ds-brand-name">Lumen</div>
+      <div class="ds-brand-tag">v1.0</div>
+    </div>
+
+    <nav>
+      <div class="ds-nav-section">
+        <div class="ds-nav-label">Foundation</div>
+        <a class="ds-nav-link" href="#colors">Colors</a>
+        <a class="ds-nav-link" href="#typography">Typography</a>
+        <a class="ds-nav-link" href="#spacing">Spacing</a>
+        <a class="ds-nav-link" href="#radius">Radius &amp; elevation</a>
+        <a class="ds-nav-link" href="#motion">Motion</a>
+      </div>
+
+      <div class="ds-nav-section">
+        <div class="ds-nav-label">Primitives</div>
+        <a class="ds-nav-link" href="#buttons">Buttons</a>
+        <a class="ds-nav-link" href="#inputs">Inputs</a>
+        <a class="ds-nav-link" href="#badges">Badges</a>
+        <a class="ds-nav-link" href="#avatars">Avatars</a>
+        <a class="ds-nav-link" href="#kbd">Keyboard</a>
+        <a class="ds-nav-link" href="#tabs">Tabs</a>
+        <a class="ds-nav-link" href="#switch">Switch</a>
+        <a class="ds-nav-link" href="#tooltip">Tooltip</a>
+      </div>
+
+      <div class="ds-nav-section">
+        <div class="ds-nav-label">Patterns</div>
+        <a class="ds-nav-link" href="#stats">Stats</a>
+        <a class="ds-nav-link" href="#cards">Cards</a>
+        <a class="ds-nav-link" href="#tables">Tables</a>
+        <a class="ds-nav-link" href="#toasts">Toasts</a>
+        <a class="ds-nav-link" href="#code">Code</a>
+      </div>
+
+      <div class="ds-nav-section">
+        <div class="ds-nav-label">App</div>
+        <a class="ds-nav-link" href="index.html">→ Open app</a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ============= MAIN ============= -->
+  <main class="ds-main">
+
+    <header style="margin-bottom: 64px">
+      <div class="badge" style="margin-bottom: 16px">Design System · v1.0</div>
+      <h1 class="heading-1" style="margin-bottom: 16px">Lumen Interface System</h1>
+      <p class="text-lg text-muted" style="max-width: 600px">
+        A complete, opinionated component library for building Lumen products. Inspired by Vercel, Linear, and Resend. Pure black, sharp typography, intentional whitespace.
+      </p>
+    </header>
+
+    <!-- ===== COLORS ===== -->
+    <section id="colors" class="ds-section">
+      <div class="ds-section-head">
+        <h2>Colors</h2>
+        <p>A grayscale system with a single brand accent. Use color only when it carries meaning.</p>
+      </div>
+
+      <div class="ds-subsection">
+        <h3>Background scale</h3>
+        <p>Layered from pure black to subtle elevation. Use the layer that creates the right contrast against its parent.</p>
+        <div class="swatch-grid">
+          <div class="swatch"><div class="swatch-color" style="background:#000000"></div><div class="swatch-info"><div class="swatch-name">bg</div><div class="swatch-hex">#000000</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#0a0a0a"></div><div class="swatch-info"><div class="swatch-name">bg-1</div><div class="swatch-hex">#0A0A0A</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#111111"></div><div class="swatch-info"><div class="swatch-name">bg-2</div><div class="swatch-hex">#111111</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#181818"></div><div class="swatch-info"><div class="swatch-name">bg-3</div><div class="swatch-hex">#181818</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#1f1f1f"></div><div class="swatch-info"><div class="swatch-name">bg-4</div><div class="swatch-hex">#1F1F1F</div></div></div>
+        </div>
+      </div>
+
+      <div class="ds-subsection">
+        <h3>Foreground scale</h3>
+        <p>White, descending. <code>fg</code> for primary text, <code>fg-2</code> for secondary, <code>fg-3</code> for placeholders and helpers.</p>
+        <div class="swatch-grid">
+          <div class="swatch"><div class="swatch-color" style="background:#ededed"></div><div class="swatch-info"><div class="swatch-name">fg</div><div class="swatch-hex">#EDEDED</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#a1a1a1"></div><div class="swatch-info"><div class="swatch-name">fg-2</div><div class="swatch-hex">#A1A1A1</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#707070"></div><div class="swatch-info"><div class="swatch-name">fg-3</div><div class="swatch-hex">#707070</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#4d4d4d"></div><div class="swatch-info"><div class="swatch-name">fg-4</div><div class="swatch-hex">#4D4D4D</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#2e2e2e"></div><div class="swatch-info"><div class="swatch-name">fg-5</div><div class="swatch-hex">#2E2E2E</div></div></div>
+        </div>
+      </div>
+
+      <div class="ds-subsection">
+        <h3>Brand &amp; status</h3>
+        <p>The brand yellow is reserved. Status colors are used for badges, alerts, and data viz only.</p>
+        <div class="swatch-grid">
+          <div class="swatch"><div class="swatch-color" style="background:#FFD56B"></div><div class="swatch-info"><div class="swatch-name">brand</div><div class="swatch-hex">#FFD56B</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#50E3C2"></div><div class="swatch-info"><div class="swatch-name">success</div><div class="swatch-hex">#50E3C2</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#F5A623"></div><div class="swatch-info"><div class="swatch-name">warning</div><div class="swatch-hex">#F5A623</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#FF4D4D"></div><div class="swatch-info"><div class="swatch-name">danger</div><div class="swatch-hex">#FF4D4D</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#3291FF"></div><div class="swatch-info"><div class="swatch-name">info</div><div class="swatch-hex">#3291FF</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#7C5CFF"></div><div class="swatch-info"><div class="swatch-name">violet</div><div class="swatch-hex">#7C5CFF</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TYPOGRAPHY ===== -->
+    <section id="typography" class="ds-section">
+      <div class="ds-section-head">
+        <h2>Typography</h2>
+        <p>Inter for everything. JetBrains Mono for numbers, code, and technical detail.</p>
+      </div>
+
+      <div class="ds-preview">
+        <div class="type-row"><div class="type-label">5xl · 64</div><div class="heading-1">Light on every number.</div></div>
+        <div class="type-row"><div class="type-label">4xl · 44</div><div class="heading-2">Ask. See. Know.</div></div>
+        <div class="type-row"><div class="type-label">3xl · 32</div><div class="heading-3">Revenue overview</div></div>
+        <div class="type-row"><div class="type-label">2xl · 24</div><div class="heading-4">Customer health</div></div>
+        <div class="type-row"><div class="type-label">xl · 20</div><div class="heading-5">Pinned boards</div></div>
+        <div class="type-row"><div class="type-label">lg · 16</div><div class="text-lg">Lead paragraph used in marketing surfaces and section intros.</div></div>
+        <div class="type-row"><div class="type-label">md · 14</div><div class="text-base">Default body text — the workhorse for nearly all product UI.</div></div>
+        <div class="type-row"><div class="type-label">sm · 12</div><div class="text-sm text-muted">Captions, helpers, and metadata.</div></div>
+        <div class="type-row"><div class="type-label">xs · 11</div><div class="text-xs uppercase text-faded">Eyebrow · Section labels · Tags</div></div>
+        <div class="type-row"><div class="type-label">mono · 14</div><div class="text-mono">$1,284,310.50 · 99.94% · 4,182</div></div>
+      </div>
+    </section>
+
+    <!-- ===== SPACING ===== -->
+    <section id="spacing" class="ds-section">
+      <div class="ds-section-head">
+        <h2>Spacing</h2>
+        <p>4px base unit. Compose layouts on the scale; never invent values.</p>
+      </div>
+      <div class="ds-preview">
+        <div class="space-row"><code>s-1</code><div class="text-mono text-sm">4px</div><div class="space-bar" style="width:4px"></div></div>
+        <div class="space-row"><code>s-2</code><div class="text-mono text-sm">8px</div><div class="space-bar" style="width:8px"></div></div>
+        <div class="space-row"><code>s-3</code><div class="text-mono text-sm">12px</div><div class="space-bar" style="width:12px"></div></div>
+        <div class="space-row"><code>s-4</code><div class="text-mono text-sm">16px</div><div class="space-bar" style="width:16px"></div></div>
+        <div class="space-row"><code>s-5</code><div class="text-mono text-sm">20px</div><div class="space-bar" style="width:20px"></div></div>
+        <div class="space-row"><code>s-6</code><div class="text-mono text-sm">24px</div><div class="space-bar" style="width:24px"></div></div>
+        <div class="space-row"><code>s-8</code><div class="text-mono text-sm">32px</div><div class="space-bar" style="width:32px"></div></div>
+        <div class="space-row"><code>s-10</code><div class="text-mono text-sm">40px</div><div class="space-bar" style="width:40px"></div></div>
+        <div class="space-row"><code>s-12</code><div class="text-mono text-sm">48px</div><div class="space-bar" style="width:48px"></div></div>
+        <div class="space-row"><code>s-16</code><div class="text-mono text-sm">64px</div><div class="space-bar" style="width:64px"></div></div>
+      </div>
+    </section>
+
+    <!-- ===== RADIUS ===== -->
+    <section id="radius" class="ds-section">
+      <div class="ds-section-head">
+        <h2>Radius &amp; elevation</h2>
+        <p>Subtle, never decorative. Shadows are dark (we live in the dark).</p>
+      </div>
+      <div class="ds-preview">
+        <div class="ds-row">
+          <div style="width:80px; height:80px; background:var(--bg-2); border:1px solid var(--border); border-radius:4px"></div>
+          <div style="width:80px; height:80px; background:var(--bg-2); border:1px solid var(--border); border-radius:6px"></div>
+          <div style="width:80px; height:80px; background:var(--bg-2); border:1px solid var(--border); border-radius:8px"></div>
+          <div style="width:80px; height:80px; background:var(--bg-2); border:1px solid var(--border); border-radius:12px"></div>
+          <div style="width:80px; height:80px; background:var(--bg-2); border:1px solid var(--border); border-radius:9999px"></div>
+        </div>
+        <div class="ds-row text-xs text-muted text-mono" style="margin-top:8px">
+          <div style="width:80px">r-1 · 4px</div>
+          <div style="width:80px">r-2 · 6px</div>
+          <div style="width:80px">r-3 · 8px</div>
+          <div style="width:80px">r-4 · 12px</div>
+          <div style="width:80px">pill</div>
+        </div>
+      </div>
+      <div class="ds-preview">
+        <div class="ds-row">
+          <div style="width:120px; height:80px; background:var(--bg-2); border-radius:8px; box-shadow: 0 1px 2px rgba(0,0,0,0.4)"></div>
+          <div style="width:120px; height:80px; background:var(--bg-2); border-radius:8px; box-shadow: 0 4px 12px rgba(0,0,0,0.5)"></div>
+          <div style="width:120px; height:80px; background:var(--bg-2); border-radius:8px; box-shadow: 0 16px 40px rgba(0,0,0,0.6)"></div>
+        </div>
+        <div class="ds-row text-xs text-muted text-mono" style="margin-top:8px">
+          <div style="width:120px">shadow-sm</div>
+          <div style="width:120px">shadow-md</div>
+          <div style="width:120px">shadow-lg</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BUTTONS ===== -->
+    <section id="buttons" class="ds-section">
+      <div class="ds-section-head">
+        <h2>Buttons</h2>
+        <p>Six variants. Three sizes. Always 32px high by default — predictable rhythm.</p>
+      </div>
+
+      <div class="ds-subsection">
+        <h3>Variants</h3>
+        <div class="ds-preview">
+          <div class="ds-row">
+            <button class="btn btn-primary">Primary</button>
+            <button class="btn btn-brand">Brand</button>
+            <button class="btn btn-secondary">Secondary</button>
+            <button class="btn btn-ghost">Ghost</button>
+            <button class="btn btn-danger">Delete</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-subsection">
+        <h3>Sizes</h3>
+        <div class="ds-preview">
+          <div class="ds-row">
+            <button class="btn btn-secondary btn-xs">XS</button>
+            <button class="btn btn-secondary btn-sm">Small</button>
+            <button class="btn btn-secondary">Default</button>
+            <button class="btn btn-secondary btn-lg">Large</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-subsection">
+        <h3>With icons</h3>
+        <div class="ds-preview">
+          <div class="ds-row">
+            <button class="btn btn-primary">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              New project
+            </button>
+            <button class="btn btn-secondary">
+              Continue
+              <svg viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="btn btn-secondary btn-icon">
+              <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="3" r="1" fill="currentColor"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="13" r="1" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== INPUTS ===== -->
+    <section id="inputs" class="ds-section">
+      <div class="ds-section-head">
+        <h2>Inputs</h2>
+        <p>Quiet by default. Border-only — never use background color to indicate state.</p>
+      </div>
+      <div class="ds-preview">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; max-width:600px">
+          <input class="input" placeholder="Default input" />
+          <input class="input" placeholder="Filled" value="Lumen" />
+          <input class="input input-lg" placeholder="Large input" />
+          <div class="input-group">
+            <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <input placeholder="Search" />
+            <span class="kbd">⌘K</span>
+          </div>
+          <select class="input">
+            <option>Last 7 days</option>
+            <option>Last 30 days</option>
+            <option>Last 90 days</option>
+          </select>
+          <textarea class="input" style="height: 80px; padding: 8px 12px; resize: vertical" placeholder="Long text..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BADGES ===== -->
+    <section id="badges" class="ds-section">
+      <div class="ds-section-head">
+        <h2>Badges</h2>
+        <p>Single-line status indicators. Six semantic variants.</p>
+      </div>
+      <div class="ds-preview">
+        <div class="ds-row">
+          <span class="badge">Default</span>
+          <span class="badge badge-brand badge-dot">Brand</span>
+          <span class="badge badge-success badge-dot">Connected</span>
+          <span class="badge badge-warning badge-dot">Degraded</span>
+          <span class="badge badge-danger badge-dot">Failed</span>
+          <span class="badge badge-info badge-dot">Beta</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AVATARS ===== -->
+    <section id="avatars" class="ds-section">
+      <div class="ds-section-head">
+        <h2>Avatars</h2>
+        <p>Initials only. Solid color or gradient. Five sizes.</p>
+      </div>
+      <div class="ds-preview">
+        <div class="ds-row">
+          <div class="avatar avatar-xs">J</div>
+          <div class="avatar avatar-sm">J</div>
+          <div class="avatar">J</div>
+          <div class="avatar avatar-lg">J</div>
+          <div class="avatar avatar-xl">J</div>
+        </div>
+      </div>
+      <div class="ds-preview">
+        <h4 class="text-sm uppercase text-faded" style="margin-bottom: 12px">Color variants</h4>
+        <div class="ds-row">
+          <div class="avatar color-1">A</div>
+          <div class="avatar color-2">M</div>
+          <div class="avatar color-3">D</div>
+          <div class="avatar color-4">L</div>
+          <div class="avatar color-5">N</div>
+        </div>
+      </div>
+      <div class="ds-preview">
+        <h4 class="text-sm uppercase text-faded" style="margin-bottom: 12px">Stack</h4>
+        <div class="avatar-stack">
+          <div class="avatar color-1">A</div>
+          <div class="avatar color-2">M</div>
+          <div class="avatar color-3">D</div>
+          <div class="avatar color-4">L</div>
+          <div class="avatar">+3</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== KBD ===== -->
+    <section id="kbd" class="ds-section">
+      <div class="ds-section-head">
+        <h2>Keyboard</h2>
+        <p>Indicate shortcuts. Pair with the action they trigger.</p>
+      </div>
+      <div class="ds-preview">
+        <div class="ds-row">
+          <span class="kbd">⌘</span>
+          <span class="kbd">K</span>
+          <span class="kbd">esc</span>
+          <span class="kbd">↵</span>
+          <span class="kbd">↑</span>
+          <span class="kbd">↓</span>
+          <span class="kbd">shift</span>
+        </div>
+        <div class="text-sm text-muted" style="margin-top: 16px">
+          Open command palette <span class="kbd">⌘</span> <span class="kbd">K</span>
+          &nbsp;·&nbsp;
+          Submit <span class="kbd">⌘</span> <span class="kbd">↵</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TABS ===== -->
+    <section id="tabs" class="ds-section">
+      <div class="ds-section-head">
+        <h2>Tabs</h2>
+        <p>Underline only. No backgrounds. Active state earned by content, not chrome.</p>
+      </div>
+      <div class="ds-preview">
+        <div class="tabs">
+          <button class="tab active">Overview</button>
+          <button class="tab">Activity</button>
+          <button class="tab">Settings</button>
+          <button class="tab">Billing</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SWITCH ===== -->
+    <section id="switch" class="ds-section">
+      <div class="ds-section-head">
+        <h2>Switch</h2>
+        <p>Binary state. Click to toggle.</p>
+      </div>
+      <div class="ds-preview">
+        <div class="ds-row" style="gap: 24px">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span class="switch" data-toggle></span>
+            <span class="text-base">Email notifications</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span class="switch on" data-toggle></span>
+            <span class="text-base">Slack alerts</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TOOLTIP ===== -->
+    <section id="tooltip" class="ds-section">
+      <div class="ds-section-head">
+        <h2>Tooltip</h2>
+        <p>Helpful, never essential. The UI must work without them.</p>
+      </div>
+      <div class="ds-preview">
+        <div class="ds-row">
+          <button class="btn btn-secondary tooltip" data-tip="Add a new chart">Hover me</button>
+          <button class="btn btn-secondary tooltip" data-tip="Refresh data">Refresh</button>
+          <button class="btn btn-secondary tooltip" data-tip="Filter applies to all widgets">Filter</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STATS ===== -->
+    <section id="stats" class="ds-section">
+      <div class="ds-section-head">
+        <h2>Stats</h2>
+        <p>Three sizes. Tabular numbers always. Trend deltas honest, never decorative.</p>
+      </div>
+      <div class="ds-preview">
+        <div class="grid grid-3">
+          <div class="kpi-tile">
+            <div class="stat-label">Revenue today</div>
+            <div class="stat-value">$48,210</div>
+            <div class="stat-meta"><span class="stat-delta up">+14.2%</span> vs. yesterday</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="stat-label">Active users</div>
+            <div class="stat-value">3,184</div>
+            <div class="stat-meta"><span class="stat-delta up">+8.6%</span> vs. last week</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="stat-label">Conversion</div>
+            <div class="stat-value">4.82%</div>
+            <div class="stat-meta"><span class="stat-delta down">-1.2%</span> vs. last week</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CARDS ===== -->
+    <section id="cards" class="ds-section">
+      <div class="ds-section-head">
+        <h2>Cards</h2>
+        <p>The atomic container. Subtle border, no shadow. Hover indicates interactivity.</p>
+      </div>
+      <div class="ds-preview">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h3>Connected sources</h3>
+              <button class="btn btn-ghost btn-sm">View all</button>
+            </div>
+            <div class="card-body">
+              <div class="text-base text-muted">5 sources active, syncing every 5 minutes.</div>
+            </div>
+          </div>
+          <div class="card card-link">
+            <div class="card-body">
+              <div class="text-base" style="font-weight: 500">Quarterly review</div>
+              <div class="text-sm text-muted" style="margin-top: 4px">Last updated 2 hours ago by Diane Reyes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TABLES ===== -->
+    <section id="tables" class="ds-section">
+      <div class="ds-section-head">
+        <h2>Tables</h2>
+        <p>Quiet rows, clear headers, monospaced numbers. Hover indicates clickability.</p>
+      </div>
+      <div class="ds-preview" style="padding: 0">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Plan</th>
+              <th>ARR</th>
+              <th>Health</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div style="display:flex; align-items:center; gap:10px"><div class="avatar avatar-sm color-1">A</div>Acme Corp</div></td>
+              <td>Enterprise</td>
+              <td class="text-mono">$248,000</td>
+              <td><span class="badge badge-success badge-dot">Healthy</span></td>
+              <td><button class="btn btn-ghost btn-sm">→</button></td>
+            </tr>
+            <tr>
+              <td><div style="display:flex; align-items:center; gap:10px"><div class="avatar avatar-sm color-2">G</div>Globex Inc</div></td>
+              <td>Enterprise</td>
+              <td class="text-mono">$182,400</td>
+              <td><span class="badge badge-success badge-dot">Healthy</span></td>
+              <td><button class="btn btn-ghost btn-sm">→</button></td>
+            </tr>
+            <tr>
+              <td><div style="display:flex; align-items:center; gap:10px"><div class="avatar avatar-sm color-3">I</div>Initech</div></td>
+              <td>Team</td>
+              <td class="text-mono">$96,000</td>
+              <td><span class="badge badge-warning badge-dot">At risk</span></td>
+              <td><button class="btn btn-ghost btn-sm">→</button></td>
+            </tr>
+            <tr>
+              <td><div style="display:flex; align-items:center; gap:10px"><div class="avatar avatar-sm color-4">U</div>Umbrella</div></td>
+              <td>Enterprise</td>
+              <td class="text-mono">$84,200</td>
+              <td><span class="badge badge-danger badge-dot">Churning</span></td>
+              <td><button class="btn btn-ghost btn-sm">→</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== TOASTS ===== -->
+    <section id="toasts" class="ds-section">
+      <div class="ds-section-head">
+        <h2>Toasts</h2>
+        <p>Confirmations, errors, and async results. Bottom-right, auto-dismiss.</p>
+      </div>
+      <div class="ds-preview">
+        <div style="display: flex; flex-direction: column; gap: 12px; max-width: 380px">
+          <div class="toast success">
+            <div class="toast-icon">
+              <svg viewBox="0 0 12 12" fill="none"><path d="M3 6l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <div class="text-base" style="font-weight: 500">Source connected</div>
+              <div class="text-sm text-muted">Snowflake — production is now syncing</div>
+            </div>
+          </div>
+          <div class="toast info">
+            <div class="toast-icon">
+              <svg viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M6 4v3M6 9v0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <div class="text-base" style="font-weight: 500">New insight available</div>
+              <div class="text-sm text-muted">EMEA revenue dropped 22% yesterday</div>
+            </div>
+          </div>
+          <div class="toast danger">
+            <div class="toast-icon">
+              <svg viewBox="0 0 12 12" fill="none"><path d="M4 4l4 4M8 4l-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <div class="text-base" style="font-weight: 500">Query failed</div>
+              <div class="text-sm text-muted">Schema permissions error — retry?</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CODE ===== -->
+    <section id="code" class="ds-section">
+      <div class="ds-section-head">
+        <h2>Code</h2>
+        <p>Mono everywhere. Inline tokens for properties; blocks for queries and config.</p>
+      </div>
+      <div class="ds-preview">
+        <p class="text-base" style="margin-bottom: 16px">Use <code>fct_orders</code> for revenue queries. Pass <code>--region=emea</code> to filter.</p>
+        <pre><span style="color: #7C5CFF">SELECT</span> region, <span style="color: #50E3C2">SUM</span>(revenue)
+<span style="color: #7C5CFF">FROM</span> fct_orders
+<span style="color: #7C5CFF">WHERE</span> ts &gt;= <span style="color: #FFD56B">'2026-01-01'</span>
+<span style="color: #7C5CFF">GROUP BY</span> region
+<span style="color: #7C5CFF">ORDER BY</span> 2 <span style="color: #7C5CFF">DESC</span>;</pre>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

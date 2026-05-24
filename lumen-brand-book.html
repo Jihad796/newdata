@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lumen — Brand Book, Product Spec & Technical Blueprint</title>
+<style>
+  /* ============ RESET & BASE ============ */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  @page { size: A4; margin: 0; }
+
+  :root {
+    --indigo: #1B1F3B;
+    --indigo-deep: #0F1424;
+    --photon: #F8F9FC;
+    --beam: #FFD56B;
+    --cyan: #3DD9D6;
+    --coral: #FF6B6B;
+    --violet: #9B6BFF;
+    --lime: #A6E22E;
+    --slate-500: #5B6478;
+    --slate-200: #D6DAE5;
+    --slate-100: #EEF0F6;
+  }
+
+  html, body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--indigo);
+    background: var(--photon);
+    line-height: 1.55;
+    font-size: 11pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ============ PAGE SYSTEM ============ */
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 18mm 16mm;
+    background: var(--photon);
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  .page-dark {
+    background: var(--indigo);
+    color: var(--photon);
+  }
+  .page-dark h1, .page-dark h2, .page-dark h3 { color: var(--photon); }
+
+  /* ============ TYPOGRAPHY ============ */
+  h1 {
+    font-size: 38pt;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.05;
+    margin-bottom: 10mm;
+    color: var(--indigo);
+  }
+  h2 {
+    font-size: 22pt;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+    margin-bottom: 6mm;
+    margin-top: 8mm;
+    color: var(--indigo);
+  }
+  h3 {
+    font-size: 13pt;
+    font-weight: 700;
+    margin-bottom: 3mm;
+    margin-top: 5mm;
+    color: var(--indigo);
+  }
+  h4 {
+    font-size: 10.5pt;
+    font-weight: 700;
+    margin-bottom: 2mm;
+    margin-top: 3mm;
+    color: var(--slate-500);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+  }
+  p { margin-bottom: 3mm; }
+  p.lead {
+    font-size: 13pt;
+    color: var(--slate-500);
+    line-height: 1.5;
+    margin-bottom: 8mm;
+  }
+  strong { color: var(--indigo); font-weight: 600; }
+  .page-dark strong { color: var(--beam); }
+
+  /* ============ COVER PAGE ============ */
+  .cover {
+    background: linear-gradient(135deg, #0F1424 0%, #1B1F3B 60%, #2A2F5C 100%);
+    color: var(--photon);
+    padding: 25mm 18mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 297mm;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -100mm; right: -100mm;
+    width: 250mm; height: 250mm;
+    background: radial-gradient(circle, rgba(255,213,107,0.25) 0%, transparent 60%);
+    border-radius: 50%;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -80mm; left: -80mm;
+    width: 200mm; height: 200mm;
+    background: radial-gradient(circle, rgba(61,217,214,0.15) 0%, transparent 60%);
+    border-radius: 50%;
+  }
+  .cover-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 6mm;
+  }
+  .logo-dot {
+    width: 14mm; height: 14mm;
+    background: var(--beam);
+    border-radius: 50%;
+    box-shadow: 0 0 30mm rgba(255,213,107,0.6);
+  }
+  .logo-name {
+    font-size: 24pt;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--photon);
+  }
+  .cover-title {
+    position: relative;
+    z-index: 2;
+  }
+  .cover-title h1 {
+    font-size: 56pt;
+    color: var(--photon);
+    line-height: 1;
+    margin-bottom: 8mm;
+    letter-spacing: -2.5px;
+  }
+  .cover-title .tagline {
+    font-size: 22pt;
+    font-weight: 300;
+    color: var(--beam);
+    font-style: italic;
+    margin-bottom: 6mm;
+  }
+  .cover-subtitle {
+    font-size: 14pt;
+    color: rgba(248,249,252,0.75);
+    max-width: 140mm;
+    line-height: 1.4;
+  }
+  .cover-meta {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid rgba(248,249,252,0.2);
+    padding-top: 6mm;
+    font-size: 10pt;
+    color: rgba(248,249,252,0.6);
+  }
+  .cover-meta strong { color: var(--photon); font-weight: 600; display: block; margin-bottom: 1mm;}
+
+  /* ============ TOC ============ */
+  .toc-list { list-style: none; }
+  .toc-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 4mm 0;
+    border-bottom: 1px solid var(--slate-200);
+    font-size: 12pt;
+  }
+  .toc-list .num {
+    color: var(--beam);
+    background: var(--indigo);
+    width: 8mm; height: 8mm;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9pt;
+    font-weight: 700;
+    margin-right: 5mm;
+  }
+  .toc-list .title { flex: 1; font-weight: 600; }
+  .toc-list .pg { color: var(--slate-500); font-variant-numeric: tabular-nums; }
+
+  /* ============ COMPONENTS ============ */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin: 4mm 0; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5mm; margin: 4mm 0; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 4mm; margin: 4mm 0; }
+
+  .card {
+    background: white;
+    border: 1px solid var(--slate-200);
+    border-radius: 4mm;
+    padding: 5mm;
+  }
+  .card h3 { margin-top: 0; font-size: 11pt; }
+  .card p { font-size: 9.5pt; color: var(--slate-500); margin-bottom: 0; }
+
+  .card-dark {
+    background: var(--indigo);
+    color: var(--photon);
+    border: none;
+  }
+  .card-dark h3 { color: var(--beam); }
+  .card-dark p { color: rgba(248,249,252,0.75); }
+
+  .pill {
+    display: inline-block;
+    background: var(--slate-100);
+    color: var(--indigo);
+    padding: 1mm 3mm;
+    border-radius: 10mm;
+    font-size: 8.5pt;
+    font-weight: 600;
+    margin: 0.5mm 0.5mm 0.5mm 0;
+  }
+  .pill-beam { background: var(--beam); color: var(--indigo); }
+  .pill-cyan { background: var(--cyan); color: var(--indigo); }
+  .pill-coral { background: var(--coral); color: white; }
+  .pill-violet { background: var(--violet); color: white; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4mm 0;
+    font-size: 9.5pt;
+  }
+  th {
+    background: var(--indigo);
+    color: var(--photon);
+    text-align: left;
+    padding: 3mm 4mm;
+    font-weight: 600;
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  td {
+    padding: 3mm 4mm;
+    border-bottom: 1px solid var(--slate-200);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: rgba(214,218,229,0.2); }
+
+  /* ============ COLOR SWATCHES ============ */
+  .swatch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin: 5mm 0; }
+  .swatch {
+    border-radius: 3mm;
+    overflow: hidden;
+    border: 1px solid var(--slate-200);
+  }
+  .swatch-color { height: 35mm; }
+  .swatch-info {
+    background: white;
+    padding: 3mm;
+    font-size: 8.5pt;
+  }
+  .swatch-info .name { font-weight: 700; margin-bottom: 1mm; }
+  .swatch-info .hex { color: var(--slate-500); font-family: 'JetBrains Mono', monospace; }
+
+  /* ============ LOGO MOCKUP ============ */
+  .logo-showcase {
+    background: white;
+    border: 1px solid var(--slate-200);
+    border-radius: 4mm;
+    padding: 15mm;
+    margin: 5mm 0;
+    text-align: center;
+  }
+  .big-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 4mm;
+  }
+  .big-logo-mark {
+    width: 18mm; height: 18mm;
+    background: var(--beam);
+    border-radius: 50%;
+    box-shadow: 0 0 15mm rgba(255,213,107,0.4);
+  }
+  .big-logo-text {
+    font-size: 36pt;
+    font-weight: 800;
+    color: var(--indigo);
+    letter-spacing: -1.5px;
+  }
+
+  /* ============ CODE & MONO ============ */
+  code, .mono {
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-size: 9pt;
+    background: var(--slate-100);
+    padding: 0.5mm 1.5mm;
+    border-radius: 1mm;
+    color: var(--indigo);
+  }
+  pre {
+    background: var(--indigo-deep);
+    color: var(--photon);
+    padding: 4mm;
+    border-radius: 3mm;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5pt;
+    line-height: 1.5;
+    margin: 4mm 0;
+    overflow: hidden;
+  }
+  pre .k { color: var(--violet); }
+  pre .s { color: var(--lime); }
+  pre .c { color: var(--slate-500); }
+
+  /* ============ CALLOUTS ============ */
+  .callout {
+    background: white;
+    border-left: 4mm solid var(--beam);
+    padding: 4mm 5mm;
+    margin: 5mm 0;
+    border-radius: 0 2mm 2mm 0;
+  }
+  .callout strong { display: block; margin-bottom: 1mm; }
+  .callout-warn { border-left-color: var(--coral); }
+  .callout-info { border-left-color: var(--cyan); }
+
+  /* ============ ARCHITECTURE DIAGRAM ============ */
+  .arch {
+    background: var(--indigo-deep);
+    border-radius: 4mm;
+    padding: 8mm;
+    margin: 5mm 0;
+    color: var(--photon);
+  }
+  .arch-row {
+    display: flex;
+    gap: 3mm;
+    margin-bottom: 4mm;
+    justify-content: center;
+  }
+  .arch-box {
+    background: rgba(248,249,252,0.08);
+    border: 1px solid rgba(248,249,252,0.2);
+    border-radius: 2mm;
+    padding: 3mm 4mm;
+    font-size: 9pt;
+    text-align: center;
+    flex: 1;
+    max-width: 50mm;
+  }
+  .arch-box.accent { background: var(--beam); color: var(--indigo); border-color: var(--beam); font-weight: 600; }
+  .arch-box.cyan { background: var(--cyan); color: var(--indigo); border-color: var(--cyan); }
+  .arch-box.violet { background: var(--violet); color: white; border-color: var(--violet); }
+  .arch-box .label { font-size: 7.5pt; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 1mm; }
+  .arch-arrow {
+    text-align: center;
+    color: var(--beam);
+    font-size: 14pt;
+    margin: 1mm 0;
+  }
+
+  /* ============ FOOTER ============ */
+  .page-footer {
+    position: absolute;
+    bottom: 8mm;
+    left: 16mm;
+    right: 16mm;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8pt;
+    color: var(--slate-500);
+    border-top: 1px solid var(--slate-200);
+    padding-top: 3mm;
+  }
+  .page-dark .page-footer { color: rgba(248,249,252,0.5); border-color: rgba(248,249,252,0.15); }
+  .section-tag {
+    display: inline-block;
+    background: var(--beam);
+    color: var(--indigo);
+    padding: 1.5mm 4mm;
+    border-radius: 10mm;
+    font-size: 8.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6mm;
+  }
+
+  ul.clean { list-style: none; padding: 0; }
+  ul.clean li {
+    padding: 2mm 0 2mm 6mm;
+    position: relative;
+    font-size: 10pt;
+  }
+  ul.clean li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--beam);
+    font-weight: 700;
+  }
+
+  ul.check { list-style: none; padding: 0; }
+  ul.check li {
+    padding: 1.5mm 0 1.5mm 7mm;
+    position: relative;
+    font-size: 9.5pt;
+  }
+  ul.check li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    width: 5mm; height: 5mm;
+    background: var(--cyan);
+    color: var(--indigo);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8pt;
+    font-weight: 700;
+    top: 1.5mm;
+  }
+
+  /* mock UI */
+  .mock-ui {
+    background: white;
+    border: 1px solid var(--slate-200);
+    border-radius: 3mm;
+    padding: 4mm;
+    margin: 4mm 0;
+    box-shadow: 0 4mm 15mm rgba(27,31,59,0.08);
+  }
+  .mock-bar {
+    height: 4mm; background: var(--slate-100); border-radius: 1mm; margin-bottom: 3mm; position: relative;
+  }
+  .mock-bar::after { content:''; position:absolute; left:0; top:0; height:100%; background: var(--cyan); border-radius:1mm; }
+  .mock-bar.b1::after { width: 78%; }
+  .mock-bar.b2::after { width: 54%; background: var(--violet); }
+  .mock-bar.b3::after { width: 92%; background: var(--beam); }
+  .mock-bar.b4::after { width: 41%; background: var(--coral); }
+
+  .stat-block { text-align: center; padding: 5mm; }
+  .stat-num {
+    font-size: 36pt;
+    font-weight: 800;
+    color: var(--beam);
+    line-height: 1;
+    letter-spacing: -1.5px;
+  }
+  .stat-label {
+    font-size: 9pt;
+    color: rgba(248,249,252,0.7);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 2mm;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- COVER PAGE -->
+<!-- ============================================================ -->
+<div class="page cover">
+  <div class="cover-top">
+    <div class="logo-dot"></div>
+    <div class="logo-name">lumen</div>
+  </div>
+
+  <div class="cover-title">
+    <div class="tagline">Light on every number.</div>
+    <h1>Brand Book<br/>& Product Blueprint</h1>
+    <p class="cover-subtitle">A complete identity, product specification, and technical foundation for launching Lumen — the AI-native analytics platform.</p>
+  </div>
+
+  <div class="cover-meta">
+    <div><strong>Document</strong>Brand Book v1.0</div>
+    <div><strong>Date</strong>May 2026</div>
+    <div><strong>Status</strong>Production Ready</div>
+    <div><strong>Owner</strong>Founding Team</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- TABLE OF CONTENTS -->
+<!-- ============================================================ -->
+<div class="page">
+  <span class="section-tag">Contents</span>
+  <h1>What's inside.</h1>
+  <p class="lead">Everything you need to brief designers, engineers, marketers and investors.</p>
+
+  <ul class="toc-list">
+    <li><span><span class="num">01</span><span class="title">Executive Summary</span></span><span class="pg">03</span></li>
+    <li><span><span class="num">02</span><span class="title">Brand Identity</span></span><span class="pg">04</span></li>
+    <li><span><span class="num">03</span><span class="title">Logo System</span></span><span class="pg">05</span></li>
+    <li><span><span class="num">04</span><span class="title">Color Palette</span></span><span class="pg">06</span></li>
+    <li><span><span class="num">05</span><span class="title">Typography</span></span><span class="pg">07</span></li>
+    <li><span><span class="num">06</span><span class="title">Voice &amp; Messaging</span></span><span class="pg">08</span></li>
+    <li><span><span class="num">07</span><span class="title">Product Vision &amp; Personas</span></span><span class="pg">09</span></li>
+    <li><span><span class="num">08</span><span class="title">Feature Specification</span></span><span class="pg">10</span></li>
+    <li><span><span class="num">09</span><span class="title">User Experience &amp; Flows</span></span><span class="pg">11</span></li>
+    <li><span><span class="num">10</span><span class="title">Technical Architecture</span></span><span class="pg">12</span></li>
+    <li><span><span class="num">11</span><span class="title">AI &amp; ML Stack</span></span><span class="pg">13</span></li>
+    <li><span><span class="num">12</span><span class="title">Data &amp; Security</span></span><span class="pg">14</span></li>
+    <li><span><span class="num">13</span><span class="title">Design System</span></span><span class="pg">15</span></li>
+    <li><span><span class="num">14</span><span class="title">Pricing &amp; Go-to-Market</span></span><span class="pg">16</span></li>
+    <li><span><span class="num">15</span><span class="title">Roadmap &amp; Milestones</span></span><span class="pg">17</span></li>
+    <li><span><span class="num">16</span><span class="title">Launch Checklist</span></span><span class="pg">18</span></li>
+  </ul>
+
+  <div class="page-footer">
+    <span>Lumen · Brand Book v1.0</span><span>Contents · Page 02</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 01 EXECUTIVE SUMMARY -->
+<!-- ============================================================ -->
+<div class="page">
+  <span class="section-tag">01 · Executive Summary</span>
+  <h1>The opportunity.</h1>
+  <p class="lead">Every company is drowning in data and starving for insight. Lumen is the AI-native analytics layer that turns that around.</p>
+
+  <div class="grid-3">
+    <div class="card card-dark">
+      <h3>The Problem</h3>
+      <p>BI tools require analysts, SQL, and weeks of work. 80% of business users can't get the answers they need on their own.</p>
+    </div>
+    <div class="card card-dark">
+      <h3>The Solution</h3>
+      <p>Lumen lets anyone ask questions in plain English and get visual, trustworthy answers — instantly, powered by AI.</p>
+    </div>
+    <div class="card card-dark">
+      <h3>The Edge</h3>
+      <p>Native AI from day one. Forecasts, anomalies and narratives are automatic, not bolt-ons. Built for the AI era.</p>
+    </div>
+  </div>
+
+  <h2>Why now</h2>
+  <p>Three shifts converge in 2026 to make Lumen possible: (1) LLMs are cheap and reliable enough to power production SQL generation; (2) modern cloud warehouses (Snowflake, BigQuery, Databricks) expose clean, queryable data; (3) a generation of workers expects ChatGPT-style answers, not Excel.</p>
+
+  <h2>Market</h2>
+  <table>
+    <tr><th>Segment</th><th>2026 TAM</th><th>Growth</th><th>Our Wedge</th></tr>
+    <tr><td>Global BI &amp; Analytics</td><td>$33B</td><td>9% CAGR</td><td>AI-native incumbents are bolting on AI; we start there</td></tr>
+    <tr><td>AI/ML Platforms</td><td>$58B</td><td>37% CAGR</td><td>Bring ML to business users, not data scientists</td></tr>
+    <tr><td>Embedded Analytics</td><td>$78B</td><td>13% CAGR</td><td>Lumen Inside white-label SDK</td></tr>
+  </table>
+
+  <h2>The ask</h2>
+  <p>This document is the canonical reference for design, engineering, product, marketing, and leadership. Treat it as the source of truth. Update versioned, not casually.</p>
+
+  <div class="callout">
+    <strong>One sentence pitch</strong>
+    Lumen is the AI-powered analytics platform where anyone asks a question in plain English and gets a beautiful, trustworthy chart in seconds.
+  </div>
+
+  <div class="page-footer">
+    <span>Lumen · Brand Book v1.0</span><span>Executive Summary · Page 03</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 02 BRAND IDENTITY -->
+<!-- ============================================================ -->
+<div class="page page-dark">
+  <span class="section-tag">02 · Brand Identity</span>
+  <h1 style="color:var(--photon)">What we stand for.</h1>
+  <p class="lead" style="color: rgba(248,249,252,0.7)">A brand is a promise. Ours: clarity, intelligence, and respect for the people who use our product.</p>
+
+  <div class="grid-2">
+    <div>
+      <h4 style="color:var(--beam)">Mission</h4>
+      <p style="color:rgba(248,249,252,0.85)">Turn raw data into illuminated decisions — instantly, intelligently, for everyone.</p>
+      <h4 style="color:var(--beam); margin-top:6mm">Vision</h4>
+      <p style="color:rgba(248,249,252,0.85)">A world where every team operates in the light of their data, not the shadow of their guesswork.</p>
+      <h4 style="color:var(--beam); margin-top:6mm">Values</h4>
+      <ul class="clean" style="color:rgba(248,249,252,0.85)">
+        <li>Clarity over cleverness</li>
+        <li>Speed with substance</li>
+        <li>Trust through transparency</li>
+        <li>Beauty isn't optional</li>
+        <li>The user is the hero</li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="color:var(--beam)">Brand Personality</h4>
+      <p style="color:rgba(248,249,252,0.85)">A senior analyst who never makes you feel dumb. Calm. Confident. Quietly brilliant. Generous with their knowledge.</p>
+      <h4 style="color:var(--beam); margin-top:6mm">Brand Archetype</h4>
+      <p style="color:rgba(248,249,252,0.85)"><strong style="color:var(--beam)">The Sage</strong> — seeks truth and shares it freely. With a touch of <strong style="color:var(--beam)">The Magician</strong> — making the complex feel effortless.</p>
+      <h4 style="color:var(--beam); margin-top:6mm">Promise</h4>
+      <p style="color:rgba(248,249,252,0.85)">You'll never wonder what your data is trying to tell you again.</p>
+    </div>
+  </div>
+
+  <h2 style="color:var(--photon); margin-top:10mm">Brand pillars</h2>
+  <div class="grid-3">
+    <div class="card" style="background:rgba(248,249,252,0.05); border:1px solid rgba(248,249,252,0.15)">
+      <h3 style="color:var(--cyan)">SEE</h3>
+      <p style="color:rgba(248,249,252,0.7)">Visualizations so beautiful, so fast, so honest that users actually trust what they show.</p>
+    </div>
+    <div class="card" style="background:rgba(248,249,252,0.05); border:1px solid rgba(248,249,252,0.15)">
+      <h3 style="color:var(--beam)">ASK</h3>
+      <p style="color:rgba(248,249,252,0.7)">Natural language is the universal interface. No SQL, no formulas, no waiting on the data team.</p>
+    </div>
+    <div class="card" style="background:rgba(248,249,252,0.05); border:1px solid rgba(248,249,252,0.15)">
+      <h3 style="color:var(--violet)">KNOW</h3>
+      <p style="color:rgba(248,249,252,0.7)">Lumen finds the story you didn't know to look for — anomalies, forecasts, drivers, opportunities.</p>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Lumen · Brand Book v1.0</span><span>Brand Identity · Page 04</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 03 LOGO SYSTEM -->
+<!-- ============================================================ -->
+<div class="page">
+  <span class="section-tag">03 · Logo System</span>
+  <h1>The mark.</h1>
+  <p class="lead">A simple, glowing dot above a clean wordmark — the lumen itself, a unit of light, a particle of insight.</p>
+
+  <div class="logo-showcase">
+    <div class="big-logo">
+      <div class="big-logo-mark"></div>
+      <div class="big-logo-text">lumen</div>
+    </div>
+  </div>
+
+  <h2>Construction</h2>
+  <div class="grid-2">
+    <div>
+      <h4>The Dot</h4>
+      <p>A perfect circle in <code>#FFD56B</code> with a soft luminous glow (radial blur, 30% opacity). It represents the lumen — the SI unit of luminous flux — and visually signals "the spark of insight."</p>
+      <h4>The Wordmark</h4>
+      <p>"lumen" set in <strong>Inter Display 800</strong>, all lowercase, letter-spacing -1.5px. Lowercase signals approachability; tight tracking signals modernity.</p>
+    </div>
+    <div>
+      <h4>Clear Space</h4>
+      <p>Minimum clear space on all sides equals the diameter of the dot. Never crowd the logo with other elements.</p>
+      <h4>Minimum Size</h4>
+      <p>Digital: 80px wide. Print: 20mm wide. Below this, use the mark alone (favicon, app icon).</p>
+    </div>
+  </div>
+
+  <h2>Variants</h2>
+  <div class="grid-4">
+    <div class="card" style="text-align:center; background:white">
+      <div style="height:25mm; display:flex; align-items:center; justify-content:center; gap:2mm">
+        <div style="width:8mm; height:8mm; background:var(--beam); border-radius:50%"></div>
+        <div style="font-weight:800; color:var(--indigo); font-size:14pt; letter-spacing:-0.5px">lumen</div>
+      </div>
+      <p style="font-size:8pt; text-align:center">Primary · Light BG</p>
+    </div>
+    <div class="card" style="text-align:center; background:var(--indigo); border-color:var(--indigo)">
+      <div style="height:25mm; display:flex; align-items:center; justify-content:center; gap:2mm">
+        <div style="width:8mm; height:8mm; background:var(--beam); border-radius:50%"></div>
+        <div style="font-weight:800; color:var(--photon); font-size:14pt; letter-spacing:-0.5px">lumen</div>
+      </div>
+      <p style="font-size:8pt; text-align:center; color:rgba(248,249,252,0.7)">Primary · Dark BG</p>
+    </div>
+    <div class="card" style="text-align:center; background:var(--indigo); border-color:var(--indigo)">
+      <div style="height:25mm; display:flex; align-items:center; justify-content:center">
+        <div style="width:12mm; height:12mm; background:var(--beam); border-radius:50%"></div>
+      </div>
+      <p style="font-size:8pt; text-align:center; color:rgba(248,249,252,0.7)">Mark Only</p>
+    </div>
+    <div class="card" style="text-align:center; background:white">
+      <div style="height:25mm; display:flex; align-items:center; justify-content:center; gap:2mm">
+        <div style="width:8mm; height:8mm; background:var(--indigo); border-radius:50%"></div>
+        <div style="font-weight:800; color:var(--indigo); font-size:14pt; letter-spacing:-0.5px">lumen</div>
+      </div>
+      <p style="font-size:8pt; text-align:center">Monochrome</p>
+    </div>
+  </div>
+
+  <h2>Don't</h2>
+  <ul class="clean">
+    <li>Don't stretch, skew, or rotate the logo</li>
+    <li>Don't change the colors outside the approved palette</li>
+    <li>Don't add effects (drop shadows, outlines, gradients)</li>
+    <li>Don't place on busy photographic backgrounds without a scrim</li>
+    <li>Don't separate the dot from the wordmark in standard usage</li>
+  </ul>
+
+  <div class="page-footer">
+    <span>Lumen · Brand Book v1.0</span><span>Logo System · Page 05</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 04 COLOR PALETTE -->
+<!-- ============================================================ -->
+<div class="page">
+  <span class="section-tag">04 · Color Palette</span>
+  <h1>The spectrum.</h1>
+  <p class="lead">Indigo grounds us. Yellow lights us. The prism gives our data its voice.</p>
+
+  <h2>Primary</h2>
+  <div class="swatch-grid">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#1B1F3B"></div>
+      <div class="swatch-info"><div class="name">Lumen Indigo</div><div class="hex">#1B1F3B · RGB 27,31,59</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#0F1424"></div>
+      <div class="swatch-info"><div class="name">Indigo Deep</div><div class="hex">#0F1424 · RGB 15,20,36</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F8F9FC; border:1px solid #D6DAE5"></div>
+      <div class="swatch-info"><div class="name">Photon White</div><div class="hex">#F8F9FC · RGB 248,249,252</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#FFD56B"></div>
+      <div class="swatch-info"><div class="name">Beam Yellow</div><div class="hex">#FFD56B · RGB 255,213,107</div></div>
+    </div>
+  </div>
+
+  <h2>Data Visualization Spectrum (the prism)</h2>
+  <div class="swatch-grid">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#3DD9D6"></div>
+      <div class="swatch-info"><div class="name">Insight Cyan</div><div class="hex">#3DD9D6 · AI / Insights</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#FF6B6B"></div>
+      <div class="swatch-info"><div class="name">Signal Coral</div><div class="hex">#FF6B6B · Anomalies</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#9B6BFF"></div>
+      <div class="swatch-info"><div class="name">Forecast Violet</div><div class="hex">#9B6BFF · Predictions</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#A6E22E"></div>
+      <div class="swatch-info"><div class="name">Growth Lime</div><div class="hex">#A6E22E · Positive Trends</div></div>
+    </div>
+  </div>
+
+  <h2>Neutrals</h2>
+  <div class="swatch-grid">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#5B6478"></div>
+      <div class="swatch-info"><div class="name">Slate 500</div><div class="hex">#5B6478 · Secondary text</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#D6DAE5"></div>
+      <div class="swatch-info"><div class="name">Slate 200</div><div class="hex">#D6DAE5 · Borders</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#EEF0F6"></div>
+      <div class="swatch-info"><div class="name">Slate 100</div><div class="hex">#EEF0F6 · Backgrounds</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#FFFFFF; border:1px solid #D6DAE5"></div>
+      <div class="swatch-info"><div class="name">Pure White</div><div class="hex">#FFFFFF · Surfaces</div></div>
+    </div>
+  </div>
+
+  <h2>Usage rules</h2>
+  <table>
+    <tr><th>Context</th><th>Foreground</th><th>Background</th><th>Accent</th></tr>
+    <tr><td>Marketing dark</td><td>Photon White</td><td>Lumen Indigo</td><td>Beam Yellow</td></tr>
+    <tr><td>Marketing light</td><td>Lumen Indigo</td><td>Photon White</td><td>Beam Yellow</td></tr>
+    <tr><td>Product UI (light)</td><td>Lumen Indigo</td><td>White / Slate 100</td><td>Cyan / Violet</td></tr>
+    <tr><td>Product UI (dark)</td><td>Photon White</td><td>Indigo Deep</td><td>Beam / Cyan</td></tr>
+    <tr><td>Charts</td><td>—</td><td>—</td><td>Use spectrum in sequence: Cyan → Violet → Lime → Coral → Beam</td></tr>
+  </table>
+
+  <div class="page-footer">
+    <span>Lumen · Brand Book v1.0</span><span>Color · Page 06</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 05 TYPOGRAPHY -->
+<!-- ============================================================ -->
+<div class="page">
+  <span class="section-tag">05 · Typography</span>
+  <h1>The voice in letters.</h1>
+  <p class="lead">Three typefaces. One geometric display, one workhorse, one for numbers. Disciplined and modern.</p>
+
+  <div style="background:white; border:1px solid var(--slate-200); border-radius:4mm; padding:8mm; margin:5mm 0">
+    <div style="font-family:'Inter Display', Inter, sans-serif; font-weight:800; font-size:42pt; line-height:1; letter-spacing:-2px; color:var(--indigo); margin-bottom:3mm">Light on every number.</div>
+    <p style="font-size:9pt; color:var(--slate-500); text-transform:uppercase; letter-spacing:1px">Inter Display · 800 · Display Heading</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4 style="margin-top:0">Display / Headings</h4>
+      <div style="font-family:Inter, sans-serif; font-weight:800; font-size:28pt; line-height:1.05; letter-spacing:-1px; color:var(--indigo); margin:3mm 0">Inter Display</div>
+      <p>Hero copy, page titles. Weights 700 / 800. Negative tracking.</p>
+      <p><code>font-family: 'Inter Display'</code></p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">Body / UI</h4>
+      <div style="font-family:Inter, sans-serif; font-weight:500; font-size:14pt; line-height:1.4; color:var(--indigo); margin:3mm 0">Inter — the workhorse for body copy, UI, dashboards, marketing.</div>
+      <p>Weights 400 / 500 / 600. Best-in-class screen rendering.</p>
+      <p><code>font-family: 'Inter'</code></p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">Numbers / Data</h4>
+      <div style="font-family:'JetBrains Mono', monospace; font-size:18pt; color:var(--indigo); margin:3mm 0; font-variant-numeric:tabular-nums">$1,284,310.50</div>
+      <p>JetBrains Mono for all numeric display in tables and dashboards. Tabular figures only.</p>
+      <p><code>font-family: 'JetBrains Mono'</code></p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">Code / Technical</h4>
+      <pre style="margin:3mm 0; padding:3mm; font-size:8pt"><span class="k">SELECT</span> revenue
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> ts &gt; <span class="s">'2026-01-01'</span></pre>
+      <p>JetBrains Mono for embedded code, query snippets, IDs.</p>
+    </div>
+  </div>
+
+  <h2>Type scale</h2>
+  <table>
+    <tr><th>Role</th><th>Size</th><th>Weight</th><th>Line height</th><th>Tracking</th></tr>
+    <tr><td>Display XL (hero)</td><td>72px</td><td>800</td><td>1.0</td><td>-2.5px</td></tr>
+    <tr><td>H1</td><td>56px</td><td>800</td><td>1.05</td><td>-2px</td></tr>
+    <tr><td>H2</td><td>40px</td><td>700</td><td>1.15</td><td>-1px</td></tr>
+    <tr><td>H3</td><td>28px</td><td>700</td><td>1.25</td><td>-0.5px</td></tr>
+    <tr><td>H4 / Eyebrow</td><td>13px</td><td>700</td><td>1.4</td><td>+1.2px UPPER</td></tr>
+    <tr><td>Body L</td><td>18px</td><td>500</td><td>1.55</td><td>-0.1px</td></tr>
+    <tr><td>Body</td><td>16px</td><td>400</td><td>1.55</td><td>-0.1px</td></tr>
+    <tr><td>Caption</td><td>13px</td><td>500</td><td>1.4</td><td>0</td></tr>
+    <tr><td>Mono / Data</td><td>14–18px</td><td>500</td><td>1.4</td><td>0</td></tr>
+  </table>
+
+  <div class="page-footer">
+    <span>Lumen · Brand Book v1.0</span><span>Typography · Page 07</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 06 VOICE -->
+<!-- ============================================================ -->
+<div class="page">
+  <span class="section-tag">06 · Voice &amp; Messaging</span>
+  <h1>How we sound.</h1>
+  <p class="lead">Clear. Confident. Quietly brilliant. We talk like a senior analyst who genuinely wants you to succeed — never like a vendor.</p>
+
+  <h2>Voice principles</h2>
+  <div class="grid-2">
+    <div class="card"><h3>Plain English, always</h3><p>If a 7th grader can't read it, rewrite it. We replace "leverage" with "use," "synergize" with "work together," "unlock" with "give you."</p></div>
+    <div class="card"><h3>Lead with the insight</h3><p>Don't sell features. Sell the answer the user gets. "Find the customers about to churn" beats "predictive segmentation engine."</p></div>
+    <div class="card"><h3>Numbers always have context</h3><p>"$48,210" tells you nothing. "$48,210 — up 14%, your best week this quarter" tells you everything.</p></div>
+    <div class="card"><h3>The user is the hero</h3><p>Lumen is the assistant. Never say "we believe" — say "you'll see." Sentences start with the user, not us.</p></div>
+  </div>
+
+  <h2>Tone gradient</h2>
+  <table>
+    <tr><th>Context</th><th>Tone</th><th>Example</th></tr>
+    <tr><td>Homepage hero</td><td>Bold, confident</td><td>"Light on every number."</td></tr>
+    <tr><td>Onboarding</td><td>Warm, encouraging</td><td>"Nice — your first dashboard. Want to ask Lumen a question?"</td></tr>
+    <tr><td>Empty state</td><td>Helpful, calm</td><td>"No data here yet. Connect a source to get started."</td></tr>
+    <tr><td>Error</td><td>Honest, brief</td><td>"That query timed out. Try narrowing the date range."</td></tr>
+    <tr><td>Insight notification</td><td>Direct, specific</td><td>"Revenue dropped 22% in the EU yesterday. Three SKUs drove it."</td></tr>
+    <tr><td>Pricing</td><td>Confident, clear</td><td>"$24 per user per month. No setup fees. Cancel anytime."</td></tr>
+  </table>
+
+  <h2>Yes / No</h2>
+  <div class="grid-2">
+    <div class="card" style="border-left:4mm solid var(--lime)">
+      <h3 style="color:var(--indigo)">Say this</h3>
+      <ul class="clean">
+        <li>"Ask Lumen anything."</li>
+        <li>"Your data, in a new light."</li>
+        <li>"The answer is on page one."</li>
+        <li>"From data to decision in seconds."</li>
+        <li>"No SQL required."</li>
+      </ul>
+    </div>
+    <div class="card" style="border-left:4mm solid var(--coral)">
+      <h3 style="color:var(--indigo)">Not this</h3>
+      <ul class="clean">
+        <li>"Leverage cutting-edge AI…"</li>
+        <li>"Unlock unprecedented value…"</li>
+        <li>"Industry-leading next-gen platform…"</li>
+        <li>"Mission-critical insights at scale…"</li>
+        <li>"Empowering the modern enterprise…"</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Key messages by audience</h2>
+  <table>
+    <tr><th>Audience</th><th>Pain</th><th>Lumen line</th></tr>
+    <tr><td>CEO / Founder</td><td>Decisions made on gut, not data</td><td>"Run your company in the light."</td></tr>
+    <tr><td>Head of Data</td><td>Ticket queue, no time for strategy</td><td>"Let your team self-serve. Get your week back."</td></tr>
+    <tr><td>Analyst</td><td>Repetitive dashboarding</td><td>"Stop building dashboards. Start finding stories."</td></tr>
+    <tr><td>Operator</td><td>Waiting on the data team</td><td>"Ask. See. Know. In that order. In seconds."</td></tr>
+  </table>
+
+  <div class="page-footer">
+    <span>Lumen · Brand Book v1.0</span><span>Voice &amp; Messaging · Page 08</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 07 PRODUCT VISION -->
+<!-- ============================================================ -->
+<div class="page">
+  <span class="section-tag">07 · Product Vision &amp; Personas</span>
+  <h1>Who we build for.</h1>
+  <p class="lead">Lumen serves a triangle: the operator who needs answers, the analyst who needs leverage, the leader who needs trust.</p>
+
+  <h2>Primary personas</h2>
+
+  <div class="card" style="margin-bottom:5mm">
+    <h3>👤 Maya — "The Operator"</h3>
+    <p><strong>Role:</strong> Marketing Manager, 28, mid-size SaaS. <strong>Jobs:</strong> Decide weekly spend across channels. <strong>Pain:</strong> Waits 3 days for analyst to pull a report. <strong>Lumen win:</strong> Types "show me last week's CAC by channel" → gets chart in 4 seconds.</p>
+  </div>
+  <div class="card" style="margin-bottom:5mm">
+    <h3>📊 David — "The Analyst"</h3>
+    <p><strong>Role:</strong> Senior Data Analyst, 34, scale-up. <strong>Jobs:</strong> Build governed models, answer leadership questions. <strong>Pain:</strong> Drowning in ad-hoc requests, can't focus on strategy. <strong>Lumen win:</strong> Defines semantic layer once → business users self-serve safely.</p>
+  </div>
+  <div class="card" style="margin-bottom:5mm">
+    <h3>🎯 Priya — "The Leader"</h3>
+    <p><strong>Role:</strong> VP Operations, 41, public company. <strong>Jobs:</strong> Spot risks before they explode. <strong>Pain:</strong> Sees the bad number two weeks late. <strong>Lumen win:</strong> Lumen Watch pages her when EU revenue drops 22% — same day, with the three SKUs that caused it.</p>
+  </div>
+
+  <h2>Product principles</h2>
+  <div class="grid-3">
+    <div class="card card-dark"><h3>1. Answer-first</h3><p>The unit is an answer, not a dashboard. Everything else is supporting cast.</p></div>
+    <div class="card card-dark"><h3>2. Show the math</h3><p>Every AI answer cites its source query, data, and assumptions. Trust is earned line by line.</p></div>
+    <div class="card card-dark"><h3>3. Fast or it's broken</h3><p>Queries under 2s, AI answers under 5s. If we can't, we degrade gracefully and tell the user why.</p></div>
+    <div class="card card-dark"><h3>4. Governed by default</h3><p>Semantic layer is mandatory. No raw SQL from end users. Every metric has one definition.</p></div>
+    <div class="card card-dark"><h3>5. Beautiful, not decorative</h3><p>Charts respect Tufte and Cleveland. No chartjunk. The data is the design.</p></div>
+    <div class="card card-dark"><h3>6. Embed everywhere</h3><p>Lumen is also a layer inside other apps. Every feature must be embeddable.</p></div>
+  </div>
+
+  <div class="page-footer">
+    <span>Lumen · Brand Book v1.0</span><span>Product Vision · Page 09</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 08 FEATURES -->
+<!-- ============================================================ -->
+<div class="page">
+  <span class="section-tag">08 · Feature Specification</span>
+  <h1>The product, modularly.</h1>
+  <p class="lead">Seven named modules. Each is shippable on its own. Together, they are the platform.</p>
+
+  <table>
+    <tr><th>Module</th><th>What it does</th><th>Why it matters</th><th>MVP?</th></tr>
+    <tr><td><strong>Lumen Ask</strong></td><td>Natural-language query. Chat with your data; get answers as charts.</td><td>Removes the SQL bottleneck. The wedge feature.</td><td><span class="pill pill-beam">M1</span></td></tr>
+    <tr><td><strong>Lumen Boards</strong></td><td>Interactive dashboards, drag-and-drop. Shareable, embeddable.</td><td>Table stakes for BI. The familiar surface.</td><td><span class="pill pill-beam">M1</span></td></tr>
+    <tr><td><strong>Lumen Bridge</strong></td><td>200+ data source connectors. Warehouse-native (Snowflake, BigQuery, Databricks, Postgres).</td><td>No data, no product. First thing users do.</td><td><span class="pill pill-beam">M1</span></td></tr>
+    <tr><td><strong>Lumen Spark</strong></td><td>Auto-generated insights. Lumen reads your data and writes a narrative.</td><td>The AI differentiator. Insights find you, not vice versa.</td><td><span class="pill pill-cyan">M2</span></td></tr>
+    <tr><td><strong>Lumen Watch</strong></td><td>Anomaly detection. Alerts on Slack/email when KPIs break trend.</td><td>From dashboards (you check) to alerts (we tell you).</td><td><span class="pill pill-cyan">M2</span></td></tr>
+    <tr><td><strong>Lumen Forecast</strong></td><td>Predictive models. No-code forecasting on any time series.</td><td>ML for everyone. Plan the next quarter, not just review the last.</td><td><span class="pill pill-violet">M3</span></td></tr>
+    <tr><td><strong>Lumen Inside</strong></td><td>Embedded analytics SDK. White-label BI for SaaS apps.</td><td>2nd revenue line. Distribution leverage.</td><td><span class="pill pill-violet">M3</span></td></tr>
+  </table>
+
+  <h2>Feature deep-dive · Lumen Ask</h2>
+  <div class="card">
+    <h4 style="margin-top:0">User flow</h4>
+    <ol style="padding-left:5mm; font-size:10pt">
+      <li>User types question in plain English: <em>"Which products had the biggest revenue drop last month?"</em></li>
+      <li>Lumen parses intent against the semantic layer (metrics, dimensions, time grains).</li>
+      <li>LLM generates a SQL plan; Lumen validates against governance rules.</li>
+      <li>Query executes on the user's warehouse (no data leaves their environment).</li>
+      <li>Results render as the optimal chart type (Lumen picks: bar, line, table).</li>
+      <li>Lumen writes a one-paragraph narrative summary alongside the chart.</li>
+      <li>Citations: "Based on <code>fct_orders</code>, March 1–31. Confidence: high."</li>
+    </ol>
+    <h4>Success metric</h4>
+    <p>≥75% of NL queries return a correct, useful chart on first try. Measured weekly.</p>
+  </div>
+
+  <h2>Feature deep-dive · Lumen Watch</h2>
+  <div class="card">
+    <p><strong>Trigger:</strong> User flags a metric (e.g., "daily revenue") for monitoring. <strong>Detection:</strong> Lumen fits a baseline model (seasonal naive + STL decomposition + Prophet for trended metrics) and computes z-scores on residuals. <strong>Alert:</strong> If |z| &gt; 3 for 2 consecutive periods, Lumen sends a Slack/email notification with the chart, the magnitude, and a root-cause attribution ("driven by EU region, SKU-204 and SKU-198").</p>
+  </div>
+
+  <div class="page-footer">
+    <span>Lumen · Brand Book v1.0</span><span>Features · Page 10</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 09 UX FLOWS -->
+<!-- ============================================================ -->
+<div class="page">
+  <span class="section-tag">09 · User Experience &amp; Flows</span>
+  <h1>How it feels.</h1>
+  <p class="lead">Three flows define the product. Get these right and the rest follows.</p>
+
+  <h2>Flow 1 · First-run (0 to value in 5 minutes)</h2>
+  <div class="arch">
+    <div class="arch-row">
+      <div class="arch-box accent">Sign up<div class="label">SSO or email</div></div>
+      <div class="arch-box">Connect data<div class="label">Snowflake/BQ/PG</div></div>
+      <div class="arch-box">Auto-model<div class="label">Lumen scans schema</div></div>
+      <div class="arch-box">Sample Q's<div class="label">3 suggested asks</div></div>
+      <div class="arch-box cyan">First answer<div class="label">First chart</div></div>
+    </div>
+  </div>
+
+  <h2>Flow 2 · Daily use (Ask &rarr; Answer &rarr; Share)</h2>
+  <div class="arch">
+    <div class="arch-row">
+      <div class="arch-box accent">Open Lumen<div class="label">Web / mobile</div></div>
+      <div class="arch-box">Type question<div class="label">Plain English</div></div>
+      <div class="arch-box violet">AI generates SQL<div class="label">Validated</div></div>
+      <div class="arch-box">Render chart<div class="label">Auto-typed</div></div>
+      <div class="arch-box cyan">Pin / share<div class="label">Slack, link, embed</div></div>
+    </div>
+  </div>
+
+  <h2>Flow 3 · Insight finds the user (proactive)</h2>
+  <div class="arch">
+    <div class="arch-row">
+      <div class="arch-box">Background scan<div class="label">Hourly</div></div>
+      <div class="arch-box violet">Detect anomaly<div class="label">z &gt; 3</div></div>
+      <div class="arch-box">Attribute cause<div class="label">Driver analysis</div></div>
+      <div class="arch-box">Compose narrative<div class="label">LLM summary</div></div>
+      <div class="arch-box accent">Notify user<div class="label">Slack / email</div></div>
+    </div>
+  </div>
+
+  <h2>Sample dashboard layout</h2>
+  <div class="mock-ui">
+    <div style="display:flex; gap:3mm; align-items:center; margin-bottom:4mm">
+      <div style="width:6mm; height:6mm; background:var(--beam); border-radius:50%"></div>
+      <div style="font-weight:700">Revenue Performance · Q2</div>
+      <div style="margin-left:auto"><span class="pill pill-cyan">Live</span></div>
+    </div>
+    <div class="grid-4" style="margin-bottom:3mm">
+      <div style="background:var(--slate-100); padding:3mm; border-radius:2mm">
+        <div style="font-size:8pt; color:var(--slate-500); text-transform:uppercase">Revenue</div>
+        <div style="font-size:18pt; font-weight:800; color:var(--indigo); font-family:'JetBrains Mono', monospace">$1.28M</div>
+        <div style="font-size:8pt; color:var(--lime); font-weight:700">▲ 14%</div>
+      </div>
+      <div style="background:var(--slate-100); padding:3mm; border-radius:2mm">
+        <div style="font-size:8pt; color:var(--slate-500); text-transform:uppercase">Customers</div>
+        <div style="font-size:18pt; font-weight:800; color:var(--indigo); font-family:'JetBrains Mono', monospace">4,182</div>
+        <div style="font-size:8pt; color:var(--lime); font-weight:700">▲ 8%</div>
+      </div>
+      <div style="background:var(--slate-100); padding:3mm; border-radius:2mm">
+        <div style="font-size:8pt; color:var(--slate-500); text-transform:uppercase">CAC</div>
+        <div style="font-size:18pt; font-weight:800; color:var(--indigo); font-family:'JetBrains Mono', monospace">$182</div>
+        <div style="font-size:8pt; color:var(--coral); font-weight:700">▼ 4%</div>
+      </div>
+      <div style="background:var(--slate-100); padding:3mm; border-radius:2mm">
+        <div style="font-size:8pt; color:var(--slate-500); text-transform:uppercase">NPS</div>
+        <div style="font-size:18pt; font-weight:800; color:var(--indigo); font-family:'JetBrains Mono', monospace">62</div>
+        <div style="font-size:8pt; color:var(--lime); font-weight:700">▲ 6</div>
+      </div>
+    </div>
+    <div class="mock-bar b1"></div>
+    <div class="mock-bar b2"></div>
+    <div class="mock-bar b3"></div>
+    <div class="mock-bar b4"></div>
+  </div>
+
+  <div class="page-footer">
+    <span>Lumen · Brand Book v1.0</span><span>UX &amp; Flows · Page 11</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 10 TECHNICAL ARCHITECTURE -->
+<!-- ============================================================ -->
+<div class="page page-dark">
+  <span class="section-tag">10 · Technical Architecture</span>
+  <h1 style="color:var(--photon)">The blueprint.</h1>
+  <p class="lead" style="color:rgba(248,249,252,0.7)">Cloud-native. Warehouse-pushdown. AI-augmented. Built for billions of rows and hundreds of users from day one.</p>
+
+  <div class="arch" style="background:rgba(0,0,0,0.3); border:1px solid rgba(248,249,252,0.1)">
+    <div class="arch-row">
+      <div class="arch-box accent">Web App<div class="label">Next.js · React</div></div>
+      <div class="arch-box accent">Mobile<div class="label">React Native</div></div>
+      <div class="arch-box accent">Embedded SDK<div class="label">JS / React</div></div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-row">
+      <div class="arch-box cyan">API Gateway<div class="label">tRPC · GraphQL</div></div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-row">
+      <div class="arch-box">Auth Service<div class="label">Clerk/Auth0</div></div>
+      <div class="arch-box">Query Engine<div class="label">Go · SQL planner</div></div>
+      <div class="arch-box violet">AI Service<div class="label">Python · LangGraph</div></div>
+      <div class="arch-box">Insight Engine<div class="label">Python · Pandas</div></div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-row">
+      <div class="arch-box">Semantic Layer<div class="label">YAML metrics</div></div>
+      <div class="arch-box">Cache<div class="label">Redis · DuckDB</div></div>
+      <div class="arch-box">Queue<div class="label">Temporal</div></div>
+      <div class="arch-box">Metadata<div class="label">Postgres</div></div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-row">
+      <div class="arch-box cyan">Snowflake</div>
+      <div class="arch-box cyan">BigQuery</div>
+      <div class="arch-box cyan">Databricks</div>
+      <div class="arch-box cyan">Postgres / MySQL</div>
+    </div>
+  </div>
+
+  <h2 style="color:var(--photon)">Stack decisions</h2>
+  <table>
+    <tr><th>Layer</th><th>Choice</th><th>Why</th></tr>
+    <tr><td>Frontend</td><td>Next.js 15 + React 19 + TypeScript</td><td>Server components, streaming, mature ecosystem</td></tr>
+    <tr><td>Charts</td><td>Visx (D3 under React) + WebGL for large datasets</td><td>Beautiful, customizable, performant</td></tr>
+    <tr><td>State</td><td>Zustand + TanStack Query</td><td>Minimal, server-state aware</td></tr>
+    <tr><td>Backend API</td><td>Node.js (tRPC) + Go (query planner)</td><td>JS for product velocity, Go for performance-critical path</td></tr>
+    <tr><td>AI orchestration</td><td>Python + LangGraph + Anthropic Claude</td><td>State machine for multi-step AI; Claude for reasoning</td></tr>
+    <tr><td>Semantic layer</td><td>Cube.dev (OSS core) or in-house YAML</td><td>Battle-tested governance &amp; caching</td></tr>
+    <tr><td>Warehouse</td><td>Customer-owned (Snowflake, BQ, Databricks, Redshift)</td><td>Data stays put — security &amp; cost</td></tr>
+    <tr><td>Cache</td><td>Redis (metadata) + DuckDB (result cache)</td><td>DuckDB is the secret weapon for sub-second analytics</td></tr>
+    <tr><td>Infra</td><td>AWS (primary) + Cloudflare (edge) + Vercel (frontend)</td><td>Multi-region. Move to GCP/Azure for those customers.</td></tr>
+    <tr><td>Observability</td><td>Datadog + Sentry + PostHog</td><td>Logs, errors, product analytics</td></tr>
+    <tr><td>CI/CD</td><td>GitHub Actions + Turborepo</td><td>Monorepo, parallel builds</td></tr>
+  </table>
+
+  <div class="page-footer" style="color:rgba(248,249,252,0.5)">
+    <span>Lumen · Brand Book v1.0</span><span>Architecture · Page 12</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 11 AI/ML -->
+<!-- ============================================================ -->
+<div class="page">
+  <span class="section-tag">11 · AI &amp; ML Stack</span>
+  <h1>The intelligence layer.</h1>
+  <p class="lead">Three AI capabilities, three model strategies. We use the right tool for each.</p>
+
+  <h2>Capability map</h2>
+  <table>
+    <tr><th>Capability</th><th>Model</th><th>Why</th><th>Cost lever</th></tr>
+    <tr><td>NL → SQL (Ask)</td><td>Claude Sonnet 4.6 (primary), GPT-4.1 (fallback)</td><td>Best-in-class reasoning over schema</td><td>Prompt caching on semantic layer</td></tr>
+    <tr><td>Narrative summaries (Spark)</td><td>Claude Haiku 4.5</td><td>Fast, cheap, good enough for templated narratives</td><td>Streamed; cached per dashboard</td></tr>
+    <tr><td>Anomaly detection (Watch)</td><td>STL + Prophet + custom z-score</td><td>Statistical methods beat LLMs for time-series</td><td>Runs in customer's warehouse via UDF</td></tr>
+    <tr><td>Forecasting (Forecast)</td><td>Prophet / NeuralProphet / DeepAR ensemble</td><td>Robust to seasonality, interpretable</td><td>Batch nightly, not on-demand</td></tr>
+    <tr><td>Driver analysis</td><td>Custom: contribution decomposition + LLM narrative</td><td>Statistical first, LLM only for explanation</td><td>—</td></tr>
+    <tr><td>Embeddings (search)</td><td>Voyage AI voyage-3-large</td><td>Best retrieval quality, low latency</td><td>Cached per workspace</td></tr>
+  </table>
+
+  <h2>NL → SQL pipeline</h2>
+  <div class="arch" style="background:var(--indigo)">
+    <div class="arch-row">
+      <div class="arch-box accent">User question</div>
+      <div class="arch-box">Intent classify<div class="label">Haiku</div></div>
+      <div class="arch-box">Retrieve schema<div class="label">Embeddings</div></div>
+      <div class="arch-box violet">Plan SQL<div class="label">Sonnet</div></div>
+      <div class="arch-box">Validate<div class="label">Governance rules</div></div>
+      <div class="arch-box cyan">Execute &amp; render</div>
+    </div>
+  </div>
+
+  <h2>Prompt caching strategy</h2>
+  <p>System prompts include the customer's full semantic layer (~30k tokens). With Anthropic prompt caching, this drops 90% of input cost. We cache:</p>
+  <ul class="clean">
+    <li>Semantic layer definition (refreshed nightly)</li>
+    <li>Top 100 most-asked questions and their canonical answers</li>
+    <li>Schema embeddings (per workspace, vector store)</li>
+    <li>User's recent queries and dashboards as context</li>
+  </ul>
+
+  <h2>Evaluation &amp; guardrails</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Eval harness</h3>
+      <p>500-question golden set per customer (built during onboarding). Runs nightly. Tracks: SQL correctness, chart-type accuracy, narrative quality, latency p50/p95.</p>
+    </div>
+    <div class="card">
+      <h3>Guardrails</h3>
+      <p>(1) Reject SQL touching non-allowlisted tables. (2) Refuse PII queries unless role-permitted. (3) Always cite source. (4) Confidence score; hide answer below threshold.</p>
+    </div>
+  </div>
+
+  <div class="callout callout-info">
+    <strong>Cost economics</strong>
+    Target: &lt;$0.05 per natural-language query at scale. Achieved via prompt caching (~90% input savings), Haiku for non-reasoning steps, and pushing as much computation as possible into the customer's warehouse rather than our LLM.
+  </div>
+
+  <div class="page-footer">
+    <span>Lumen · Brand Book v1.0</span><span>AI &amp; ML Stack · Page 13</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 12 DATA & SECURITY -->
+<!-- ============================================================ -->
+<div class="page">
+  <span class="section-tag">12 · Data &amp; Security</span>
+  <h1>Trust by design.</h1>
+  <p class="lead">Customers give us their numbers. We treat that like the gift it is. Security is non-negotiable.</p>
+
+  <h2>Data architecture principles</h2>
+  <div class="grid-2">
+    <div class="card"><h3>Data stays put</h3><p>Lumen runs queries against the customer's warehouse. Result sets are cached, but raw data never leaves their environment.</p></div>
+    <div class="card"><h3>Least-privilege access</h3><p>We connect with a read-only role, scoped to allowlisted schemas. We document exactly which tables we touch.</p></div>
+    <div class="card"><h3>Row-level security</h3><p>Honored at the warehouse layer. If a user can't see a row in Snowflake, they can't see it in Lumen.</p></div>
+    <div class="card"><h3>Encryption everywhere</h3><p>TLS 1.3 in transit. AES-256 at rest. Customer-managed keys (CMEK) on Enterprise tier.</p></div>
+  </div>
+
+  <h2>Compliance roadmap</h2>
+  <table>
+    <tr><th>Standard</th><th>Status</th><th>Target</th></tr>
+    <tr><td>SOC 2 Type I</td><td>In progress (Vanta)</td><td>Q3 2026</td></tr>
+    <tr><td>SOC 2 Type II</td><td>Planned</td><td>Q1 2027</td></tr>
+    <tr><td>GDPR</td><td>Compliant at launch</td><td>Day 1</td></tr>
+    <tr><td>HIPAA (BAA-ready)</td><td>Planned for healthcare GTM</td><td>Q2 2027</td></tr>
+    <tr><td>ISO 27001</td><td>Planned</td><td>Q4 2027</td></tr>
+    <tr><td>EU AI Act</td><td>Audit-ready disclosure docs</td><td>Day 1</td></tr>
+  </table>
+
+  <h2>AI safety</h2>
+  <ul class="clean">
+    <li><strong>No training on customer data.</strong> Ever. Contractual and technical.</li>
+    <li><strong>PII redaction</strong> at the query planning layer; LLM never sees customer values, only schema.</li>
+    <li><strong>Audit logs</strong> for every AI-generated query, with who/what/when/why.</li>
+    <li><strong>Right to explanation</strong> on every AI answer — show the SQL, show the source, show the confidence.</li>
+    <li><strong>Human override</strong> — analysts can lock canonical answers to override AI variance.</li>
+  </ul>
+
+  <div class="callout callout-warn">
+    <strong>Trademark &amp; legal</strong>
+    Before launch, clear "Lumen" trademark in Class 9/42 (software/SaaS) with counsel. Lumen Technologies (telco) holds the name in other classes; coexistence is likely but must be confirmed.
+  </div>
+
+  <div class="page-footer">
+    <span>Lumen · Brand Book v1.0</span><span>Data &amp; Security · Page 14</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 13 DESIGN SYSTEM -->
+<!-- ============================================================ -->
+<div class="page">
+  <span class="section-tag">13 · Design System</span>
+  <h1>The pieces.</h1>
+  <p class="lead">A coherent system means designers ship faster and engineers don't reinvent buttons. Tokens, components, patterns.</p>
+
+  <h2>Design tokens</h2>
+  <pre><span class="c">// design-tokens.json</span>
+{
+  <span class="s">"color"</span>: {
+    <span class="s">"brand.indigo"</span>:   <span class="s">"#1B1F3B"</span>,
+    <span class="s">"brand.beam"</span>:     <span class="s">"#FFD56B"</span>,
+    <span class="s">"data.cyan"</span>:      <span class="s">"#3DD9D6"</span>,
+    <span class="s">"data.coral"</span>:     <span class="s">"#FF6B6B"</span>,
+    <span class="s">"data.violet"</span>:    <span class="s">"#9B6BFF"</span>,
+    <span class="s">"data.lime"</span>:      <span class="s">"#A6E22E"</span>
+  },
+  <span class="s">"radius"</span>: { <span class="s">"sm"</span>: <span class="s">"4px"</span>, <span class="s">"md"</span>: <span class="s">"8px"</span>, <span class="s">"lg"</span>: <span class="s">"16px"</span>, <span class="s">"pill"</span>: <span class="s">"999px"</span> },
+  <span class="s">"shadow"</span>: {
+    <span class="s">"sm"</span>: <span class="s">"0 1px 2px rgba(15,20,36,.06)"</span>,
+    <span class="s">"md"</span>: <span class="s">"0 4px 12px rgba(15,20,36,.08)"</span>,
+    <span class="s">"glow"</span>: <span class="s">"0 0 24px rgba(255,213,107,.35)"</span>
+  },
+  <span class="s">"spacing"</span>: { <span class="s">"1"</span>: <span class="s">"4px"</span>, <span class="s">"2"</span>: <span class="s">"8px"</span>, <span class="s">"3"</span>: <span class="s">"12px"</span>, <span class="s">"4"</span>: <span class="s">"16px"</span>, <span class="s">"6"</span>: <span class="s">"24px"</span>, <span class="s">"8"</span>: <span class="s">"32px"</span> }
+}</pre>
+
+  <h2>Component library</h2>
+  <table>
+    <tr><th>Category</th><th>Components</th></tr>
+    <tr><td>Inputs</td><td>Button, IconButton, TextField, Select, Combobox, DateRange, Toggle, Checkbox, RadioGroup, Slider</td></tr>
+    <tr><td>Display</td><td>Card, KPI, Badge, Avatar, Tooltip, Popover, Modal, Drawer, Toast, EmptyState</td></tr>
+    <tr><td>Data</td><td>Table, DataGrid, Chart (Line, Bar, Area, Pie, Scatter, Heatmap, Funnel), Sparkline</td></tr>
+    <tr><td>Navigation</td><td>Topbar, Sidebar, Tabs, Breadcrumbs, CommandPalette (⌘K)</td></tr>
+    <tr><td>AI</td><td>AskBar, AnswerCard, InsightFeed, NarrativeBlock, ConfidencePill, CitationChip</td></tr>
+    <tr><td>Layout</td><td>Page, Section, Grid, Stack, Divider, Container</td></tr>
+  </table>
+
+  <h2>Chart standards</h2>
+  <ul class="clean">
+    <li>Default to <strong>line</strong> for time series, <strong>bar</strong> for categories. Never pie if &gt;5 segments.</li>
+    <li>One color per series. Use the prism in order: Cyan → Violet → Lime → Coral → Beam.</li>
+    <li>Always show axis labels. Always show units. Never abbreviate without a tooltip.</li>
+    <li>Hover reveals exact value, change, and context.</li>
+    <li>Loading states: skeletons, not spinners. Empty states: explain why and what to do.</li>
+  </ul>
+
+  <h2>Motion</h2>
+  <ul class="clean">
+    <li>Charts animate <strong>in sequence</strong>, not all at once — 60ms stagger.</li>
+    <li>AI text "streams" character-by-character with a subtle Beam-glow at the cursor.</li>
+    <li>Easing: <code>cubic-bezier(0.22, 1, 0.36, 1)</code> (ease-out-quart). Durations 180–320ms.</li>
+    <li>No bounce. No spring. We are calm and confident.</li>
+  </ul>
+
+  <div class="page-footer">
+    <span>Lumen · Brand Book v1.0</span><span>Design System · Page 15</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 14 PRICING & GTM -->
+<!-- ============================================================ -->
+<div class="page">
+  <span class="section-tag">14 · Pricing &amp; Go-to-Market</span>
+  <h1>How we win.</h1>
+  <p class="lead">Product-led at the bottom. Sales-assisted in the middle. Enterprise at the top. Each tier earns the next.</p>
+
+  <h2>Pricing tiers</h2>
+  <div class="grid-3">
+    <div class="card">
+      <h4 style="margin-top:0; color:var(--cyan)">Starter</h4>
+      <div style="font-size:24pt; font-weight:800; color:var(--indigo); margin:3mm 0">Free</div>
+      <p style="font-size:9pt">Up to 3 users · 1 data source · 100 Asks/month · Community support</p>
+    </div>
+    <div class="card" style="border:2px solid var(--beam); background:#FFFBEF">
+      <h4 style="margin-top:0; color:var(--indigo)">Team <span style="background:var(--beam); color:var(--indigo); padding:0.5mm 2mm; border-radius:5mm; font-size:7pt">POPULAR</span></h4>
+      <div style="font-size:24pt; font-weight:800; color:var(--indigo); margin:3mm 0">$24<span style="font-size:10pt; color:var(--slate-500)">/user/mo</span></div>
+      <p style="font-size:9pt">Unlimited users · 5 data sources · Unlimited Asks · Lumen Watch · Slack integrations · Email support</p>
+    </div>
+    <div class="card card-dark">
+      <h4 style="margin-top:0; color:var(--beam)">Enterprise</h4>
+      <div style="font-size:24pt; font-weight:800; color:var(--photon); margin:3mm 0">Custom</div>
+      <p style="font-size:9pt; color:rgba(248,249,252,0.7)">SSO/SAML · Audit logs · CMEK · Dedicated success · 99.9% SLA · Lumen Inside SDK · SOC2 docs</p>
+    </div>
+  </div>
+
+  <h2>GTM motions</h2>
+  <table>
+    <tr><th>Motion</th><th>Channel</th><th>Target</th><th>CAC target</th></tr>
+    <tr><td>Product-led signup</td><td>Web, content, SEO</td><td>Operators, analysts</td><td>&lt; $300</td></tr>
+    <tr><td>Community &amp; OSS</td><td>GitHub, Discord, dbt community</td><td>Data engineers</td><td>$0 (organic)</td></tr>
+    <tr><td>Mid-market sales</td><td>Outbound, partnerships</td><td>50–500 employee SaaS</td><td>&lt; $5k</td></tr>
+    <tr><td>Enterprise sales</td><td>Field, RFP, analyst (Gartner)</td><td>Fortune 1000</td><td>&lt; $30k</td></tr>
+    <tr><td>Embedded (Lumen Inside)</td><td>Partner SDK, dev marketing</td><td>SaaS companies</td><td>Rev share</td></tr>
+  </table>
+
+  <h2>Year-1 commercial targets</h2>
+  <div class="grid-4">
+    <div class="card card-dark" style="text-align:center">
+      <div class="stat-num" style="color:var(--beam)">2.5k</div>
+      <div class="stat-label">Starter signups</div>
+    </div>
+    <div class="card card-dark" style="text-align:center">
+      <div class="stat-num" style="color:var(--beam)">120</div>
+      <div class="stat-label">Team customers</div>
+    </div>
+    <div class="card card-dark" style="text-align:center">
+      <div class="stat-num" style="color:var(--beam)">6</div>
+      <div class="stat-label">Enterprise logos</div>
+    </div>
+    <div class="card card-dark" style="text-align:center">
+      <div class="stat-num" style="color:var(--beam)">$1.2M</div>
+      <div class="stat-label">ARR</div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Lumen · Brand Book v1.0</span><span>Pricing &amp; GTM · Page 16</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 15 ROADMAP -->
+<!-- ============================================================ -->
+<div class="page page-dark">
+  <span class="section-tag">15 · Roadmap</span>
+  <h1 style="color:var(--photon)">12 months, plotted.</h1>
+  <p class="lead" style="color:rgba(248,249,252,0.7)">From private alpha to general availability, in four quarters. Honest milestones, not vanity ones.</p>
+
+  <div style="margin-top:8mm">
+    <div style="display:grid; grid-template-columns:30mm 1fr; gap:5mm; align-items:flex-start; padding:5mm 0; border-top:1px solid rgba(248,249,252,0.15)">
+      <div>
+        <div style="color:var(--beam); font-weight:700; font-size:14pt">Q3 2026</div>
+        <div style="color:rgba(248,249,252,0.5); font-size:9pt">Alpha</div>
+      </div>
+      <div>
+        <h3 style="color:var(--photon); margin-top:0">Private alpha · 10 design partners</h3>
+        <p style="color:rgba(248,249,252,0.75); font-size:10pt">Ship: Lumen Ask v0 (NL→SQL on Snowflake only), Lumen Boards (basic dashboards), Lumen Bridge (Snowflake + Postgres only). Run weekly customer interviews. Throw away everything that isn't working.</p>
+        <div><span class="pill pill-beam">Ask</span><span class="pill pill-beam">Boards</span><span class="pill pill-beam">Bridge</span></div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:30mm 1fr; gap:5mm; align-items:flex-start; padding:5mm 0; border-top:1px solid rgba(248,249,252,0.15)">
+      <div>
+        <div style="color:var(--cyan); font-weight:700; font-size:14pt">Q4 2026</div>
+        <div style="color:rgba(248,249,252,0.5); font-size:9pt">Beta</div>
+      </div>
+      <div>
+        <h3 style="color:var(--photon); margin-top:0">Public beta · self-serve signup</h3>
+        <p style="color:rgba(248,249,252,0.75); font-size:10pt">Add BigQuery + Databricks connectors. Ship Lumen Spark (auto-narratives) and Lumen Watch (anomaly alerts). Launch on Product Hunt, Hacker News. Target 500 active workspaces. Begin SOC 2 Type I.</p>
+        <div><span class="pill pill-cyan">Spark</span><span class="pill pill-cyan">Watch</span><span class="pill">+BQ</span><span class="pill">+Databricks</span></div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:30mm 1fr; gap:5mm; align-items:flex-start; padding:5mm 0; border-top:1px solid rgba(248,249,252,0.15)">
+      <div>
+        <div style="color:var(--violet); font-weight:700; font-size:14pt">Q1 2027</div>
+        <div style="color:rgba(248,249,252,0.5); font-size:9pt">GA</div>
+      </div>
+      <div>
+        <h3 style="color:var(--photon); margin-top:0">General availability · billing live</h3>
+        <p style="color:rgba(248,249,252,0.75); font-size:10pt">Pricing tiers go live. Ship Lumen Forecast (predictive models). SOC 2 Type I awarded. First 50 paying Team customers. Hire first AE.</p>
+        <div><span class="pill pill-violet">Forecast</span><span class="pill">Billing</span><span class="pill">SOC2 I</span></div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:30mm 1fr; gap:5mm; align-items:flex-start; padding:5mm 0; border-top:1px solid rgba(248,249,252,0.15); border-bottom:1px solid rgba(248,249,252,0.15)">
+      <div>
+        <div style="color:#FF6B6B; font-weight:700; font-size:14pt">Q2 2027</div>
+        <div style="color:rgba(248,249,252,0.5); font-size:9pt">Scale</div>
+      </div>
+      <div>
+        <h3 style="color:var(--photon); margin-top:0">Enterprise &amp; embedded</h3>
+        <p style="color:rgba(248,249,252,0.75); font-size:10pt">Ship Lumen Inside SDK (embedded analytics). First 5 Enterprise logos. SSO, audit logs, CMEK. Begin SOC 2 Type II. Series A fundraise.</p>
+        <div><span class="pill pill-coral">Inside SDK</span><span class="pill">SSO</span><span class="pill">CMEK</span><span class="pill">Series A</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer" style="color:rgba(248,249,252,0.5)">
+    <span>Lumen · Brand Book v1.0</span><span>Roadmap · Page 17</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 16 LAUNCH CHECKLIST -->
+<!-- ============================================================ -->
+<div class="page">
+  <span class="section-tag">16 · Launch Checklist</span>
+  <h1>Ready to ship.</h1>
+  <p class="lead">Walk through this before public launch. Every box checked means we go.</p>
+
+  <div class="grid-2">
+    <div>
+      <h3>Brand &amp; Legal</h3>
+      <ul class="check">
+        <li>Trademark "Lumen" cleared in Class 9/42 (US, EU, UK)</li>
+        <li>Domain secured (lumen.ai primary)</li>
+        <li>Social handles: @lumenhq across X, LinkedIn, GitHub, YouTube</li>
+        <li>Logo files: SVG, PNG (1x, 2x, 3x), favicon, app icon, social cards</li>
+        <li>Brand guidelines PDF (this document) distributed to team</li>
+        <li>Privacy policy &amp; ToS reviewed by counsel</li>
+        <li>GDPR DPA template ready</li>
+      </ul>
+
+      <h3>Product</h3>
+      <ul class="check">
+        <li>Lumen Ask passes 75% eval on golden set</li>
+        <li>Lumen Boards: dashboards persist, share links work</li>
+        <li>5 data source connectors: Snowflake, BigQuery, Databricks, Postgres, Redshift</li>
+        <li>Onboarding: 5-minute time-to-first-chart confirmed</li>
+        <li>Mobile responsive (read-only) for Boards</li>
+        <li>p95 query latency &lt; 3s; p95 AI answer &lt; 5s</li>
+      </ul>
+
+      <h3>Engineering</h3>
+      <ul class="check">
+        <li>Production infra in 2 AWS regions (us-east-1, eu-west-1)</li>
+        <li>Monitoring: Datadog dashboards + PagerDuty rotation</li>
+        <li>Backups: hourly snapshots, 30-day retention</li>
+        <li>Status page: status.lumen.ai</li>
+        <li>SOC 2 Type I audit kicked off (Vanta)</li>
+        <li>Disaster recovery runbook tested</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Marketing &amp; Site</h3>
+      <ul class="check">
+        <li>Marketing site live: lumen.ai (Next.js + Vercel)</li>
+        <li>5 launch blog posts queued</li>
+        <li>2 demo videos (60s sizzle + 5min walkthrough)</li>
+        <li>Pricing page live</li>
+        <li>Pitch deck (investor + sales versions)</li>
+        <li>Product Hunt launch scheduled (Tuesday optimal)</li>
+        <li>Hacker News post drafted by founder</li>
+        <li>Email list: ≥ 2k pre-launch signups</li>
+      </ul>
+
+      <h3>Sales &amp; Support</h3>
+      <ul class="check">
+        <li>Stripe billing live; tax (Stripe Tax) configured</li>
+        <li>Sales deck, one-pager, ROI calculator</li>
+        <li>Support: Intercom + docs at docs.lumen.ai</li>
+        <li>Slack community open</li>
+        <li>First-touch SLA: &lt; 4h business hours</li>
+      </ul>
+
+      <h3>Team &amp; Ops</h3>
+      <ul class="check">
+        <li>Founding team: PM, Design, 3 engineers, 1 AI engineer</li>
+        <li>Office hours scheduled for first 10 customers</li>
+        <li>Weekly retrospective ritual in place</li>
+        <li>Roadmap published (public Notion or Productboard)</li>
+        <li>Press kit at lumen.ai/press</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:8mm">
+    <strong>Final check before pressing the button</strong>
+    Can a brand-new user sign up, connect their warehouse, ask a question in English, and get a chart with a narrative explanation — in under five minutes, on a Monday morning, on a flaky hotel Wi-Fi? If yes, ship. If no, fix the slowest step and try again.
+  </div>
+
+  <div class="page-footer">
+    <span>Lumen · Brand Book v1.0</span><span>Launch Checklist · Page 18</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- CLOSING -->
+<!-- ============================================================ -->
+<div class="page cover" style="background:linear-gradient(180deg, #0F1424 0%, #1B1F3B 100%)">
+  <div class="cover-top">
+    <div class="logo-dot"></div>
+    <div class="logo-name">lumen</div>
+  </div>
+
+  <div class="cover-title" style="margin-top:60mm">
+    <div class="tagline" style="font-size:18pt">Now go build it.</div>
+    <h1 style="font-size:44pt; color:var(--photon); margin-bottom:8mm">Light on<br/>every number.</h1>
+    <p class="cover-subtitle">This is the canonical reference. Use it. Challenge it. Update it as you learn. The product will outgrow this book — but the principles shouldn't.</p>
+  </div>
+
+  <div class="cover-meta">
+    <div><strong>Document</strong>Brand Book v1.0</div>
+    <div><strong>Maintained by</strong>Founding Team</div>
+    <div><strong>Next review</strong>Q4 2026</div>
+    <div><strong>Status</strong>Production</div>
+  </div>
+</div>
+
+</body>
+</html>
